@@ -63,6 +63,15 @@ register('rc_discharge_two_tau','v precision','V',lambda v,precision:v*math.exp(
 register('meter_shunt','i r total','Ω',lambda i,r,total:i*r/(total-i),lambda **g:g['total']>g['i'])
 register('faraday_sinusoidal','turns flux f precision','V',lambda turns,flux,f,precision:2*math.pi*f*turns*flux*.001/math.sqrt(2),lambda **g:integer(g['turns']))
 
+# Explicit EE source roles; each method retains its input unit contract.
+register('three_phase_conductor_loss','i r','W',lambda i,r:3*i*i*r)
+register('transformer_fractional_copper_loss','copper load','W',lambda copper,load:copper*(load/100)**2,lambda **g:0<=g['load']<=100,zero=('load',))
+register('reactive_from_real_pf','p pf','kvar',lambda p,pf:p*math.sqrt(1-pf*pf)/pf,lambda **g:pf(g['pf']))
+register('inductor_energy_henry','l i','J',lambda l,i:.5*l*i*i,zero=('i',))
+register('dc_motor_input_power','v i','W',lambda v,i:v*i,zero=('i',))
+register('inductive_reactance_mh','l f','Ω',lambda l,f:2*math.pi*f*l*.001)
+register('capacitive_reactance_uf','c f','Ω',lambda c,f:1/(2*math.pi*f*c*1e-6))
+
 register('depreciation','cost salvage years','PHP/year',lambda cost,salvage,years:(cost-salvage)/years,lambda **g:0<=g['salvage']<=g['cost'] and integer(g['years']),zero=('salvage',))
 register('compound_interest','principal rate years','PHP',lambda principal,rate,years:principal*(1+rate/100)**years,lambda **g:0<=g['rate']<=100 and integer(g['years']) and g['years']<=100,zero=('rate',))
 register('pipe_continuity','d1 d2 v','m/s',lambda d1,d2,v:v*(d1/d2)**2)
@@ -100,6 +109,55 @@ register('isothermal_pressure','v1 p v2','kPa',lambda v1,p,v2:p*v1/v2,lambda **g
 register('light_speed','index mantissa','m/s',lambda index,mantissa:mantissa*1e8/index,lambda **g:g['index']>=1 and 0<g['mantissa']<=4)
 register('undiscounted_cash','cash years','PHP',lambda cash,years:cash*years,lambda **g:integer(g['years']))
 
+# ESAS source-specific models: unit conventions are fixed and guarded.
+register('book_value_sl','cost salvage years age','PHP',lambda cost,salvage,years,age:cost-age*(cost-salvage)/years,lambda **g:0<=g['salvage']<=g['cost'] and integer(g['years']) and g['age'].is_integer() and 0<=g['age']<=g['years'],zero=('age','salvage'))
+register('work_aligned','force d','J',lambda force,d:force*d,zero=('d',))
+register('inelastic_opposed','m1 v1 m2 v2','m/s',lambda m1,v1,m2,v2:(m1*v1-m2*v2)/(m1+m2),zero=('v1','v2'))
+register('beam_reaction_n','span force distance','N',lambda span,force,distance:force*distance/span,lambda **g:0<=g['distance']<=g['span'],zero=('distance',))
+register('net_force','mass a','N',lambda mass,a:mass*a,signed=('a',))
+register('pipe_flow_cm','v d','L/s',lambda v,d:1000*v*math.pi*(d*.01)**2/4,zero=('v',))
+register('thermal_extension_micro','length alpha delta','mm',lambda length,alpha,delta:length*alpha*1e-3*delta,zero=('delta','alpha'))
+register('rigid_tank_pressure','p t1 volume t2','kPa',lambda p,t1,volume,t2:p*t2/t1)
+register('semiannual_interest','principal rate years','PHP',lambda principal,rate,years:principal*(1+rate/200)**(2*years),lambda **g:0<=g['rate']<=100 and 0<g['years']<=100 and (2*g['years']).is_integer(),zero=('rate',))
+
+
+# Additional bounded electrical engineering methods.
+register('feeder_drop_m','length r i','V',lambda length,r,i:2*length*r*i/1000)
+register('voltage_divider','v r1 r2 target','V',lambda v,r1,r2,target:v*target/(r1+r2),lambda **g:g['target'] in (g['r1'],g['r2']))
+register('kcl_branch','i1 i2 i3','A',lambda i1,i2,i3:i1+i2-i3,lambda **g:g['i1']+g['i2']>=g['i3'])
+register('wye_resistive_line','r v precision','A',lambda r,v,precision:v/(math.sqrt(3)*r))
+register('equal_parallel_current','v count r','A',lambda v,count,r:count*v/r,lambda **g:integer(g['count']))
+register('ideal_transformer_current','vp vs i','A',lambda vp,vs,i:vs*i/vp)
+register('diode_forward_current','vd r v','mA',lambda vd,r,v:1000*(v-vd)/r,lambda **g:g['v']>=g['vd'])
+register('series_rl_current','v r xl','A',lambda v,r,xl:v/math.hypot(r,xl))
+register('pf_from_pq','p q','1',lambda p,q:p/math.hypot(p,q))
+register('generator_emf','i r v','V',lambda i,r,v:v+i*r)
+register('energy_minutes','p t','kWh',lambda p,t:p*t/60)
+register('mmf','turns i','A-turns',lambda turns,i:turns*i,lambda **g:integer(g['turns']))
+register('inverting_gain','rf ri v','V',lambda rf,ri,v:-rf*v/ri,signed=('v',))
+register('rlc_resonance_uf','l c','Hz',lambda l,c:1/(2*math.pi*math.sqrt(l*c*1e-6)))
+register('three_phase_reactive','i v pf','kvar',lambda i,v,pf:math.sqrt(3)*v*i*math.sqrt(1-pf*pf)/1000,lambda **g:pf(g['pf']))
+register('loop_dissipation','i r','W',lambda i,r:i*i*r)
+register('motor_shaft_efficiency','out p','%',lambda out,p:100*out/p,lambda **g:g['out']<=g['p'])
+register('wheatstone_r4','r1 r2 r3','Ω',lambda r1,r2,r3:r2*r3/r1)
+register('bjt_collector_beta','beta ib','mA',lambda beta,ib:beta*ib/1000)
+register('rc_tau_uf','c r','s',lambda c,r:c*r*.001)
+register('series_caps_uf','c1 c2','µF',lambda c1,c2:c1*c2/(c1+c2))
+register('signal_frequency','cycles t','Hz',lambda cycles,t:cycles/t)
+register('transformer_emf_444','turns f flux','V',lambda turns,f,flux:4.44*turns*f*flux*.001,lambda **g:integer(g['turns']))
+register('rotor_speed_slip','poles f slip','rpm',lambda poles,f,slip:ns(f,poles)*(1-slip/100),lambda **g:poles(g['poles']) and 0<=g['slip']<=100,zero=('slip',))
+register('current_transformer_ratio','ip isr i','A',lambda ip,isr,i:i*isr/ip)
+register('field_voltage_mm','e d','V',lambda e,d:e*d*.001)
+register('three_phase_unity_mw','v i','MW',lambda v,i:math.sqrt(3)*v*i/1000)
+register('capacitor_charge_nf','c v','µC',lambda c,v:c*v*.001)
+register('sinusoidal_rms','v','V',lambda v:v/math.sqrt(2))
+register('current_density_mm','area i','A/mm²',lambda area,i:i/area)
+register('buck_ccm','v d','V',lambda v,d:v*d,lambda **g:0<g['d']<=1)
+register('shaft_power_kw','torque rpm','kW',lambda torque,rpm:2*math.pi*torque*rpm/60000)
+register('charge_ah','v i t','Ah',lambda v,i,t:i*t)
+register('conductance_ms','r','mS',lambda r:1/r)
+register('fault_mva','s x','MVA',lambda s,x:100*s/x)
+
 def calculate_engineering(plan):
     if not isinstance(plan,dict) or set(plan)!={'model','method','givens','output_unit'} or not isinstance(plan['method'],str) or plan['method'] not in REGISTRY: raise ValueError('engineering schema')
     fields,unit,fn,valid,signed,zero=REGISTRY[plan['method']]
@@ -125,7 +183,7 @@ UNIT_GROUPS=(
  {'W':1,'kW':1000,'MW':1e6},{'VA':1,'kVA':1000,'MVA':1e6},{'var':1,'kvar':1000,'Mvar':1e6},
  {'J':1,'mJ':.001,'kJ':1000},{'Pa':1,'kPa':1000,'MPa':1e6},{'m':1,'cm':.01,'mm':.001},
  {'N':1,'kN':1000},{'s':1,'ms':.001},{'Hz':1,'kHz':1000},
- {'1':1},{'%':1},{'pu':1},{'rpm':1},{'m/s':1},{'m/s²':1},{'kg/s':1},{'mol/L':1},{'PHP':1},{'PHP/year':1},{'units':1})
+ {'C':1,'µC':1e-6,'Ah':3600},{'F':1,'µF':1e-6,'nF':1e-9},{'S':1,'mS':.001},{'kWh':1,'Wh':.001},{'A-turns':1},{'A/mm²':1},{'1':1},{'%':1},{'pu':1},{'rpm':1},{'m/s':1},{'L/s':1,'m³/s':1000},{'m/s²':1},{'kg/s':1},{'mol/L':1},{'PHP':1},{'PHP/year':1},{'units':1})
 SUPERS=str.maketrans('⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺','0123456789-+')
 CHOICE=re.compile(r'^([+-]?(?:\d+(?:\.\d+)?|\.\d+))(?:\s*(?:[eE]|[×xX*]\s*10\s*\^?)\s*([+-]?\d+))?\s*(.*?)$')
 def match_engineering_choices(result,choices):

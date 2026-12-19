@@ -2770,11 +2770,10 @@ function veAnswersAgree(question,a,b) {
       return blocks.size===numbers.length&&numbers.every(n=>typeof blocks.get(n)==='string'&&veScanChoices(blocks.get(n)).length===4);
     }
     function veV3CanReuseDetail(entry,context){
-      return !!(entry&&(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')&&(entry.pythonDirect===true||entry.pythonDetailsReusable===true)&&entry.interpretationRepairStatus!=='disagreement'&&
-        entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&
-        veV3ComputedValue(entry.pythonCheck)&&typeof entry.steps==='string'&&entry.steps.trim()&&
-        context&&!context.image&&context.question===entry.question&&!veChoiceConflict(entry.question,entry.answer)&&
-        /^[A-D]/.test(entry.answer)&&entry.answer.trim()[0]===entry.pythonCheck.letter);
+      if(!entry||!(entry.actualScanVersion==='v3'||entry.scanVersion==='v3')||entry.interpretationRepairStatus==='disagreement'||typeof entry.steps!=='string'||!entry.steps.trim()||!context||context.question!==entry.question||veChoiceConflict(entry.question,entry.answer)||! /^[A-D]\.\s+\S/.test(entry.answer||''))return false;
+      if(entry.preparedAiSolution===true&&entry.reviewRequired===true&&['choice-consistent','legacy-agreement'].includes(entry.verificationStatus))return true;
+      if(entry.preparedRuleSolution===true&&!context.image&&['conjugate-identity','ideal-valve-conditional'].includes(entry.verificationStatus))return true;
+      return !!(!context.image&&(entry.pythonDirect===true||entry.pythonDetailsReusable===true)&&entry.pythonInputEvidence?.status==='source-matched'&&entry.pythonCheck?.status==='unique-match'&&veV3ComputedValue(entry.pythonCheck)&&entry.answer.trim()[0]===entry.pythonCheck.letter);
     }
     async function veOpenSolution(id) {
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
@@ -2782,6 +2781,7 @@ function veAnswersAgree(question,a,b) {
       const context = veQuickContext.get(id);
       if (!entry || !entry.quickOnly || !context || context.owner !== currentAuthUser?.id) return;
       const reusable=veV3PreviewRequested()?veV3CanReuseDetail(entry,context):(entry.localSolver===true||entry.calculationChecked===true)&&!!entry.steps&&!entry.reviewRequired;
+      if(veV3PreviewRequested()&&!reusable){showToast('Prepared solution unavailable. Review the original question or rescan.');return;}
       if(!reusable && Date.now()<scanCooldownUntil){showToast(`AI cooldown: ${Math.ceil((scanCooldownUntil-Date.now())/1000)}s remaining.`);return;}
       const scanConsent=reusable?null:await veAskScanPermission('follow-up');if(!reusable&&!scanConsent)return;
       veDetailBusy = true;
@@ -4390,7 +4390,9 @@ function veV3MarkSymbols(q){
           card.className='bg-[#112240] border border-[#1E3A5F] rounded-xl px-3 py-2 space-y-1';
           const longReview=draft.reviewRequired&&draft.answer.length>150;
           card.innerHTML=`<div class="flex items-center gap-2 flex-wrap"><span class="text-xs text-slate-400">${draft.questionNumber===null ? "Unnumbered item "+draft.displayQuestionNumber : "Q"+draft.questionNumber}</span><span class="flex-1 min-w-0 break-words text-sm font-bold ${draft.reviewRequired ? "text-amber-300" : draft.calculationChecked ? "text-emerald-400" : "text-slate-200"}">${escapeHtml(longReview?'Review required':draft.answer)}</span><button type="button" id="ve-detail-${escapeHtml(draft.id)}" class="border border-slate-600 rounded-full px-3 py-1 text-xs text-slate-200 font-semibold disabled:opacity-50">Solution</button></div><details class="text-[11px] text-slate-400"><summary class="cursor-pointer">Question · ${draft.localSolver ? (draft.cacheHit?'Repeated local calculation · rechecked':'Local calculation · check givens') : 'View question'}</summary><div class="mt-2 text-slate-200 ve-scan-question">${veFormatScanQuestion(draft.question)}</div></details>`;
-          card.querySelector('button').onclick=()=>veOpenSolution(draft.id);
+          const detailButton=card.querySelector('button');
+          if(veV3PreviewRequested()&&!veV3CanReuseDetail(veResults.find(x=>x.draftId===draft.id),veQuickContext.get(draft.id))){detailButton.textContent='Solution unavailable';detailButton.disabled=true;}
+          detailButton.onclick=()=>veOpenSolution(draft.id);
           if(longReview){const detail=document.createElement('details');detail.className='text-xs text-amber-300';const title=document.createElement('summary');title.className='cursor-pointer';title.textContent='Why review is needed';const reason=document.createElement('p');reason.className='mt-1 break-words';reason.textContent=draft.answer;detail.append(title,reason);card.appendChild(detail);}
           if(veQuickContext.get(draft.id)?.originalImage){
             const re=document.createElement('button');re.type='button';re.className='text-xs text-amber-300 underline';re.textContent=veV3PreviewRequested()?'Re-read original photo':draft.reviewRequired?'Review original choices':'Re-read choices';re.onclick=()=>veRecheckChoice(draft.id);card.appendChild(re);

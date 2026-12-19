@@ -1140,12 +1140,12 @@ export default async function handler(req, res) {
       batch=batch.filter(q=>{
         const identity=q.needsImage===false&&v3.conjugateProductIdentity(q.question,printedChoices);
         if(identity){
-          directResults.push({...identity,batchId:q.id,question:q.question,subject:'MATH',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'complex-identity',reviewRequired:false,calculationChecked:false,verificationStatus:'conjugate-identity'});
+          directResults.push({...identity,batchId:q.id,question:q.question,subject:'MATH',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'complex-identity',preparedRuleSolution:true,reviewRequired:false,calculationChecked:false,verificationStatus:'conjugate-identity'});
           return false;
         }
         const rule=q.needsImage===false&&v3.valveInvariant(q.question,printedChoices);
         if(!rule)return true;
-        directResults.push({...rule,batchId:q.id,question:q.question,subject:'ESAS',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'energy-balance',reviewRequired:false,calculationChecked:false,verificationStatus:'ideal-valve-conditional'});
+        directResults.push({...rule,batchId:q.id,question:q.question,subject:'ESAS',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'energy-balance',preparedRuleSolution:true,reviewRequired:false,calculationChecked:false,verificationStatus:'ideal-valve-conditional'});
         return false;
       });
       if(!batch.length)return directOnly();
@@ -1783,9 +1783,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             const detail=record&&['python-agreement-conditional','python-primary-conditional'].includes(primary.verificationStatus)&&item.interpretationRepairStatus!=='disagreement'&&(!primary.aiCandidateAnswer||primary.verificationStatus==='python-agreement-conditional')?sourceFallbackV3.directStudyDetails(record,computed,screened.evidence.get(item.batchId)):{};
             return detail?.steps?{...primary,...detail,pythonDetailsReusable:true}:primary;
           }
-          return {...primary,answerSource:'ai',reviewRequired:true};
+          return {...primary,answerSource:'ai',reviewRequired:true,...v3.preparedV3Explanation(primary,item.explanation)};
         }
-        return {...pythonV3.applyPythonCheck(evidenced,computed),answerSource:'ai'};
+        const checked=pythonV3.applyPythonCheck(evidenced,computed);
+        return {...checked,answerSource:'ai',...(quick?v3.preparedV3Explanation(checked,item.explanation):{})};
       }));
       return measuredReply(200,withDirect({problems,model:activeModel,scanVersion:'v3',scanStatus:responsePartial||problems.some(p=>/^(?:Review required|cannot determine|insufficient|unknown|not enough)/i.test(p.answer))?'PARTIAL':'OK',
         missingIds:batch.filter(q=>!recoveredById.has(q.id)).map(q=>q.id),attempts,retryAfterSeconds,

@@ -9,6 +9,7 @@ function rule(subject,method,output,template,formula){
  const pattern=template.replace(/\b(?:Find|Determine|Calculate|Compute|Obtain|Evaluate)(?= )/gi,()=>REQUEST_WORDS)
   .replace(/@([a-z][a-z0-9_]*)/g,(_,key)=>'(?<'+key+'>'+N+')')
   .replace(/#years/g,'(?<years>one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[0-9]+)')
+  .replace(/#count/g,'(?<count>one|two|three|four|five|six|seven|eight|nine|ten|[0-9]+)')
   .replace(/#poles/g,'(?<poles>two|four|six|eight|ten|twelve|[0-9]+)');
  rules.push({subject,method,output,pattern:new RegExp('^'+pattern+'[.?]?$'),formula});
 }
@@ -138,6 +139,95 @@ es('depreciation','PHP/year',String.raw`Equipment costing ₱@cost has a salvage
 es('carnot_efficiency','%',String.raw`A heat engine operates between reservoirs at @th K and @tc K\. Find (?:its|the) maximum theoretical efficiency`,'ηmax = 1−TC/TH');
 es('kinetic_energy','J',String.raw`Determine (?:the )?kinetic energy of a @mass kg object moving at @v m/s`,'KE = ½mv²');
 es('axial_stress','MPa',String.raw`A steel rod with a cross-sectional area of @area mm² carries an axial tensile force of @force kN\. Determine (?:the )?tensile stress`,'σ = F/A');
+
+// EE qualification repairs: full-source grammars with explicit quantity roles.
+// The same method applies to alternative wording and arbitrary valid values;
+// answer options never select the equation or fill an absent quantity.
+ee('three_phase_conductor_loss','W',String.raw`(?:A|The) balanced three-phase (?:line|feeder) (?:carries|conducts) @i A(?: (?:per phase|in each conductor))?[,;.] resistance (?:is |of )?@r Ω per (?:phase )?conductor\. Determine (?:its |the )?total (?:copper|resistive|I²R) loss`,'Pcu = 3I²Rphase');
+ee('three_phase_conductor_loss','W',String.raw`(?:A|The) balanced three-phase (?:line|feeder) has @r Ω resistance per (?:phase )?conductor and carries @i A(?: line current)?\. Determine (?:its |the )?total (?:copper|resistive) loss`,'Pcu = 3I²Rphase');
+ee('transformer_fractional_copper_loss','W',String.raw`At full[- ]load, (?:a|the) transformer has @copper W copper loss\. Find (?:the )?copper loss at @load% (?:of (?:its |the )?)?rated current`,'Pcu = Pcu,FL × (I/Irated)²');
+ee('transformer_fractional_copper_loss','W',String.raw`(?:A|The) transformer has (?:a )?full[- ]load copper loss of @copper W\. Determine (?:its |the )?copper loss (?:when operating )?at @load% of (?:its |the )?rated current`,'Pcu = Pcu,FL × (I/Irated)²');
+ee('reactive_from_real_pf','kvar',String.raw`(?:A|The) @p kW load (?:operates|runs) at (?:a )?@pf lagging power factor\. Find (?:the )?reactive power(?: before correction)?`,'Q = P tan(arccos PF)');
+ee('reactive_from_real_pf','kvar',String.raw`(?:A|The) load (?:absorbs|consumes|draws) @p kW(?: of real power)? at (?:a )?lagging power factor of @pf\. Determine (?:its |the )?reactive power`,'Q = P tan(arccos PF)');
+ee('inductor_energy_henry','J',String.raw`(?:A|An|The) (?:ideal |linear )?@l H inductor carries @i A(?: DC)?\. Determine (?:its |the )?(?:stored magnetic energy|magnetic energy stored|energy stored)`,'E = ½LI²');
+ee('inductor_energy_henry','J',String.raw`(?:A|An|The) (?:ideal |linear )?inductor (?:of|with inductance) @l H carries (?:a current of )?@i A(?: DC)?\. Find (?:its |the )?(?:stored magnetic energy|magnetic energy stored|energy stored)`,'E = ½LI²');
+ee('dc_motor_input_power','W',String.raw`(?:A|The) @v V DC motor (?:draws|takes) @i A\. Determine (?:its |the )?electrical input power`,'Pin = VI');
+ee('dc_motor_input_power','W',String.raw`(?:A|The) DC motor (?:draws|takes) @i A (?:from|at) (?:a )?@v V(?: supply)?\. Find (?:its |the )?electrical input power`,'Pin = VI');
+ee('inductive_reactance_mh','Ω',String.raw`(?:A|An|The) @l mH inductor (?:carries a|is supplied with a) @f Hz sinusoidal current\. Determine (?:its |the )?inductive reactance`,'XL = 2πfL');
+ee('inductive_reactance_mh','Ω',String.raw`Find (?:the )?inductive reactance of (?:a|an) @l mH inductor at @f Hz`,'XL = 2πfL');
+ee('capacitive_reactance_uf','Ω',String.raw`Find (?:the )?capacitive reactance of (?:a|an) @c µF capacitor at @f Hz`,'XC = 1/(2πfC)');
+ee('capacitive_reactance_uf','Ω',String.raw`(?:A|The) @c µF capacitor is (?:connected to|driven by) (?:a )?@f Hz (?:sinusoidal )?(?:source|supply)\. Determine (?:its |the )?capacitive reactance`,'XC = 1/(2πfC)');
+
+// ESAS: preserve explicit physical roles, SI scale and boundary conditions.
+// These are source grammars, not answer-key patterns; all numeric inputs vary.
+es('book_value_sl','PHP',String.raw`(?:An|The) asset costs (?:₱|P)@cost, salvage value (?:₱|P)@salvage, with useful life @years years\. Under straight-line depreciation, find book value at the end of year @age`,'BV = C − t(C−S)/n');
+es('book_value_sl','PHP',String.raw`(?:A|The) machine costs (?:₱|P)@cost and has (?:a )?salvage value of (?:₱|P)@salvage after @years years\. Using straight-line depreciation, determine (?:its |the )?book value after @age years`,'BV = C − t(C−S)/n');
+es('refrigerator_cop','1',String.raw`(?:A|The) refrigerator (?:removes|extracts) @q kJ from the cold (?:compartment|space) each cycle and (?:consumes|requires) @work kJ (?:of )?work in that cycle\. Determine (?:its |the )?COP`,'COPR = QL/W');
+es('refrigerator_cop','1',String.raw`(?:A|The) refrigerator (?:removes|extracts) @q kJ of heat per cycle from (?:its |the )?cold space and requires @work kJ of work per cycle\. Find (?:its |the )?coefficient of performance`,'COPR = QL/W');
+es('hydrostatic_gauge','kPa',String.raw`(?:A|The) stationary liquid of density @density kg/m³ has an open free surface\. Find gauge pressure @h m below it, using g\s*=\s*@g m/s²`,'Pg = ρgh');
+es('hydrostatic_gauge','kPa',String.raw`(?:A|The) static liquid has density @density kg/m³ and an open surface\. Use g\s*=\s*@g m/s²\. Determine (?:the )?gauge pressure at a depth of @h m`,'Pg = ρgh');
+es('work_aligned','J',String.raw`(?:A|The) constant horizontal force of @force N moves an object @d m in the direction of the force\. Find (?:the )?work done`,'W = Fd');
+es('work_aligned','J',String.raw`(?:A|The) body is displaced @d m in the direction of a constant @force N force\. Determine (?:the )?work done by (?:the|that) force`,'W = Fd');
+es('inelastic_opposed','m/s',String.raw`(?:A|The) @m1 kg (?:cart|body) moves right at @v1 m/s and collides with a @m2 kg (?:cart|body) moving left at @v2 m/s\. They stick together\. Find (?:the )?final signed velocity \(right positive\)`,'vf = (m₁v₁−m₂v₂)/(m₁+m₂)');
+es('inelastic_opposed','m/s',String.raw`(?:A|The) @m1 kg cart moving right at @v1 m/s strikes a @m2 kg cart moving left at @v2 m/s\. The carts stick together\. Determine (?:the )?final signed velocity \(right positive\)`,'vf = (m₁v₁−m₂v₂)/(m₁+m₂)');
+es('carnot_efficiency','%',String.raw`(?:A|The) reversible heat engine receives heat at @th K and rejects heat at @tc K\. Determine (?:its |the )?thermal efficiency`,'η = 1−TC/TH');
+es('carnot_efficiency','%',String.raw`(?:A|The) reversible heat engine operates between a hot reservoir at @th K and a cold reservoir at @tc K\. Find (?:its |the )?thermal efficiency`,'η = 1−TC/TH');
+es('beam_reaction_n','N',String.raw`(?:A|The) simply supported (?:weightless|massless) beam spans @span m\. A downward point (?:force|load) of @force N is applied @distance m from the left support\. Find (?:the )?vertical reaction at the right support`,'RB = Fa/L');
+es('beam_reaction_n','N',String.raw`(?:A|The) weightless simply supported beam of span @span m carries a downward point load of @force N at @distance m from its left support\. Determine (?:the )?right support reaction`,'RB = Fa/L');
+es('net_force','N',String.raw`(?:A|The) (?:body|object|cart) of mass @mass kg accelerates at @a m/s²\. Determine (?:the |its )?net force`,'Fnet = ma');
+es('net_force','N',String.raw`Find (?:the )?net force on a @mass kg (?:body|object) accelerating at @a m/s²`,'Fnet = ma');
+es('sensible_heat','kJ',String.raw`Heat @mass kg of water through @delta °C without phase change\. Take specific heat as @c kJ/\(kg·°C\)\. Find (?:the )?required heat`,'Q = mcΔT');
+es('sensible_heat','kJ',String.raw`(?:A|The) @mass kg sample of water is heated by @delta °C without phase change\. Its specific heat is @c kJ/\(kg·°C\)\. Determine (?:the )?heat absorbed`,'Q = mcΔT');
+es('pipe_flow_cm','L/s',String.raw`(?:An|The) incompressible (?:liquid|fluid) flows at mean speed @v m/s in a circular pipe with internal diameter @d cm\. Find volumetric flow in L/s`,'Q = πd²v/4');
+es('pipe_flow_cm','L/s',String.raw`(?:A|The) full circular pipe of internal diameter @d cm carries incompressible liquid at mean speed @v m/s\. Determine volumetric flow in L/s`,'Q = πd²v/4');
+es('kinetic_energy','J',String.raw`(?:A|The) (?:cart|body|object) of mass @mass kg (?:travels|moves) at @v m/s\. Determine (?:its |the )?translational kinetic energy`,'KE = ½mv²');
+es('thermal_extension_micro','mm',String.raw`(?:A|The) freely expanding bar has length @length m and (?:linear expansion )?coefficient @alpha×10⁻⁶ */°C\. Its temperature rises by @delta °C\. Find (?:its |the )?extension`,'ΔL = αLΔT');
+es('thermal_extension_micro','mm',String.raw`(?:An|The) unrestrained rod has length @length m and linear expansion coefficient @alpha×10⁻⁶ */°C\. Its temperature increases by @delta °C\. Determine (?:its |the )?extension`,'ΔL = αLΔT');
+es('axial_stress','MPa',String.raw`(?:A|The) prismatic bar under uniform axial tension carries @force kN on cross-sectional area @area mm²\. Find (?:the )?normal stress`,'σ = F/A');
+es('rigid_tank_pressure','kPa',String.raw`(?:An|The) ideal gas at @p kPa absolute and @t1 K occupies @volume m³ in a sealed rigid tank\. Heat it to @t2 K\. Find (?:the )?final absolute pressure`,'P₂ = P₁T₂/T₁');
+es('rigid_tank_pressure','kPa',String.raw`(?:A|The) sealed rigid tank of volume @volume m³ contains ideal gas at @p kPa absolute and @t1 K\. The gas is heated to @t2 K\. Determine (?:the )?final absolute pressure`,'P₂ = P₁T₂/T₁');
+es('semiannual_interest','PHP',String.raw`(?:An|The) account receives a single deposit of (?:₱|P)@principal at @rate% nominal annual interest compounded semiannually\. Find (?:its |the )?value after @years years`,'F = P(1+r/2)^(2t)');
+es('semiannual_interest','PHP',String.raw`(?:A|The) single investment of (?:₱|P)@principal earns @rate% nominal annual interest compounded twice per year\. Determine (?:its |the )?future value after @years years`,'F = P(1+r/2)^(2t)');
+
+// Additional explicit EE quantity-role grammars.
+ee('feeder_drop_m','V',String.raw`A two-wire DC feeder is @length m long one-way\. Each conductor has resistance @r Ω/km\. The load draws @i A\. Find voltage drop across the complete loop`,'ΔV = 2ℓrI/1000');
+ee('voltage_divider','V',String.raw`A @v V source is connected across @r1 kΩ and @r2 kΩ in series\. Find the voltage across the @target kΩ resistor`,'Vtarget = V Rtarget/(R1+R2)');
+ee('kcl_branch','A',String.raw`At a junction, @i1 A and @i2 A enter; @i3 A leaves through one branch\. Determine the current leaving through the other branch`,'Iout = I1+I2−I3');
+ee('rotor_frequency','Hz',String.raw`An? #poles-pole induction motor is supplied at @f Hz and runs at @rpm rpm\. Determine its rotor current frequency`,'fr = f(1−Nr/Ns), Ns = 120f/p');
+ee('wye_resistive_line','A',String.raw`A balanced wye load has phase resistance @r Ω, supplied at @v V line-to-line\. Determine line current to the nearest @precision A`,'IL = VL/(√3 Rphase)');
+ee('equal_parallel_current','A',String.raw`A @v V DC supply feeds #count @r Ω resistors connected in parallel\. Determine the total source current`,'I = nV/R');
+ee('ideal_transformer_current','A',String.raw`A lossless transformer has a @vp V primary and a @vs V secondary\. A @i A secondary current flows\. Find primary current`,'Ip = Vs Is/Vp');
+ee('diode_forward_current','mA',String.raw`A silicon diode with constant @vd V forward drop is in series with @r Ω and a @v V DC source\. Find forward current`,'I = (V−Vd)/R');
+ee('series_rl_current','A',String.raw`A @v V RMS source supplies a series circuit with resistance @r Ω and inductive reactance @xl Ω\. Find the RMS current`,'I = V/√(R²+XL²)');
+ee('pf_from_pq','1',String.raw`A single-phase load absorbs @p kW and @q kvar inductive\. Find its power factor`,'PF = P/√(P²+Q²)');
+ee('generator_emf','V',String.raw`A DC generator delivers @i A through its armature resistance of @r Ω\. Terminal voltage is @v V; neglect brush drop\. Find generated emf`,'Eg = Vt+IaRa');
+ee('energy_minutes','kWh',String.raw`A @p kW motor runs for @t minutes at its stated electrical input power\. Find consumed energy`,'E = P t/60');
+ee('mmf','A-turns',String.raw`A @turns-turn coil carries @i A\. Find its magnetomotive force`,'MMF = NI');
+ee('inverting_gain','V',String.raw`An ideal inverting op-amp has @rf kΩ feedback resistance and @ri kΩ input resistance\. With @v V input and no saturation, find output voltage`,'Vo = −Rf Vi/Ri');
+ee('rlc_resonance_uf','Hz',String.raw`For a series RLC circuit with L\s*=\s*@l H and C\s*=\s*@c µF, find resonant frequency`,'f = 1/(2π√LC)');
+ee('base_impedance','Ω',String.raw`On a three-phase base of @s MVA and @v kV line-to-line, determine base impedance`,'Zbase = VLL²/S');
+ee('three_phase_reactive','kvar',String.raw`A balanced three-phase load draws @i A at @v V line-to-line and @pf lagging power factor\. Find reactive power`,'Q = √3 VL IL √(1−PF²)');
+ee('loop_dissipation','W',String.raw`A cable carries @i A and has total loop resistance @r Ω\. Find power dissipated in the cable`,'P = I²Rloop');
+ee('alternator_frequency','Hz',String.raw`An? #poles-pole synchronous generator rotates at @rpm rpm\. Determine generated electrical frequency`,'f = pN/120');
+ee('motor_shaft_efficiency','%',String.raw`A motor delivers @out kW shaft power while drawing @p kW electrical power\. Find efficiency`,'η = Pout/Pin × 100%');
+ee('wheatstone_r4','Ω',String.raw`A Wheatstone bridge is balanced when R1/R2=R3/R4\. If R1=@r1 Ω, R2=@r2 Ω and R3=@r3 Ω, find R4`,'R4 = R2 R3/R1');
+ee('bjt_collector_beta','mA',String.raw`A transistor has β=@beta and base current @ib µA in forward-active operation\. Find collector current`,'IC = βIB');
+ee('rc_tau_uf','s',String.raw`An initially uncharged @c µF capacitor charges through @r kΩ\. Determine the time constant`,'τ = RC');
+ee('series_caps_uf','µF',String.raw`Two capacitors of @c1 µF and @c2 µF are connected in series\. Determine equivalent capacitance`,'Ceq = C1 C2/(C1+C2)');
+ee('signal_frequency','Hz',String.raw`A sinusoidal signal completes @cycles cycles in @t s\. Determine frequency`,'f = N/t');
+ee('transformer_emf_444','V',String.raw`A transformer secondary has @turns turns, frequency @f Hz and maximum sinusoidal core flux @flux mWb\. Determine RMS induced emf using 4\.44 factor`,'E = 4.44fNΦmax');
+ee('rotor_speed_slip','rpm',String.raw`An? #poles-pole motor operates at @f Hz with @slip% slip\. Determine rotor speed`,'Nr = (120f/p)(1−s)');
+ee('current_transformer_ratio','A',String.raw`An ideal current transformer is rated @ip:@isr A\. If primary current is @i A, find secondary current`,'Is = Ip(actual) × Is(rated)/Ip(rated)');
+ee('field_voltage_mm','V',String.raw`A uniform electric field of @e V/m exists between parallel plates @d mm apart\. Find voltage difference magnitude`,'V = E d');
+ee('three_phase_unity_mw','MW',String.raw`A three-phase @v kV load draws @i A at unity power factor\. Find active power in MW`,'P = √3 VL IL');
+ee('capacitor_charge_nf','µC',String.raw`A @c nF capacitor is charged to @v V\. Find its charge`,'Q = CV');
+ee('sinusoidal_rms','V',String.raw`A sinusoidal voltage has @v V peak\. Determine RMS voltage`,'Vrms = Vpeak/√2');
+ee('current_density_mm','A/mm²',String.raw`A copper conductor has cross section @area mm² and carries @i A\. Find average current density in A/mm²`,'J = I/A');
+ee('buck_ccm','V',String.raw`An ideal continuous-conduction buck converter has @v V DC input and duty ratio @d\. Find steady-state output voltage`,'Vo = D Vin');
+ee('shaft_power_kw','kW',String.raw`A motor develops @torque N·m shaft torque at @rpm rpm\. Determine mechanical power`,'P = 2πNT/60');
+ee('charge_ah','Ah',String.raw`A @v V battery bank supplies a steady @i A for @t hours\. Determine charge removed`,'Q = It');
+ee('conductance_ms','mS',String.raw`A resistor has resistance @r kΩ\. Find its conductance`,'G = 1/R');
+ee('fault_mva','MVA',String.raw`A @s MVA source has @x% reactance on its own base\. Neglect resistance; find three-phase short-circuit MVA at its terminals`,'Ssc = Sbase/Xpu');
 export function engineeringSourcePlan(q){
  if(typeof q!=='string'&&q?.needsImage!==false)return null;
  const raw=typeof q==='string'?q:q?.question;

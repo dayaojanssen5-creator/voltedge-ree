@@ -112,8 +112,8 @@ def calculate_math(plan):
         schema('sum'); t=c('sum',2,12); v=sp.Rational(sum(a+b==t for a in range(1,7) for b in range(1,7)),36)
     elif m=='die_exactly_one':
         schema('face'); c('face',1,6); v=sp.Rational(2)*sp.Rational(1,6)*sp.Rational(5,6)
-    elif m=='two_red':
-        schema('red','blue'); r,b=c('red',0,10000),c('blue',0,10000); need(r+b>=2); v=sp.Rational(r*(r-1),(r+b)*(r+b-1))
+    elif m in ('two_red','two_blue'):
+        schema('red','blue'); r,b=c('red',0,10000),c('blue',0,10000); need(r+b>=2); k=r if m=='two_red' else b; v=sp.Rational(k*(k-1),(r+b)*(r+b-1))
     elif m in ('population_variance','population_sd','sample_variance'):
         schema('values'); a=g['values']; need(isinstance(a,list) and 2<=len(a)<=40); a=list(map(num,a)); mean=sum(a)/len(a)
         v=sum((x-mean)**2 for x in a)/(len(a)-(m=='sample_variance'))
@@ -154,10 +154,13 @@ def calculate_math(plan):
         roots=sorted(float(r.evalf()) for r in ((-b-sp.sqrt(disc))/(2*a),(-b+sp.sqrt(disc))/(2*a)))
         need(all(math.isfinite(r) and abs(r)<=1e50 for r in roots) and roots[0]<roots[1])
         return {'model':'math_registered','method':m,'unit':u,'rootValues':roots}
-    elif m=='positive_root':
+    elif m in ('positive_root','larger_root'):
         schema('expression'); P=poly(g['expression'],X,degree=2); need(P.degree()==2)
         a,b,d=P.nth(2),P.nth(1),P.nth(0); disc=b*b-4*a*d; need(disc>=0)
-        roots={(-b+sp.sqrt(disc))/(2*a),(-b-sp.sqrt(disc))/(2*a)}; pos=[r for r in roots if r>0]; need(len(pos)==1); v=pos[0]
+        roots={(-b+sp.sqrt(disc))/(2*a),(-b-sp.sqrt(disc))/(2*a)}
+        if m=='larger_root': need(len(roots)==2); v=max(roots)
+        else:
+            pos=[r for r in roots if r>0]; need(len(pos)==1); v=pos[0]
     elif m=='rectangle_max':
         schema('perimeter',units=('cm²','m²')); a=n('perimeter'); need(a>0); v=(a/4)**2
     elif m=='newton_step':
@@ -220,6 +223,7 @@ def match_math_choices(result,choices):
             if not t.endswith(' '+unit): return {'status':'unparseable-choices'}
             t=t[:-len(unit)].strip()
         try:
+            if re.fullmatch(r'[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?',t): t=t.replace(',','')
             if re.fullmatch(r'[+-]?\d+(?:\.\d+)?',t):
                 target=float(num(t)); tol=.5*10**(-len(t.partition('.')[2])) if '.' in t else 0
             elif re.fullmatch(r'[+-]?\d+/\d+',t):

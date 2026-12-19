@@ -118,6 +118,7 @@ MATH_REFERENCE_TITLES = {
     'determinant_2x2': "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
     'larger_eigenvalue': 'Eigenvalues of a square matrix',
     'die_exactly_one': 'Permutations, Combinations & Binomial Probability',
+    'two_blue': 'Conditional probability and multiplication rule',
     'two_red': 'Conditional probability and multiplication rule',
     'sample_variance': 'Normal Distribution Z-Score & Sample Variance',
     'complex_magnitude': 'Complex Number Polar & Rectangular Conversion',
@@ -133,6 +134,7 @@ MATH_REFERENCE_TITLES = {
     'combination': 'Permutations, Combinations & Binomial Probability',
     'permutation': 'Permutations, Combinations & Binomial Probability',
     'log_equation': 'Exponent, Radical and Logarithm Laws',
+    'larger_root': 'Quadratic Formula & Discriminant',
     'positive_root': 'Quadratic Formula & Discriminant',
     'quadratic_roots': 'Quadratic Formula & Discriminant',
     'rectangle_max': 'Critical Points, Extrema and Inflection Points',
@@ -143,6 +145,24 @@ MATH_REFERENCE_TITLES = {
 }
 # Read-only exact-topic references. Do not imply unsupported Vault coverage.
 ENGINEERING_REFERENCE_TITLES = {
+ 'book_value_sl':'Straight-Line & Declining Balance Depreciation',
+ 'work_aligned':'Work, Kinetic Energy & Impulse-Momentum',
+ 'inelastic_opposed':'Work, Kinetic Energy & Impulse-Momentum',
+ 'beam_reaction_n':'Right reaction for a single point load',
+ 'net_force':'Newton’s second law',
+ 'pipe_flow_cm':'Fluid Mechanics: Continuity & Bernoulli Equation',
+ 'thermal_extension_micro':'Thermal expansion and constrained stress',
+ 'rigid_tank_pressure':'Ideal Gas Law & First Law of Thermodynamics',
+ 'semiannual_interest':'Compound Interest & Future/Present Worth',
+
+ 'three_phase_conductor_loss':"Ohm's law and basic DC power",
+ 'transformer_fractional_copper_loss':'Transformer Voltage Regulation & Efficiency',
+ 'reactive_from_real_pf':'Complex AC power',
+ 'inductor_energy_henry':'Energy Stored in Inductor & Capacitor',
+ 'dc_motor_input_power':"Ohm's law and basic DC power",
+ 'inductive_reactance_mh':'Series RLC impedance magnitude',
+ 'capacitive_reactance_uf':'Series RLC impedance magnitude',
+
  'series_parallel_current':'Series and parallel resistance',
  'three_phase_line_power':'Balanced Three-Phase Power (Line Values)',
  'pf_correction':'Power Factor Correction Capacitor kVAR',
@@ -211,6 +231,8 @@ ENGINEERING_REFERENCE_TITLES = {
 }
 # These are supporting topics rather than a one-to-one formula reference.
 ENGINEERING_PARTIAL_REFERENCES = {
+ 'inelastic_opposed',
+ 'three_phase_conductor_loss','inductive_reactance_mh','capacitive_reactance_uf',
  'series_parallel_current','series_rlc_current','base_impedance','reflected_resistance',
  'voltage_regulation','per_unit_impedance','mutual_induction','shaft_power',
  'opposed_sources','feeder_voltage_drop','base_current','faraday_sinusoidal',

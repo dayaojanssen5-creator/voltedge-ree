@@ -6,7 +6,7 @@ const stemOf=q=>{
  const raw=String(typeof q==='string'?q:q?.question??'');
  const marks=[...raw.matchAll(/(?:^|\n)\s*([A-D])[.)]\s+/g)];
  if(marks.length!==4||marks.map(m=>m[1]).join('')!=='ABCD')return '';
- return raw.slice(0,marks[0].index).trim().replace(/^\d+[.)]\s+/,'').replace(/[−–]/g,'-').replace(/[′’]/g,"'").replace(/[₀₁₂]/g,c=>String('₀₁₂'.indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^('+[...m].map(c=>plain[supers.indexOf(c)]).join('')+')').replace(/\s+/g,' ').trim().replace(/[.?]$/,'');
+ return raw.slice(0,marks[0].index).trim().replace(/^\d+[.)]\s+/,'').replace(/[−–]/g,'-').replace(/[′’]/g,"'").replace(/[₀₁₂]/g,c=>String('₀₁₂'.indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g,m=>'^('+[...m].map(c=>plain[supers.indexOf(c)]).join('')+')').replace(/\s+/g,' ').replace(/\s*=\s*/g,'=').trim().replace(/[.?]$/,'');
 };
 const N='[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)';
 const expr='[0-9xyie+*/().^ ln-]{1,100}';
@@ -65,6 +65,20 @@ export function mathSourcePlan(q){
  if(m=s.match(re('Apply one bisection step to f\\(x\\)=('+expr+') on \\[('+N+'),('+N+')\\]\\. What is the midpoint evaluated in that first step')))return p('bisection_mid',{expression:m[1],lower:m[2],upper:m[3]});
  if(m=s.match(re('Solve ('+expr+')=('+N+') and ('+expr+')=('+N+')\\. Find x')))return p('linear_system_x',{left1:m[1],right1:m[2],left2:m[3],right2:m[4]});
 
+
+ // Explicit alternate wording; mathematical targets are selected from stems alone.
+ if(m=s.match(re('How many distinct unordered groups of (\\d+) can be selected from (\\d+) people')))return p('combination',{n:m[2],k:m[1]});
+ if(m=s.match(re('Two sides of a triangle are ('+N+') (cm|m) and ('+N+') \\2 with included angle ('+N+')(?:°| degrees)\\. Determine the opposite side')))return p('cosine_rule',{a:m[1],b:m[3],degrees:m[4]},m[2]);
+ if(m=s.match(re('A bag (?:has|contains) (\\d+) red balls and (\\d+) blue balls\\. Draw two without replacement\\. Find the probability that both are (blue|red)')))return p(m[3].toLowerCase()==='blue'?'two_blue':'two_red',{red:m[1],blue:m[2]});
+ if(m=s.match(re('Apply one Newton-Raphson iteration from x0=('+N+') to f\\(x\\)=('+expr+')\\. Find x1')))return p('newton_step',{at:m[1],expression:m[2]});
+ if(m=s.match(re('Find the larger root of ('+expr+')=0')))return p('larger_root',{expression:m[1]});
+ if(m=s.match(re('A geometric series (?:begins with|has first term) ('+N+') and common ratio ('+N+')\\. Determine the sum of its first (\\d+) terms')))return p('gp_sum',{first:m[1],ratio:m[2],n:m[3]});
+ if(m=s.match(re('Solve dy/dx=('+N+')y with y\\(0\\)=('+N+')\\. Find y at x=('+expr+')')))return p('exponential_ode',{rate:m[1],initial:m[2],at:m[3]});
+ if(m=s.match(re('Determine the modulus of the complex number ([0-9ij+ .-]+)')))return /[ij]/.test(m[1])&&!/i.*j|j.*i/.test(m[1])?p('complex_magnitude',{expression:m[1].replace(/j/g,'i')}):null;
+ if(m=s.match(re('For the data ('+N+'(?:,\\s*'+N+')+), compute the sample variance using denominator n-1')))return p('sample_variance',{values:nums(m[1])});
+ if(m=s.match(re('Find the distance between \\(('+N+'),\\s*('+N+')\\) and \\(('+N+'),\\s*('+N+')\\)')))return p('point_distance',{x1:m[1],y1:m[2],x2:m[3],y2:m[4]});
+ if(m=s.match(re('An arithmetic (?:sequence|progression) has first term ('+N+') and common difference ('+N+')\\. Find term number (\\d+)')))return p('ap_term',{first:m[1],difference:m[2],n:m[3]});
+ if(m=s.match(re('Find the perpendicular distance from point \\(('+N+'),\\s*('+N+')\\) to the line ('+expr+')=0')))return p('point_line_distance',{x:m[1],y:m[2],expression:m[3]});
  // Alternative source structures for the same bounded mathematical methods.
  if(m=s.match(re('Differentiate f\\(x\\)=('+expr+') and evaluate the result at x=('+N+')')))return p('derivative',{expression:m[1],at:m[2]});
  if(m=s.match(re('Find the definite integral of ('+expr+') between x=('+expr+') and x=('+expr+')')))return p('integral',{expression:m[1],lower:m[2],upper:m[3]});
