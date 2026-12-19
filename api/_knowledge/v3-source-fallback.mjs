@@ -71,6 +71,10 @@ for(const u of ['cm','mm','m']){
  quantities('The (?:perpendicular )?legs of a right triangle measure @leg_a['+u+'] and @leg_b['+u+']\\. ASKhypotenuse',['right_triangle'],'hypotenuse',u);
  quantities('(?:A|The) rectangle is @length['+u+'] long and has an area of @area['+u+'²]\\. ASKwidth',['rectangle_area'],'width',u);
 }
+quantities('(?:A|The) @voltage[V] source supplies (?:a |an )?@resistance[Ω|kΩ|MΩ] resistor\\. ASKcurrent',['dc_ohm'],'current','A');
+quantities('(?:A|The) @capacitance[µF|nF|pF|F] capacitor is (?:initially )?charged to @voltage[V]\\. ASK(?:stored energy|energy stored)',['capacitor_energy'],'energy','J');
+quantities('(?:A|The) series RLC circuit has R *= *@resistance[Ω], X_L *= *@inductive_reactance[Ω](?:,)? and X_C *= *@capacitive_reactance[Ω]\\. ASK(?:impedance magnitude|magnitude of (?:its|the) impedance)',['series_rlc_magnitude'],'impedance_magnitude','Ω');
+quantities('Water flows at @speed[m/s] through a (?:pipe|duct) with a cross-sectional area of @area[mm²|cm²|m²]\\. ASK(?:volumetric flow(?: rate)?|flow rate)',['incompressible_flow'],'flow','L/s');
 export function sourceFallbackPlan(original){
  if(original?.needsImage!==false||typeof original.question!=='string'||original.question.length>2200)return null;
  const raw=original.question;
@@ -79,7 +83,7 @@ export function sourceFallbackPlan(original){
  if(starts.length!==1)return null;
  const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
  // DC current gain from two explicitly labelled, same-unit current magnitudes.
- const bjt=stem.match(/^(?:If in a (?:transistor|BJT),?|(?:A|The) (?:transistor|BJT) has) (?:I_?[Cc]|collector current) *(?:=|of|is) *(\d+(?:\.\d+)?) *(µA|mA|A) and (?:I_?[Ee]|emitter current) *(?:=|of|is) *(\d+(?:\.\d+)?) *\2(?:, then the value of |\. (?:Calculate|Find|Determine) (?:the )?)(?:(?:DC )?current (?:amplification factor|gain)(?:,? β)?|β)(?: is)?[ ._?]*$/);
+ const bjt=stem.match(/^(?:If in a (?:transistor|BJT),?|(?:A|The) (?:transistor|BJT) (?:has|operates in the forward-active region with)) (?:I_?[Cc]|collector current) *(?:=|of|is)? *(\d+(?:\.\d+)?) *(µA|mA|A) and (?:I_?[Ee]|emitter current) *(?:=|of|is)? *(\d+(?:\.\d+)?) *\2(?:, then the value of |\. (?:Calculate|Find|Determine) (?:(?:the|its) )?)(?:(?:DC )?current (?:amplification factor|gain)(?:,? β)?|β)(?: is)?[ ._?]*$/);
  if(bjt&&n(bjt[3])>n(bjt[1])&&n(bjt[1])>0&&Number.isFinite(n(bjt[3]))){
   return p(['bjt_kcl','bjt_gain'],'beta_gain',{collector_current:q(n(bjt[1]),bjt[2]),emitter_current:q(n(bjt[3]),bjt[2])},'1');
  }

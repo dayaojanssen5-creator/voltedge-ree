@@ -3,11 +3,12 @@
 import {REQUEST_WORDS} from './v3-expansion.mjs';
 const rules=[];
 const N='[+-]?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?';
-const poleWords={two:'2',four:'4',six:'6',eight:'8',ten:'10',twelve:'12'};
+const poleWords={one:'1',three:'3',five:'5',seven:'7',nine:'9',eleven:'11',two:'2',four:'4',six:'6',eight:'8',ten:'10',twelve:'12'};
 function rule(subject,method,output,template,formula){
  // Vary only the request verb. Never case-fold a whole stem or an SI prefix.
  const pattern=template.replace(/\b(?:Find|Determine|Calculate|Compute|Obtain|Evaluate)(?= )/gi,()=>REQUEST_WORDS)
   .replace(/@([a-z][a-z0-9_]*)/g,(_,key)=>'(?<'+key+'>'+N+')')
+  .replace(/#years/g,'(?<years>one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|[0-9]+)')
   .replace(/#poles/g,'(?<poles>two|four|six|eight|ten|twelve|[0-9]+)');
  rules.push({subject,method,output,pattern:new RegExp('^'+pattern+'[.?]?$'),formula});
 }
@@ -129,6 +130,14 @@ es('kinetic_energy','J',String.raw`Calculate the kinetic energy of a mass of @ma
 es('simple_interest','PHP',String.raw`Find the simple interest on ₱@principal for @years years at an annual interest rate of @rate%`,'I = Pin');
 es('refrigerator_cop','1',String.raw`A refrigerator extracts @q J of heat from the cold reservoir per cycle using @work J of work\. Calculate COP`,'COPR = QL/W');
 
+// Alternate textbook phrasing with unchanged registered equations and strict units.
+ee('three_phase_line_power','kW',String.raw`A balanced three-phase load draws @i A at @v V line voltage and @pf power factor\. Find (?:the )?real power`,'P = √3 VL IL PF');
+ee('induction_slip','%',String.raw`A #poles-pole, @f Hz induction motor (?:operates|runs) at @rpm rpm\. Determine (?:its|the) percentage slip`,'s = (Ns−Nr)/Ns');
+es('compound_interest','PHP',String.raw`An investment of ₱@principal earns @rate% annual compound interest\. Determine (?:its|the) future value after #years years`,'F = P(1+i)ⁿ');
+es('depreciation','PHP/year',String.raw`Equipment costing ₱@cost has a salvage value of ₱@salvage and a useful life of @years years\. Determine (?:its|the) annual straight-line depreciation`,'D = (C−S)/n');
+es('carnot_efficiency','%',String.raw`A heat engine operates between reservoirs at @th K and @tc K\. Find (?:its|the) maximum theoretical efficiency`,'ηmax = 1−TC/TH');
+es('kinetic_energy','J',String.raw`Determine (?:the )?kinetic energy of a @mass kg object moving at @v m/s`,'KE = ½mv²');
+es('axial_stress','MPa',String.raw`A steel rod with a cross-sectional area of @area mm² carries an axial tensile force of @force kN\. Determine (?:the )?tensile stress`,'σ = F/A');
 export function engineeringSourcePlan(q){
  if(typeof q!=='string'&&q?.needsImage!==false)return null;
  const raw=typeof q==='string'?q:q?.question;

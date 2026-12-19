@@ -140,6 +140,8 @@ def match_engineering_choices(result,choices):
         if not isinstance(c,dict) or set(c)!={'letter','text'} or c['letter'] not in ('A','B','C','D') or c['letter'] in seen or not isinstance(c['text'],str): return {'status':'unparseable-choices'}
         seen.add(c['letter'])
         t=c['text'].strip().replace('−','-').replace('μ','µ')
+        if unit in ('PHP','PHP/year') and t.startswith('₱'):
+            t=t[1:].strip()
         t=re.sub(r'(?<![\d.,])([+-]?\d{1,3}(?:,\d{3})+)(?![\d,])',lambda m:m[1].replace(',',''),t)
         if ',' in t:return {'status':'unparseable-choices'}
         t=re.sub(r'((?:[eE]|[×xX*]\s*10\s*\^?)\s*)([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)',lambda m:m[1]+m[2].translate(SUPERS),t)

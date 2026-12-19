@@ -30,6 +30,10 @@ export function mathSourcePlan(q){
  if(m=s.match(re('Evaluate the definite integral of ('+expr+') from (?:x=)?('+expr+') to (?:x=)?('+expr+')')))return p('integral',{expression:m[1],lower:m[2],upper:m[3]});
  if(m=s.match(re('Find the (determinant|larger eigenvalue) of the (?:([23])×([23]) )?matrix with rows (.+)'))){const rows=matrix(m[4]);return rows&&(!m[2]||(Number(m[2])===rows.length&&Number(m[3])===rows.length))?p(m[1].toLowerCase()==='determinant'?'determinant':'larger_eigenvalue',{rows}):null;}
  if(m=s.match(re('The square matrix has rows (.+)\\. Determine its trace'))){const rows=matrix(m[1]);return rows?p('trace',{rows}):null;}
+ if(m=s.match(re('(?:Evaluate|Find) the derivative of f\\(x\\)\\s*=\\s*('+expr+') at x\\s*=\\s*('+N+')')))return p('derivative',{expression:m[1],at:m[2]});
+ if(m=s.match(re('Two fair dice are rolled\\. What is the probability that their sum is (\\d+)')))return p('dice_sum',{sum:m[1]});
+ if(m=s.match(re('Find the magnitude of the complex number [a-z]\\s*=\\s*([0-9ij+ .-]+)')))return /[ij]/.test(m[1])&&!/i.*j|j.*i/.test(m[1])?p('complex_magnitude',{expression:m[1].replace(/j/g,'i')}):null;
+ if(m=s.match(re('Evaluate ∫('+N+')\\^\\(('+N+')\\)\\s*('+expr+')\\s+dx')))return p('integral',{lower:m[1],upper:m[2],expression:m[3]});
  if(m=s.match(re('Two fair six-sided dice are rolled independently\\. What is the probability their sum equals (\\d+)')))return p('dice_sum',{sum:m[1]});
  if(m=s.match(re('A fair die is rolled twice independently\\. What is the probability of getting a ([1-6]) on exactly one roll')))return p('die_exactly_one',{face:m[1]});
  if(m=s.match(re('A bag contains (\\d+) red and (\\d+) blue balls\\. Two balls are drawn without replacement\\. Find the probability that both are red')))return p('two_red',{red:m[1],blue:m[2]});

@@ -3216,14 +3216,7 @@ function veAnswersAgree(question,a,b) {
                 q.marginEvidence=margin;
                 continue;
               }
-              const suspect=page.image.digitEvidence?.filter(item=>item.id===getScannedQuestionNumber(q));
-              if(suspect?.length){
-                q.originalTranscription=q.question;
-                q.scanStatus='UNREADABLE';
-                q.ocrEvidence='uncertain digits';
-                q.digitEvidence=suspect;
-                continue;
-              }
+              // Treat the remote reader's own incomplete text as a hard hold.
               const marked=veV3MarkSymbols(q);
               if(marked.symbolIssues?.length||marked.ocrEvidence==='uncertain symbols — review original'){
                 Object.assign(q,marked,{originalTranscription:q.question});
@@ -3231,18 +3224,12 @@ function veAnswersAgree(question,a,b) {
               }
               if(q.scanStatus!=='OK')continue;
               const local=localBlocks.get(getScannedQuestionNumber(q));
-              const cameraIssues=local?[...veV3SymbolRisks(local),...veV3CameraIssues(local,q.question)]:[];
-              if(cameraIssues.length){
-                q.originalTranscription=q.question;
-                q.localTranscription=local;
-                q.symbolIssues=cameraIssues;
-                q.ocrEvidence='uncertain symbols — review original';
-                q.scanStatus='UNREADABLE';
-                continue;
-              }
-              q.ocrEvidence=page.image.localConfidence>=75?veV3CompareLocalOcr(local,q.question):'unavailable';
-              if(q.ocrEvidence==='numeric disagreement'){q.scanStatus='UNREADABLE';q.localTranscription=local;}
-              else if(q.ocrEvidence==='limited comparison — incomplete local OCR')q.localTranscription=local;
+              const suspect=page.image.digitEvidence?.filter(item=>item.id===getScannedQuestionNumber(q));
+              const comparedLocal=veV3LocalLabelAliases(local);
+              const cameraIssues=local?[...veV3SymbolRisks(local),...veV3CameraIssues(comparedLocal,q.question)]:[];
+              const comparison=page.image.localConfidence>=75?veV3CompareLocalOcr(comparedLocal,q.question):'unavailable';
+              Object.assign(q,veV3LocalReview(q,{local,suspect,cameraIssues,comparison}));
+
             }
             }finally{stop?.();}
           }else{
@@ -3302,7 +3289,7 @@ function veAnswersAgree(question,a,b) {
             if (q && !solved.has(q.id)) {
               const draftId=`${uploadId}_${q.id}`;
               veQuickContext.set(draftId,{owner:ownerId, question:q.question, originalImage:page.image, image:q.needsImage !== false ? page.image : null});
-              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',ocrEvidence:q.ocrEvidence||null,pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||'')), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
+              solved.set(q.id, {...item, actualScanVersion:data.scanVersion||'legacy',ocrEvidence:q.ocrEvidence||null,pythonBatchInfo:{status:data.pythonStatus||null,computed:data.pythonComputed??null,planned:data.pythonPlanned??null,rejected:data.pythonEvidenceRejected??null,durationMs:data.pythonDurationMs??null}, pythonPlanDiagnostic:veV3PreviewRequested()?data.pythonPlanDiagnostics?.find(d=>d.id===q.id)||null:null,solveAttempts:veV3PreviewRequested()?data.attempts||[]:null,scanProvider:data.model||provider, draftId, question:q.question, questionNumber:getScannedQuestionNumber({question:q.question}), reviewRequired:!!item.reviewRequired || veChoiceConflict(q.question,item.answer) || (veV3PreviewRequested()&&(q.ocrReviewRequired===true||/incomplete local OCR|local OCR disagrees/.test(q.ocrEvidence||''))), photoIndex:page.photo, photoTotal:pages.length, quickOnly:quickScan}); questionErrors.delete(q.id);
             }
           }
           for (const q of pending) if (!solved.has(q.id)) questionErrors.set(q.id, 'Incomplete AI response');
@@ -3328,7 +3315,7 @@ function veAnswersAgree(question,a,b) {
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
-          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&!q.digitEvidence&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
+          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&!q.digitEvidence&&(!veV3PreviewRequested()||!q.automaticRereadAttempted)&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
           for(const q of candidates.slice(0,veV3PreviewRequested()?3:2)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
@@ -3336,6 +3323,7 @@ function veAnswersAgree(question,a,b) {
               ensureOwner();
               statusText.textContent='Re-reading question '+number+' from original photo…';
               perfMonitor?.count('targetedRereads');
+              if(veV3PreviewRequested())q.automaticRereadAttempted=true;
               const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true,...(veV3PreviewRequested()&&page.readerProvider?{ocrAvoidProvider:page.readerProvider}:{})});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
@@ -3938,6 +3926,24 @@ function veAnswersAgree(question,a,b) {
         blocks.set(id,blocks.has(id)?null:s.slice(index,accepted[i+1]?.index??s.length));
       }
       return blocks;
+    }
+    // Only compare Greek lookalikes in explicit answer-label positions, never
+    // substitute letters in a formula, a unit, or the primary transcription.
+    function veV3LocalLabelAliases(value){
+      if(!value)return value;
+      return String(value).replace(/(^|[ \t\n])([ΑΒϹ])[.)](?=\s|[+−-]?\d)/g,(m,lead,ch)=>lead+({Α:'A',Β:'B',Ϲ:'C'})[ch]+m.at(-1));
+    }
+    // A complete, single-reader question may receive a *conditional* candidate.
+    // Preserve every local discrepancy and original text. No conflict is certified.
+    function veV3LocalReview(q,{local,suspect,cameraIssues=[],comparison='unavailable'}={}){
+      if(q.scanStatus!=='OK'||q.marginEvidence||q.ocrEvidence==='reader disagreement'||veV3SymbolRisks(q.question).length)return q;
+      const labels=veScanChoices(q.question);
+      const eligible=q.needsImage===false&&getScannedQuestionNumber(q)!==null&&labels.length===4&&new Set(labels.map(c=>veScanNorm(c.text))).size===4;
+      const disagreement=Boolean(suspect?.length||cameraIssues.length||comparison==='numeric disagreement');
+      if(!disagreement)return {...q,ocrEvidence:comparison,ocrReviewRequired:comparison!=='compared',...(local&&comparison!=='compared'?{localTranscription:local}:{})};
+      return {...q,originalTranscription:q.question,localTranscription:local, digitEvidence:suspect?.length?suspect:undefined,
+        symbolIssues:cameraIssues,scanStatus:eligible?'OK':'UNREADABLE',
+        ocrEvidence:eligible?'local OCR disagrees — provisional calculation; review original':'numeric disagreement',ocrReviewRequired:true};
     }
     function veV3CameraIssues(local,remote){
       if(!local)return [];

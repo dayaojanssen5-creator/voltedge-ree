@@ -59,7 +59,7 @@ function roleMatch(stem,t,key){
  const left=stem.slice(Math.max(0,t.start-55),t.start),right=stem.slice(t.end,t.end+45);
  if(!/\b(?:not|instead|rather than|unbalanced)\b/i.test(stem)){
   if(key==='line_voltage'&&/\bbalanced\b/i.test(stem)&&/^\s*line[- ]to[- ]line\s+(?:supply|source|voltage)\b/i.test(right))return true;
-  if(key==='line_current'&&/\bbalanced\b/i.test(stem)&&/\b(?:three|3)[ -]?phase\b/i.test(stem)&&/\bline[- ]to[- ]line\b/i.test(stem)&&/\b(?:load\s+)?draws\s*$/i.test(left)&&!/^\s*(?:per\s+phase|phase\s+current)/i.test(right)&&!/\b(?:phase current|winding current|per phase)\b/i.test(stem))return true;
+  if(key==='line_current'&&/\bbalanced\b/i.test(stem)&&/\b(?:three|3)[ -]?phase\b/i.test(stem)&&/\b(?:line[- ]to[- ]line|line voltage)\b/i.test(stem)&&/\b(?:load\s+)?draws\s*$/i.test(left)&&!/^\s*(?:per\s+phase|phase\s+current)/i.test(right)&&!/\b(?:phase current|winding current|per phase)\b/i.test(stem))return true;
   if(key==='output_voltage'&&/\b(?:ideal\s+)?(?:buck|boost)\s+converter\b/i.test(stem)&&/\bsupplies\s*$/i.test(left)&&/^\s+from\s+(?:an?\s+)?\d/i.test(right))return true;
   if(key==='input_voltage'&&/\b(?:buck|boost)\s+converter\b/i.test(stem)&&/\bfrom\s+(?:an?\s+)?$/i.test(left)&&/^\s*(?:dc\s+)?input\b/i.test(right))return true;
   if(key==='rated_va'&&/^\s*transformer\b/i.test(right)&&/\b(?:kVA|MVA|VA)\b/.test(t.unit))return true;
