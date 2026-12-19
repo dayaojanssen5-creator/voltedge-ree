@@ -269,7 +269,11 @@ async function pythonBatchChunk(records,{url,secret,fetcher=globalThis.fetch,tim
    if(dest.protocol!=='https:'||dest.username||dest.password||dest.pathname!=='/api/python-v3'||dest.search||dest.hash)return {status:'invalid-config',results:new Map()};
    const body=JSON.stringify(records),stamp=String(Math.floor(Date.now()/1000));
    if(!sign){const {createHmac}=await import('node:crypto');sign=(key,msg)=>createHmac('sha256',key).update(msg).digest('hex');}
-   const resp=await fetcher(dest.toString(),{method:'POST',redirect:'error',headers:{'Content-Type':'application/json','X-V3-Time':stamp,'X-V3-Signature':sign(secret,stamp+'.'+body)},body,signal:AbortSignal.timeout(Math.max(100,Math.min(timeoutMs,3000)))});
+   // Preview-only internal call, never forward a Vercel bypass to another host.
+   const bypass=process.env.V3_PREVIEW_PROTECTION_BYPASS;
+   const internal=process.env.VERCEL_ENV==='preview'&&process.env.VERCEL_GIT_COMMIT_REF==='scan-v3'&&dest.hostname===process.env.VERCEL_URL&&dest.port==='';
+   const headers={'Content-Type':'application/json','X-V3-Time':stamp,'X-V3-Signature':sign(secret,stamp+'.'+body),...(internal&&bypass?{'x-vercel-protection-bypass':bypass}:{})};
+   const resp=await fetcher(dest.toString(),{method:'POST',redirect:'error',headers,body,signal:AbortSignal.timeout(Math.max(100,Math.min(timeoutMs,3000)))});
    if(!resp.ok)return {status:'unavailable',results:new Map()};
    const payload=await resp.json(),results=new Map();
    if(!Array.isArray(payload?.results))return {status:'invalid-response',results};

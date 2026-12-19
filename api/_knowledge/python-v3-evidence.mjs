@@ -116,6 +116,17 @@ export function checkPlanEvidence(plan,question){
  if(isExpansionPlan(plan)||expansionPlan(question))return matchesExpansionPlan(plan,question)?{status:'source-matched',matched:Object.keys(plan.givens),issues:[]}:{status:'source-unconfirmed',matched:[],issues:['expanded-source-or-assumption-unconfirmed']};
  const stem=questionStem(question);
  const target=plan.model==='symbolic'?plan.target:fixed[plan.model];
+ if(target==='beta_gain'&&plan.model==='symbolic'&&plan.relations?.length===2&&plan.relations.includes('bjt_gain')&&plan.relations.includes('bjt_kcl')){
+  const labels=[...stem.matchAll(/(?:\bI_?([CcEe])\b|\b(collector|emitter) current) *(?:=|of|is) *(\d+(?:\.\d+)?) *(µA|mA|A)\b/g)];
+  const c=plan.givens?.collector_current,e=plan.givens?.emitter_current;
+  const matches=(m,k,g)=>m&&(m[1]||m[2])[0].toLowerCase()===k&&Number(m[3])===g?.value&&g?.unit===m[4];
+  if(labels.length===2&&matches(labels[0],'c',c)&&matches(labels[1],'e',e)&&c.unit===e.unit&&e.value>c.value&&c.value>0&&
+    Object.keys(plan.givens).length===2&&plan.output_unit==='1'&&/\b(?:transistor|BJT)\b/.test(stem)&&
+    !/\b(?:not|except|saturation|cutoff|saturated|instead|rather)\b/i.test(stem)&&
+    /(?:then the value of|Find|Determine|Calculate) (?:the )?(?:(?:DC )?current (?:amplification factor|gain)(?:,? β)?|β)(?: is)?[ ._?]*$/.test(stem)){
+    return {status:'source-matched',matched:['collector_current','emitter_current'],issues:[]};
+  }
+ }
  const cues=[...stem.matchAll(new RegExp('\\b(?:'+REQUEST_WORDS+'|estimate|what\\s+(?:are|must be|will be)|how much|how many)\\b','gi'))];
  const last=cues.at(-1),clause=last?stem.slice(last.index+last[0].length).trim():'';
  const issues=[],matched=[];
@@ -126,8 +137,17 @@ export function checkPlanEvidence(plan,question){
  if(explicit&&canon(explicit[1])!==canon(plan.output_unit))issues.push('output-unit-conflict');
  const givenText=stem;
  const ts=tokens(givenText);
+ // Verify both ordered leg values independently, including unit and target.
+ const legs=target==='hypotenuse'&&plan.relations?.length===1&&plan.relations[0]==='right_triangle'
+   ? stem.match(new RegExp('^The (?:perpendicular )?legs of a right triangle measure ('+num+') *(mm|cm|m) and ('+num+') *\\2\\. '+REQUEST_WORDS+' (?:the |its )?hypotenuse[.?!]?$')) : null;
  for(const [key,g] of Object.entries(plan.givens||{})){
   const u=canon(g.unit);
+  if(legs&&(key==='leg_a'||key==='leg_b')){
+   const pos=key==='leg_a'?1:3;
+   if(u===legs[2]&&g.value>0&&near(g.value,number(legs[pos])))matched.push(key);
+   else issues.push('given-unconfirmed:'+key);
+   continue;
+  }
   if((key==='primary_turns'||key==='secondary_turns')&&(u==='turns'||u==='1')){
    const datum=namedTurns(givenText,key.split('_')[0]);
    if(datum.invalid||datum.values.length>1){issues.push('role-unconfirmed:'+key);continue;}

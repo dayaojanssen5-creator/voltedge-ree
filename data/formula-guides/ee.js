@@ -119,5 +119,21 @@
   "Rotary converter AC line current ratio": "Balanced AC input to DC output, n equally spaced rings; ring-to-neutral RMS voltage Vdc/(2√2), efficiency and power factor as fractions. Neglect winding voltage drops in the voltage ratio. Line current is not current between adjacent lines; reverse power flow requires a different efficiency convention.",
   "Series RLC impedance magnitude": "Identify series topology and RMS sinusoidal steady state; obtain XL and XC at the stated frequency; subtract XC from XL; use the hypotenuse for magnitude. For a reverse reactance problem both roots may be possible; use stated leading/lagging condition. R=√(|Z|²−(XL−XC)²); reverse reactance may have two positive roots; require phase information; resonance gives |Z|=R. Current V3 positive domain excludes zero resistance.",
   "Loaded resistive voltage divider": "Identify the resistor across which the output is measured, combine that resistor with its parallel load, then divide source voltage using the equivalent resistance. Confirm shared nodes and common return. Vs=VL(1+R1/Rp); as RL→∞ recover unloaded divider; RL→0 gives zero output. Limits are not executable positive-domain test inputs.",
-  "Ideal full-wave rectifier current and peak inverse voltage": "Identify center-tap versus bridge before selecting voltage. Convert the relevant RMS winding voltage to peak. Center-tap average load current is 2Vm/(πRL); diode PIV is 2Vm for center-tap and Vm for bridge. Vh,rms=πRL Idc/(2√2), or PIVCT/(2√2); Vs,rms=PIVbridge/√2. Reverse equations are study notes; direct V3 rectifier methods are forward only."
+  "Ideal full-wave rectifier current and peak inverse voltage": "Identify center-tap versus bridge before selecting voltage. Convert the relevant RMS winding voltage to peak. Center-tap average load current is 2Vm/(πRL); diode PIV is 2Vm for center-tap and Vm for bridge. Vh,rms=πRL Idc/(2√2), or PIVCT/(2√2); Vs,rms=PIVbridge/√2. Reverse equations are study notes; direct V3 rectifier methods are forward only.",
+  "Series resistor with parallel pair": "Assume positive resistances and a DC source with R₁ in series with the parallel pair R₂ and R₃.",
+  "Series RLC current magnitude": "Use RMS voltage and reactance magnitudes at the same frequency.",
+  "Balanced line copper loss at unity power factor": "Use delivered watts, line voltage in volts and resistance per phase in ohms to get watts. Divide by 1000 for kW.",
+  "Three-phase impedance base": "Line-to-line kV squared divided by total MVA gives ohms.",
+  "Series multiplier for a voltmeter": "Use full-scale movement current in amperes and target voltage above the native range.",
+  "Resistance referred to the primary": "Ideal transformer with a resistive secondary load.",
+  "Transformer regulation on loaded voltage": "Hold primary voltage fixed and use the full-load secondary voltage as denominator.",
+  "Impedance in per unit": "Both impedances must refer to the same side and use the same units.",
+  "Mutual induction voltage magnitude": "Use constant mutual inductance magnitude in henries and current rate in amperes per second.",
+  "Mechanical power from speed and torque": "Use rpm and N·m for watts. Divide by 1000 for kW.",
+  "Opposing sources in one loop": "Magnitude only, with all loop resistance included.",
+  "Motor efficiency from total losses": "Use positive electrical input and total losses in the same units.",
+  "Two-wire DC loop voltage drop": "Use one-way length and resistance per unit length of each identical conductor.",
+  "Three-phase base line current": "Use total apparent power in VA and RMS line-to-line voltage in volts.",
+  "Parallel ammeter shunt": "Use a DC movement. Both currents use the same units and the target exceeds movement full scale.",
+  "Sinusoidal winding RMS emf": "Every turn links the same sinusoidal flux. Use peak flux in webers."
 };

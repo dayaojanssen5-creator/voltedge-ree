@@ -16,12 +16,12 @@ const plan={model:'symbolic',relations:['ideal_transformer_voltage'],target:'sec
  primary_turns:{value:800,unit:'turns'},secondary_turns:{value:160,unit:'turns'},primary_voltage:{value:120,unit:'V'}}};
 const extract=(text=question,status='OK')=>({scanStatus:status,moreQuestions:false,questions:[{question:text,scanStatus:'OK',needsImage:false}]});
 const answer=(pythonPlan)=>({scanStatus:'OK',problems:[{batchId:'typed1',answer:'C. 24 V',steps:'Apply the transformer turns ratio.',scanStatus:'OK',itemType:'FORMULA',required:'secondary RMS voltage',givens:[],pythonPlan}]});
-async function run(sequence,{env=verified,typed=false,body={},denyBudget=false,realPython=false}={}){
+async function run(sequence,{env=verified,typed=false,role='owner',body={},denyBudget=false,realPython=false}={}){
  const seen=[],reservations=[]; let pythonRows=[];
  const response=(v,status=200)=>({status,ok:status<400,headers:new Headers(),json:async()=>v});
  const fetchMock=async(url,opts)=>{
    if(url.endsWith('/auth/v1/user'))return response({id:'owner1',email_confirmed_at:'yes',user_metadata:{ve_v3_scan_consent:{version:'2026-12-14-v3-account-v1',purpose:'solve-only',accepted:true,accountId:'owner1',acceptedAt:new Date().toISOString()}}});
-   if(url.includes('/ve_account_roles?'))return response([{role:'owner'}]);
+   if(url.includes('/ve_account_roles?'))return response([{role}]);
    if(url.endsWith('/ve_log_notice'))return response({});
    if(url.includes('/ve_reserve_ai')){reservations.push(JSON.parse(opts.body));return response({ok:!denyBudget})}
    if(url==='https://test-preview.vercel.app/api/python-v3'){
@@ -348,10 +348,10 @@ test('AI failure returns completed direct Python results and missing IDs',async(
  assert.equal(r.reply.problems[0].answer,'C. 24 V');assert.equal(r.seen.length,2);assert.ok(r.seen.every(x=>!x.body.includes('800 primary turns')));
 });
 
-test('all 223 authorized formulas are discoverable; unsupported entries remain reference-only',async()=>{
+test('all 262 authorized formulas are discoverable; unsupported entries remain reference-only',async()=>{
  const {loadV3VaultCatalog,v3VaultCandidates,v3VaultGuidance}=await import('../api/_knowledge/v3-vault.mjs');
  const c=await loadV3VaultCatalog();
- assert.equal(c.formulaCount,223);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,40);
+ assert.equal(c.formulaCount,262);assert.equal(c.theoryCount,156);assert.equal(c.linkedFormulaCount,40);
  const formulas=c.references.filter(e=>e.type==='FORMULA');
  for(const e of formulas){
   const matches=v3VaultCandidates(e.title,c);
@@ -366,7 +366,7 @@ test('all 223 authorized formulas are discoverable; unsupported entries remain r
   }
  }
  assert.equal(formulas.filter(e=>e.referenceRequired).length,12);
- console.log('V3_COMPLETE_VAULT_ACCESS 223/223; 40 linked titles; 12 reference-required');
+ console.log('V3_COMPLETE_VAULT_ACCESS 262/262; 40 linked titles; 12 reference-required');
 });
 
 test('quick AI answers with optional null plans do not trigger another provider',async()=>{
@@ -740,4 +740,59 @@ test('line and phase conflicts are independently checked before accepting a seco
  const delta=await run([{provider:'groq',payload:bad}],{typed:true,body:{quickAnswer:true,batchQuestions:[{...q,question:q.question.replace('wye','delta')}]}});
  assert.equal(delta.seen.length,1);
  assert.equal(delta.reply.problems[0].answer,bad.problems[0].answer);
+});
+
+for (const failure of [{timeout:true},{payload:{problems:[]}}]) {
+ test('Free router recovers once after '+(failure.timeout?'timeout':'empty response'),async()=>{
+   const provider='openrouter';
+   const r=await run([{provider,...failure},{provider,payload:answer(plan)}],{typed:true,env:{},body:{quickAnswer:true}});
+   assert.equal(r.seen.length,2);
+   assert.equal(r.status,200);
+   assert.equal(r.reply.problems[0].answer,'C. 24 V');
+   for(const call of r.seen){
+     assert.equal(call.model,'openrouter/free');
+     assert.equal(JSON.parse(call.body).reasoning.enabled,false);
+   }
+ });
+}
+test('Free router stops at quota limit',async()=>{
+ const r=await run([{provider:'openrouter',error:429}],{typed:true,env:{},body:{quickAnswer:true}});
+ assert.equal(r.seen.length,1);
+});
+for(const role of ['regular','beta','unknown'])for(const typed of [false,true]){
+ test('V3 denies forged Owner '+role+' typed='+typed,async()=>{
+ const r=await run([],{role,typed,body:{role:'owner',ownerMethodBank:true}});
+ assert.equal(r.status,403);assert.equal(r.seen.length,0);assert.equal(r.reservations.length,0);
+ });
+}
+test('Ideal valve invariant follows the choices and rejects conflicting conditions',async()=>{
+ const {valveInvariant}=await import('../api/_knowledge/scan-v3.mjs');
+ const stem='Which thermodynamic property stays constant across an ideal throttling valve with negligible kinetic and potential energy changes?';
+ for(let i=0;i<4;i++){
+ const opts=['Entropy','Pressure','Density'];opts.splice(i,0,'Specific enthalpy');
+ const question=stem+'\n'+opts.map((v,j)=>'ABCD'[j]+'. '+v).join('\n');
+ const r=await run([],{typed:true,body:{quickAnswer:true,batchQuestions:[{id:'valve',question,needsImage:false}]}});
+ assert.equal(r.reply.problems[0].answer,'ABCD'[i]+'. Specific enthalpy');
+ assert.equal(r.reply.pythonComputed,0);assert.equal(r.seen.length,0);
+ for(const changed of ['nonideal throttling valve','nozzle','ideal throttling valve with heat input']){
+ assert.equal(valveInvariant(question.replace('ideal throttling valve',changed),()=>{throw Error('unsafe match')}),null);
+ }
+ }
+});
+test('uncertain photo symbols stay available for review without a silent rewrite',async()=>{
+ const text='1. A 220 iF capacitor charges. Find its energy.\nA. 1 J\nB. 2 J\nC. 3 J\nD. 4 J';
+ const r=await run(['gemini','groq','openrouter'].map(provider=>({provider,payload:extract(text)})));
+ assert.equal(r.reply.questions[0].question,text);
+ assert.equal(r.reply.questions[0].scanStatus,'UNREADABLE');
+ assert.ok(r.reply.questions[0].symbolIssues.includes('uncertain-unit'));
+ assert.equal(r.reply.scanStatus,'PARTIAL');
+});
+test('DC transistor gain uses emitter minus collector before matching a shuffled option',async()=>{
+ for(const [stem,choices,answer] of [
+ ['If in a transistor, I_C = 100 mA and I_E = 100.5 mA, then the value of current amplification factor, β is ____.',[50,10,200,100],'C. 200'],
+ ['A BJT has collector current of 6 mA and emitter current of 6.1 mA. Find the current gain.',[60,10,70,50],'A. 60']]){
+ const question=stem+'\n'+choices.map((x,i)=>'ABCD'[i]+'. '+x).join('\n');
+ const r=await run([],{typed:true,realPython:true,env:{},body:{quickAnswer:true,batchQuestions:[{id:'gain',question,needsImage:false}]}});
+ const p=r.reply.problems?.[0];assert.equal(p?.answer,answer,JSON.stringify(r.reply).slice(0,520));assert.equal(p.answerSource,'python');assert.equal(r.seen.length,0);assert.match(p.steps,/dfrac/);
+ }
 });

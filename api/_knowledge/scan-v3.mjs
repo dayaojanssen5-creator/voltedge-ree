@@ -154,7 +154,7 @@ export function conceptContext(question){
  const stem=question.split(/(?:^|\s)A[.)]\s+/)[0];
  const cues=[];
  if(/\b(?:matrix|matrices|eigenvalues?|determinant|probability|probabilities|independent events|mutually exclusive events|complex conjugate|complex numbers?|geometric series|differentiable)\b/i.test(stem)||/\bevents?\b/i.test(stem)&&/\bP\([A-Z]\b/.test(stem))cues.push({subject:'MATH'});
- if(/\b(?:lockout|tagout|workplace safety|occupational safety|industrial hygiene|hazardous energy|personal protective equipment|inertial frame|linear momentum|net force|projectile motion|newton.s laws?)\b/i.test(stem))cues.push({subject:'ESAS'});
+ if(/\b(?:oxidation[- ]reduction reactions?|redox reactions?|oxidation states?|oxidation numbers?|molar concentration|molar mass|acid[- ]base titration|young[’\x27]s modulus|linear elastic regime|aqueous solution|present value|future cash flows?|lockout|tagout|workplace safety|occupational safety|industrial hygiene|hazardous energy|personal protective equipment|inertial frame|linear momentum|net force|projectile motion|newton.s laws?)\b/i.test(stem))cues.push({subject:'ESAS'});
  if(/\b(?:throttling|steady flow|control volume|nozzle|diffuser|heat exchanger|adiabatic)\b/i.test(stem))cues.push({subject:'ESAS',check:'For steady flow use q − w = Δh + Δ(V²/2) + gΔz per unit mass. Check heat, work and velocity assumptions before applying the balance.'});
  const wye=/\b(?:star|wye|Y)[ -]connected\b|\b(?:star|wye) (?:load|connection)\b/i.test(stem);
  const delta=/\bdelta[ -](?:connected|load|connection)\b/i.test(stem);
@@ -244,10 +244,44 @@ export function phaseConflict(item,source,choices){
  const {quantity,ratio}=model;
  if(/^(?:they are |both are |the two are )?equal(?: in magnitude)?$/.test(s))return ratio!==1;
  const factor={'√3':Math.sqrt(3),'sqrt(3)':Math.sqrt(3),three:3,'3':3,two:2,'2':2};
+ // Explicit inverse statements only. Compare magnitudes in line/phase order.
+ const inverse=s.match(/^(?:the )?(line|phase) (current|voltage) (?:is|equals|is equal to) (?:the )?(line|phase) (current|voltage) (?:divided by |\/ *)(√3|sqrt\(3\)|three|3|two|2)$/);
+ if(inverse&&inverse[1]!==inverse[3]&&inverse[2]===quantity&&inverse[4]===quantity){
+  const divisor=factor[inverse[5]];
+  return Math.abs((inverse[1]==='line'?1/divisor:divisor)-ratio)>1e-8;
+ }
  const m=s.match(/^(?:the )?(line|phase) (current|voltage) (?:is|equals) (?:the )?(?:(√3|sqrt\(3\)|three|3|two|2) times |equal to )?(?:the )?(line|phase) (current|voltage)$/);
  if(m&&m[1]!==m[4]&&m[2]===quantity&&m[5]===quantity){
   const claimed=factor[m[3]]??1;
   return Math.abs((m[1]==='line'?claimed:1/claimed)-ratio)>1e-8;
  }
  return s==='line '+quantity+' is zero'||s==='phase '+quantity+' is zero';
+}
+
+// Steady, single-stream ideal valve. Only resolve an unambiguous invariant question.
+export function valveInvariant(question,choices){
+ const stem=question.split(/(?:^|\s)A[.)]\s+/)[0].trim().replace(/\s+/g,' ');
+ if(!/^(?:which|what) (?:specific |thermodynamic )?property (?:remains constant|stays constant|is (?:conserved|unchanged|constant)) (?:in|during|across|through) an ideal throttling (?:process|valve)(?: in steady flow)? (?:with|assuming) negligible (?:changes in )?kinetic and potential energy(?: changes)?(?: and no heat or shaft work)?\??$/i.test(stem))return null;
+ const options=choices(question);
+ if(options.length!==4)return null;
+ const matches=options.filter(o=>/^(?:specific )?enthalpy[.]?$/i.test(o.text));
+ if(matches.length!==1||options.some(o=>!matches.includes(o)&&! /^(?:specific )?(?:entropy|volume|temperature|pressure|internal energy|density)(?: (?:in|for) (?:every|all) fluids?)?[.]?$/i.test(o.text)))return null;
+ return {answer:matches[0].letter+'. '+matches[0].text,required:'Conserved specific property',givens:'Ideal steady throttling with negligible changes in kinetic and potential energy',steps:'The steady-flow energy balance gives \\(h_{2}-h_{1}=q-w_{s}-\\Delta(V^{2}/2)-g\\Delta z\\). Under the stated idealizations all terms on the right vanish, so \\(h_{2}=h_{1}\\).'};
+}
+
+// Identity over C, independent of choice ordering. Reject unknown or equivalent alternatives.
+export function conjugateProductIdentity(question,choices){
+ const stem=question.split(/(?:^|\s)A[.)]\s+/)[0].trim().replace(/\s+/g,' ');
+ const m=/^(?:for (?:a |any )(?:nonzero )?complex number ([a-z]),? )?(?:what is |find )(?:the product of )?([a-z]) (?:multiplied by|times|and) its (?:complex )?conjugate[?.]?$/i.exec(stem);
+ if(!m||!m[1]||m[1]!==m[2]||/^[ij]$/i.test(m[1]))return null;
+ const z=m[1],options=choices(question);
+ if(options.length!==4)return null;
+ const yes=[];
+ for(const o of options){
+  const t=o.text.replace(/\s/g,'').replace(/²/g,'^2').replace(/\^\{2\}/g,'^2');
+  if(t==='|'+z+'|^2')yes.push(o);
+  else if(!['0','1',z,'2'+z,z+'^2','|'+z+'|','i|'+z+'|','j|'+z+'|','-|'+z+'|^2'].includes(t))return null;
+ }
+ if(yes.length!==1)return null;
+ return {answer:yes[0].letter+'. '+yes[0].text,required:'Product with the complex conjugate',givens:'An arbitrary complex number',steps:'For \\('+z+'=a+bi\\) with real components, \\('+z+'\\overline{'+z+'}=(a+bi)(a-bi)=a^{2}+b^{2}=|'+z+'|^{2}\\).'};
 }

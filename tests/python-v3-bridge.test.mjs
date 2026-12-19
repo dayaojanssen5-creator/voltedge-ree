@@ -109,3 +109,18 @@ test('Python agreement must not mask incomplete interpretation',()=>assert.equal
 test('Python agreement must not mask unconfirmed input evidence',()=>assert.equal(applyPythonCheck({answer:'A. 12 V',verificationStatus:'python-input-unconfirmed'},result).verificationStatus,'python-input-unconfirmed'));
 test('valid unique response retained',async()=>assert.equal((await call([result])).results.get('x').value,12));
 test('conditional agreement remains unverified',()=>{const r=applyPythonCheck({answer:'A. 12 V',verificationStatus:'choice-consistent'},result);assert.equal(r.verificationStatus,'python-agreement-conditional');assert.equal(r.calculationChecked,false);assert.equal(r.reviewRequired,true);});
+
+test('preview bypass header limited to exactly the current scan-v3 deployment',async()=>{
+ const env={VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'scan-v3',VERCEL_URL:'test-preview.vercel.app',V3_PREVIEW_PROTECTION_BYPASS:'synthetic-bypass'};
+ const previous=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+ Object.assign(process.env,env);
+ try{
+  for(const [host,branch,expected] of [['test-preview.vercel.app','scan-v3','synthetic-bypass'],['external.invalid','scan-v3',undefined],['test-preview.vercel.app','main',undefined]]){
+   process.env.VERCEL_GIT_COMMIT_REF=branch;
+   let observed;const call=await pythonBatch(pythonRequests([item],[question],choices),{url:'https://'+host+'/api/python-v3',secret:'s'.repeat(32),sign:()=> 'signature',fetcher:async(url,opts)=>{
+    observed=opts; return {ok:true,json:async()=>({results:[]})};
+   }});
+   assert.equal(call.status,'completed');assert.equal(observed.headers['x-vercel-protection-bypass'],expected);assert.equal(observed.redirect,'error');
+  }
+ }finally{for(const [k,v] of Object.entries(previous)){if(v===undefined)delete process.env[k];else process.env[k]=v;}}
+});

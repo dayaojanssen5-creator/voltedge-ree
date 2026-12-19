@@ -1126,7 +1126,7 @@ export default async function handler(req, res) {
       const combined=[...directResults,...(reply.problems||[])];
       const byId=new Map(combined.map(p=>[p.batchId,p]));
       const missingIds=originalBatch.filter(q=>!byId.has(q.id)).map(q=>q.id);
-      return {...reply,scanVersion:'v3',model:reply.model==='python-v3-direct'?reply.model:'python-v3-direct + '+(reply.model||'AI unavailable'),problems:originalBatch.flatMap(q=>byId.has(q.id)?[byId.get(q.id)]:[]),missingIds,
+      return {...reply,scanVersion:'v3',model:[directMeta.pythonComputed?'python-v3-direct':'',directResults.some(p=>p.answerSource==='complex-identity')?'complex-identity':'',directResults.some(p=>p.answerSource==='energy-balance')?'energy-balance':'',reply.model==='python-v3-direct'?'':reply.model].filter(Boolean).join(' + '),problems:originalBatch.flatMap(q=>byId.has(q.id)?[byId.get(q.id)]:[]),missingIds,
         scanStatus:missingIds.length||reply.scanStatus==='PARTIAL'?'PARTIAL':'OK',
         pythonDirectComputed:directMeta.pythonComputed,
         pythonStatus:directMeta.pythonComputed&&['no-supported-plans','available'].includes(reply.pythonStatus)?'completed':reply.pythonStatus,
@@ -1137,6 +1137,18 @@ export default async function handler(req, res) {
       return measuredReply(200,withDirect({problems:[],model:'python-v3-direct',scanStatus:batch.length?'PARTIAL':'OK',attempts,pythonStatus:'available',...extra}));
     }
     if(useV3&&quick&&!needsVision){
+      batch=batch.filter(q=>{
+        const identity=q.needsImage===false&&v3.conjugateProductIdentity(q.question,printedChoices);
+        if(identity){
+          directResults.push({...identity,batchId:q.id,question:q.question,subject:'MATH',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'complex-identity',reviewRequired:false,calculationChecked:false,verificationStatus:'conjugate-identity'});
+          return false;
+        }
+        const rule=q.needsImage===false&&v3.valveInvariant(q.question,printedChoices);
+        if(!rule)return true;
+        directResults.push({...rule,batchId:q.id,question:q.question,subject:'ESAS',scanVersion:'v3',itemType:'THEORY',scanStatus:'OK',quickOnly:true,answerSource:'energy-balance',reviewRequired:false,calculationChecked:false,verificationStatus:'ideal-valve-conditional'});
+        return false;
+      });
+      if(!batch.length)return directOnly();
       const candidates=measureSync('planSelectionMs',()=>batch.flatMap(q=>{
         if(q.needsImage!==false)return [];
         const plan=pythonV3.mathSourcePlan(q)||pythonV3.engineeringSourcePlan(q)||directV3.directTransformerPlan(q,printedChoices)||sourceFallbackV3.sourceFallbackPlan(q);
@@ -1160,7 +1172,7 @@ export default async function handler(req, res) {
         timing.answerVerificationMs+=Math.max(0,performance.now()-verifyStart);
         directMeta.pythonDurationMs=Date.now()-start;
         // Failed preflight calculations stay in the regular AI batch. Do not double-count them.
-        directMeta.pythonProposed=directMeta.pythonPlanned=directMeta.pythonComputed=directResults.length;
+        directMeta.pythonProposed=directMeta.pythonPlanned=directMeta.pythonComputed=directResults.filter(p=>p.pythonDirect).length;
         const solved=new Set(directResults.map(p=>p.batchId));
         batch=batch.filter(q=>!solved.has(q.id));
         if(!batch.length)return directOnly();
@@ -1397,7 +1409,12 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       if(adaptive&&(!useV3||!quick||Date.now()+5000>=deadline))break;
       // Use the existing two adaptive slots for missing text IDs only. If the
       // first recovery is rejected, a different recovered reader may still work.
-      const retry=adaptive&&!needsVision&&(routeIndex===routeQueue.length||attempts.at(-1)?.transientRetry)&&
+      const routerRetry=adaptive&&routeIndex===routeQueue.length&&models.length===1&&
+        models[0].provider==='openrouter'&&models[0].model==='openrouter/free'&&
+        !needsVision&&Date.now()+10000<deadline&&
+        ['timeout','no-usable-records','missing-answer'].includes(attempts.at(-1)?.reason)&&
+        v3Batch.some(q=>!recoveredById.has(q.id)) ? models[0] : null;
+      const retry=routerRetry||adaptive&&!needsVision&&(routeIndex===routeQueue.length||attempts.at(-1)?.transientRetry)&&
         batch.some(q=>!recoveredById.has(q.id))&&
         v3.recoveryReader(models,attempts,v3ProviderCooldown,transientReaders,Date.now());
       if(adaptive&&!retry&&(batch.length<4||attempts.some(a=>a.transientRetry)))break;
@@ -1411,7 +1428,7 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
       const cooldown=requestedV3?Math.ceil(((v3ProviderCooldown.get(provider)||0)-Date.now())/1000):0;
       if(cooldown>0){retryAfterSeconds=Math.max(retryAfterSeconds,cooldown);lastStatus=429;continue;}
       const remaining = deadline - Date.now();
-      const recoveryBudget=retry||(provider==='openrouter'&&transientReaders.length)?10000:timeoutMs;
+      const recoveryBudget=routerRetry?22000:retry||(provider==='openrouter'&&transientReaders.length)?10000:timeoutMs;
       const providerBudget=requestedV3 ? Math.min(remaining-3000,recoveryBudget,models.length>1?Math.floor(48000/models.length):timeoutMs) : remaining;
       if(providerBudget<=0)break;
       const pendingAll=useV3?v3Batch.filter(q=>!planState(recoveredById.get(q.id)).done):[];
@@ -1492,7 +1509,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
             response_format:{type:'json_object'}
           } : {
             model, temperature: 0,
-            messages: [{ role: 'user', content: [{ type: 'text', text: effectiveInstruction }, ...content] }],
+            ...(useV3&&quick&&!needsVision&&provider==='openrouter' ? {
+              reasoning:{enabled:false},
+              messages:[{role:'user',content:[{type:'text',text:effectiveInstruction+' Return only compact JSON. Keep required and givens concise. No explanatory prose outside JSON.'},...content]}]
+            } : {messages: [{ role: 'user', content: [{ type: 'text', text: effectiveInstruction }, ...content] }]}),
             ...(extracting || batching ? {max_tokens: extracting ? 8192 : quick ? (useV3?Math.min(8192,1400+pendingV3.length*560):2500) : compactDetail ? 3000 : 6144} : {}),
             response_format: { type: 'json_object' }
           })
@@ -1582,6 +1602,10 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
         if (extracting) {
           const extracted = (Array.isArray(parsed?.questions) ? parsed.questions : []).filter(q =>
             q && typeof q.question === 'string' && q.question.trim()).slice(0, MAX_SCAN_QUESTIONS).map(normalizeExtractedQuestion);
+          if(requestedV3){
+            const {veV3MarkSymbols}=await import('./_knowledge/v3-ocr-symbols.mjs');
+            for(let i=0;i<extracted.length;i++)extracted[i]=veV3MarkSymbols(extracted[i]);
+          }
           if (targetNumber !== null) {
             const match = extracted.find(q => printedNumber(q.question) === targetNumber && q.scanStatus === 'OK');
             if (match && !incomplete) {attempt.status=200;attempt.durationMs=Date.now()-started;return measuredReply(200,{questions:[match],moreQuestions:false,scanStatus:'OK',model:servedModel,...(requestedV3?{readerProvider:provider}:{}),attempts});}
@@ -1595,8 +1619,8 @@ ${PRC_CONVENTIONS_RULES}${learnedSection}
           const sequenceConflict = extracted.some(q=>q.numberConflict) || numbers.some((n,i)=>n===null || (i>0 && n!==numbers[i-1]+1));
           const numberingConflict = sequenceConflict || (firstPrintedNumber !== null && firstPrintedNumber !== numbers[0]) || (lastIncludedPrintedNumber !== null && lastIncludedPrintedNumber !== numbers[numbers.length - 1]) || (independent !== null && (independent.length !== numbers.length || independent.some((n,i)=>n!==numbers[i])));
           // Return readable transcription for explicit user review instead of discarding it on numbering disagreement.
-          if (extracted.some(q => q.scanStatus === 'OK')) {
-            const {moreQuestions,partial} = classifyExtraction(parsed, extracted, incomplete, MAX_SCAN_QUESTIONS);
+          if (extracted.some(q => q.scanStatus === 'OK'||q.symbolIssues?.length)) {
+            const {moreQuestions,partial} = classifyExtraction(parsed, extracted, incomplete||extracted.some(q=>q.symbolIssues?.length), MAX_SCAN_QUESTIONS);
             attempt.status = 200; attempt.durationMs = Date.now() - started;
             const result = {questions: extracted, moreQuestions, scanStatus: partial || numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst) ? 'PARTIAL' : 'OK', firstPrintedNumber, lastIncludedPrintedNumber, numberingConflict: numberingConflict || (expectedFirst !== null && numbers[0] !== expectedFirst), model: servedModel, ...(requestedV3?{readerProvider:provider}:{}), attempts};
             const score=extracted.filter(q=>q.scanStatus==='OK'&&q.questionNumber!==null&&!q.numberConflict).length*20+extracted.filter(q=>q.scanStatus==='OK').length+(numberingConflict?0:10)+(independent&&!numberingConflict?2:0);

@@ -47,5 +47,22 @@
   "Electron work function and equivalent escape speed": "Identify whether the question explicitly asks the classical escape-speed equivalent of work function or the photoelectric effect. For the former convert Φ to joules, use electron mass and square root. For photoelectrons use the stated photon energy minus the work function. Φ=mv²/2 under the same assumption; actual photoelectron maximum KE=hf−Φ and threshold speed is zero. Direct V3 model currently solves speed only.",
   "BJT Transistor Bias & Current Gain": "IE, IB, IC amperes; KCL for emitter current; β common-emitter gain, α common-base gain under active-region assumptions.",
   "Operational Amplifier Gain (Inverting & Non-Inverting)": "Identify input to minus terminal for inverting gain −Rf/Rin; plus terminal for noninverting gain 1+Rf/R1; resistors Ω, ideal negative feedback.",
-  "Shannon-Hartley Channel Capacity & Decibels": "B Hz and linear S/N give capacity bits/s; power ratio uses 10 log10; voltage ratio uses 20 log10 only at equal impedance."
+  "Shannon-Hartley Channel Capacity & Decibels": "B Hz and linear S/N give capacity bits/s; power ratio uses 10 log10; voltage ratio uses 20 log10 only at equal impedance.",
+  "Horizontal acceleration with sliding friction": "Horizontal pull on a sliding body on level ground, positive along motion.",
+  "Steady heat conduction across a plane wall": "Heat rate magnitude for a uniform wall with constant conductivity and known face temperatures. Use metres, square metres and W/(m·K) for watts.",
+  "Constant acceleration from rest": "Use positive acceleration from rest over the stated time.",
+  "Absolute pressure at fluid depth": "Open surface, static fluid and constant density. Convert both terms to the same pressure unit.",
+  "Right reaction for a single point load": "For a simply supported beam with negligible self-weight, measure the load position from the left support.",
+  "Single-year net present value": "Use one initial cost and a single end-of-year receipt with an annual decimal discount rate.",
+  "Simple interest earned": "Use an annual decimal rate and time in years with no compounding.",
+  "Mass flow through a pipe": "Use uniform density, flow area and mean normal speed. SI inputs give kg/s.",
+  "Acceleration from net force": "In an inertial frame, use the signed net force on a constant positive mass.",
+  "Heat engine efficiency from heat flows": "For a heat engine, use positive heat magnitudes for the same complete cycle.",
+  "Heat transfer without phase change": "Assume constant specific heat over the temperature interval.",
+  "Gauge pressure at fluid depth": "Measure depth below an atmospheric free surface in a static fluid of uniform density. Divide Pa by 1000 for kPa.",
+  "Sliding friction on level ground": "No other vertical forces and no vertical acceleration.",
+  "Refrigeration coefficient of performance": "Divide heat removed from the cold side by work input over the same cycle.",
+  "Molarity from mass and solution volume": "Use solute mass in grams, molar mass in grams per mole and final solution volume in litres. Divide mL by 1000 first.",
+  "Light speed from refractive index": "Use the phase refractive index at the given wavelength and the stated vacuum speed.",
+  "Total equal undiscounted receipts": "Sum equal receipts over n periods without discounting."
 };

@@ -52,5 +52,11 @@
   "Composite Simpson one-third quadrature": "Simpson 1/3 uses even n equal intervals; endpoints weight 1, odd indices 4, interior even 2; exact through cubic polynomial.",
   "Euler method for ordinary differential equations": "For initial-value ODE, advance x by step h and y by h times current slope; approximate, check step size and stability.",
   "Linear interpolation": "Interpolate between distinct x0,x1 using linear fraction of interval; exact for linear relationship, approximate otherwise.",
-  "Rectangle area and reverse dimensions": "Identify the two perpendicular sides. Multiply for area or divide known area by the known side to find the other side. Convert both dimensions to a consistent unit first. l=A/w, w=A/l; neither denominator may be zero. Equal sides form a square."
+  "Rectangle area and reverse dimensions": "Identify the two perpendicular sides. Multiply for area or divide known area by the known side to find the other side. Convert both dimensions to a consistent unit first. l=A/w, w=A/l; neither denominator may be zero. Equal sides form a square.",
+  "Determinant by cofactor expansion": "For a square matrix of order at least two, delete row one and column j to form each minor.",
+  "Sum of two independent fair dice": "For two fair six-sided dice and integer sums from 2 to 12.",
+  "Population variance and standard deviation": "Use the population mean μ and divide by N, the full population size. For a sample variance estimate use N − 1 instead.",
+  "Rectangular complex multiplication": "Use real coefficients and the identity i squared equals negative one.",
+  "Trace of a square matrix": "Sum only the main diagonal.",
+  "Complex arithmetic with real result": "For nonzero divisors, multiply by the conjugate. Report a real scalar only if the imaginary component vanishes."
 };

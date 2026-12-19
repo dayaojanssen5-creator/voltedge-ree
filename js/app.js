@@ -3110,7 +3110,7 @@ function veAnswersAgree(question,a,b) {
           const c=document.createElement('canvas');c.width=swap?h:w;c.height=swap?w:h;
           const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
           ctx.translate(c.width/2,c.height/2);ctx.rotate(angle*Math.PI/180);
-          ctx.filter='contrast(1.12)';ctx.drawImage(img,-w/2,-h/2,w,h);return c;
+          if(!veV3PreviewRequested())ctx.filter='contrast(1.12)';ctx.drawImage(img,-w/2,-h/2,w,h);return c;
         }
         const canvasStop=perfMonitor?.begin('imagePreparation');
         let original;try{original=canvasFor(0);}finally{canvasStop?.();}
@@ -3132,8 +3132,17 @@ function veAnswersAgree(question,a,b) {
             const canvas=angle===0?original:canvasFor(angle);
             perfMonitor?.count('localOcrPasses');
             let result=await worker.recognize(canvas);
+            // Keep a usable initial read before slower column/crop refinements.
+            // The global deadline must not discard a completed recognition.
+            if(veV3PreviewRequested()&&!expired)best=veV3RememberOcr(best,result,canvas,angle);
+            if(angle===0&&veV3PreviewRequested()&&!expired&&original.width>=original.height*.8){
+              try{
+                const spread=await veV3ReadSpread(original,worker,()=>expired,perfMonitor);
+                if(veV3PreferSpread(result,spread))result=spread;
+              }catch{perfMonitor?.count('preprocessFallbacks');}
+            }
             // Detect a central vertical whitespace gutter before attempting column OCR.
-            if(angle===0&&canvas.width>=canvas.height*0.65&&!expired){
+            if(!result.data.spreadNumbers&&angle===0&&canvas.width>=canvas.height*0.65&&!expired){
               const ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
               const pixels=ctx.getImageData(0,0,w,h).data;
               const density=x=>{let n=0,total=0;for(let y=Math.floor(h*.12);y<h*.96;y+=4){const p=(y*w+x)*4;n+=pixels[p]+pixels[p+1]+pixels[p+2]<420?1:0;total++;}return n/total;};
@@ -3146,11 +3155,9 @@ function veAnswersAgree(question,a,b) {
               }
             }
             if(expired)break;
-            const lines=String(result.data.text||'').split(/\r?\n/);
-            const numbers=[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
-            const words=String(result.data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
-            const score=numbers.length*5+Math.min(words.length,80)+Number(result.data.confidence||0)/5;
-            if(score>best.score)best={canvas,numbers,score,angle,localText:String(result.data.text||''),confidence:Number(result.data.confidence||0)};
+            best=veV3RememberOcr(best,result,canvas,angle,Boolean(result.data.spreadNumbers));
+            const numbers=veV3OcrNumbers(result.data);
+            if(result.data.spreadNumbers)break;
             if(angle===0&&(veV3PreviewRequested()?veV3OcrOrientationReady(String(result.data.text||''),numbers,Number(result.data.confidence||0)):numbers.length>=8&&result.data.confidence>=75))break;
           }
         })();
@@ -3158,7 +3165,7 @@ function veAnswersAgree(question,a,b) {
         finally{clearTimeout(timer);expired=true;if(worker){try{await worker.terminate()}catch{}}ocrStop?.();}
         // Require affirmative OCR evidence before rotating; never assume landscape means sideways.
         if(best.angle!==0&&(best.numbers.length<3||best.score<35))best={canvas:original,numbers:[],angle:0};
-        const encodeStop=perfMonitor?.begin('imagePreparation');try{return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle,...(veV3PreviewRequested()?{ocrLanguages}:{})};}finally{encodeStop?.();}
+        const encodeStop=perfMonitor?.begin('imagePreparation');try{return {base64:best.canvas.toDataURL('image/jpeg',0.91).split(',')[1],mimeType:'image/jpeg',digitEvidence:best.digitEvidence||[],marginEvidence:best.marginEvidence||[],localNumbers:best.numbers,localText:best.localText||'',localConfidence:best.confidence||0,rotation:best.angle,...(veV3PreviewRequested()?{ocrLanguages}:{})};}finally{encodeStop?.();}
       }
       async function extract(page) {
         if (page.extracted || page.duplicate) return;
@@ -3186,7 +3193,7 @@ function veAnswersAgree(question,a,b) {
           const detectedNumbers=data.questions.map(q=>getScannedQuestionNumber({question:q.question}));
           const numbered=detectedNumbers.filter(n=>n!==null);
           const sequenceIssue=numbered.some((n,i)=>i>0&&n!==numbered[i-1]+1);
-          page.numberingWarning=!!data.numberingConflict||sequenceIssue||numbered.length!==detectedNumbers.length;
+          page.numberingWarning=!!page.image.marginEvidence?.length||!!data.numberingConflict||sequenceIssue||numbered.length!==detectedNumbers.length;
           page.detectedRange=numbered.length?'Q'+Math.min(...numbered)+'–Q'+Math.max(...numbered):'unreadable numbers';
           const byText = new Set();
           page.questions = data.questions.flatMap((q, index) => {
@@ -3200,8 +3207,39 @@ function veAnswersAgree(question,a,b) {
             const stop=perfMonitor?.begin('ocrVerification');try{
             const localBlocks=veV3LocalBlocks(page.image.localText||'',page.questions.map(q=>getScannedQuestionNumber(q)).filter(n=>n!==null));
             for(const q of page.questions){
-              if(q.ocrEvidence==='reader disagreement'||q.scanStatus!=='OK')continue;
+              if(q.ocrEvidence==='reader disagreement')continue;
+              const margin=page.image.marginEvidence?.find(m=>m.candidate===getScannedQuestionNumber(q));
+              if(margin){
+                q.originalTranscription=q.question;
+                q.scanStatus='UNREADABLE';
+                q.ocrEvidence='uncertain printed number';
+                q.marginEvidence=margin;
+                continue;
+              }
+              const suspect=page.image.digitEvidence?.filter(item=>item.id===getScannedQuestionNumber(q));
+              if(suspect?.length){
+                q.originalTranscription=q.question;
+                q.scanStatus='UNREADABLE';
+                q.ocrEvidence='uncertain digits';
+                q.digitEvidence=suspect;
+                continue;
+              }
+              const marked=veV3MarkSymbols(q);
+              if(marked.symbolIssues?.length||marked.ocrEvidence==='uncertain symbols — review original'){
+                Object.assign(q,marked,{originalTranscription:q.question});
+                continue;
+              }
+              if(q.scanStatus!=='OK')continue;
               const local=localBlocks.get(getScannedQuestionNumber(q));
+              const cameraIssues=local?[...veV3SymbolRisks(local),...veV3CameraIssues(local,q.question)]:[];
+              if(cameraIssues.length){
+                q.originalTranscription=q.question;
+                q.localTranscription=local;
+                q.symbolIssues=cameraIssues;
+                q.ocrEvidence='uncertain symbols — review original';
+                q.scanStatus='UNREADABLE';
+                continue;
+              }
               q.ocrEvidence=page.image.localConfidence>=75?veV3CompareLocalOcr(local,q.question):'unavailable';
               if(q.ocrEvidence==='numeric disagreement'){q.scanStatus='UNREADABLE';q.localTranscription=local;}
               else if(q.ocrEvidence==='limited comparison — incomplete local OCR')q.localTranscription=local;
@@ -3290,7 +3328,7 @@ function veAnswersAgree(question,a,b) {
         // Bounded automatic targeted re-read: preserve original IDs and printed numbers.
         for(const page of pages){
           if(pausedReason||!page.extracted||!page.image)continue;
-          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
+          const candidates=page.questions.filter(q=>q.scanStatus!=='OK'&&!q.digitEvidence&&q.ocrEvidence!=='reader disagreement'&&getScannedQuestionNumber(q)!==null);
           for(const q of candidates.slice(0,veV3PreviewRequested()?3:2)){
             const number=getScannedQuestionNumber(q);
             if(page.questions.filter(x=>getScannedQuestionNumber(x)===number).length!==1)continue;
@@ -3301,6 +3339,11 @@ function veAnswersAgree(question,a,b) {
               const reread=await call({operation:'extract',targetQuestionNumber:number,imageBase64:page.image.base64,mimeType:page.image.mimeType,preferFallback:true,...(veV3PreviewRequested()&&page.readerProvider?{ocrAvoidProvider:page.readerProvider}:{})});
               ensureOwner();
               const match=reread.questions?.find(x=>x.scanStatus==='OK'&&getScannedQuestionNumber(x)===number);
+              if(veV3PreviewRequested()&&match&&(q.originalTranscription||veV3SymbolRisks(match.question).length)){
+                q.rereadTranscription=match.question;
+                q.ocrEvidence='uncertain symbols — review original';
+                continue;
+              }
               if(match&&q.localTranscription&&(veV3PreviewRequested()?veV3ReaderText(match.question)!==veV3ReaderText(q.question):veScanNorm(match.question)!==veScanNorm(q.question))){q.ocrEvidence='conflicting re-read — review original';continue;}
               if(match&&q.localTranscription){
                 if(veV3PreviewRequested()&&veV3CanRecoverOcr(q,match,page.readerProvider,reread.readerProvider)){q.ocrEvidence='two distinct AI readers agree; local OCR disagrees — review required';q.ocrRecoveryReaders=[page.readerProvider,reread.readerProvider];q.scanStatus='OK';questionErrors.delete(q.id);continue;}
@@ -3366,7 +3409,7 @@ function veAnswersAgree(question,a,b) {
           ...pages.flatMap(page => {
             const grouped = new Map();
             for (const q of missing.filter(q => q.photoIndex === page.photo)) {
-              const reason = q.scanStatus !== 'OK' ? (q.ocrEvidence==='reader disagreement'?'Readers disagree on a number or unit. Compare with the original photo.':'Unreadable text') : questionErrors.get(q.id) || 'Not solved';
+              const reason = q.scanStatus !== 'OK' ? (q.ocrEvidence==='reader disagreement'?'Readers disagree on a number or unit. Compare with the original photo.':q.digitEvidence?'Check the digits and decimal points against the photo.':q.marginEvidence?'Check the printed question number against the original photo.':'Unreadable text') : questionErrors.get(q.id) || 'Not solved';
               if (!grouped.has(reason)) grouped.set(reason, []);
               grouped.get(reason).push(getScannedQuestionNumber(q) ?? q.id);
             }
@@ -3621,19 +3664,325 @@ function veAnswersAgree(question,a,b) {
 
 
     // V3 only. Incomplete local evidence is not a contradiction. Never rewrite the AI transcription.
+    function veV3OcrNumbers(data){
+      const lines=String(data.text||'').split(/\r?\n/);
+      return data.spreadNumbers?.slice(0,20)||[...new Set(lines.map(l=>l.match(/^\s*(?:Q(?:uestion)?\s*)?(\d{1,4})[.)]\s+\S/i)?.[1]).filter(Boolean).map(Number))].slice(0,20);
+    }
+    function veV3PreferSpread(raw,spread){
+      const numbers=spread?.data?.spreadNumbers;
+      if(!numbers||numbers.length<6||numbers.length>20)return false;
+      const previous=veV3PageAnchors(raw.data.text);
+      return numbers.length>previous.length||numbers.length===previous.length&&previous.every(n=>numbers.includes(n));
+    }
+    function veV3RememberOcr(best,result,canvas,angle,preferSpread=false){
+      const data=result.data,numbers=veV3OcrNumbers(data);
+      const words=String(data.text||'').match(/\b(?:the|of|is|and|motor|transformer|which|what|power|current|voltage)\b/gi)||[];
+      const score=numbers.length*5+Math.min(words.length,80)+Number(data.confidence||0)/5;
+      if(!preferSpread&&(score<best.score||score===best.score&&(!data.spreadNumbers||best.digitEvidence)))return best;
+      return {canvas,numbers,score,angle,digitEvidence:data.digitEvidence,marginEvidence:data.marginEvidence,localText:String(data.text||''),confidence:Number(data.confidence||0)};
+    }
+    function veV3PageMaps(gray,w,h){
+      if(w<700||h<500||w<h*.8||w*h>5760000)return [];
+      const stride=w+1,sum=new Uint32Array(stride*(h+1)),ink=new Uint8Array(w*h);
+      for(let y=0;y<h;y++){
+        let row=0;
+        for(let x=0;x<w;x++){
+          row+=gray[y*w+x];sum[(y+1)*stride+x+1]=sum[y*stride+x+1]+row;
+        }
+      }
+      const paper=new Uint8Array(w*h);
+      const density=new Float64Array(w),r=Math.max(9,Math.round(w/90));
+      for(let y=0;y<h;y++){
+        const t=Math.max(0,y-r),b=Math.min(h,y+r+1);
+        for(let x=0;x<w;x++){
+          const l=Math.max(0,x-r),a=Math.min(w,x+r+1);
+          const bg=(sum[b*stride+a]-sum[t*stride+a]-sum[b*stride+l]+sum[t*stride+l])/((a-l)*(b-t));
+          const k=y*w+x;
+          paper[k]=bg>155;ink[k]=bg<95?0:Math.max(0,Math.min(255,Math.round(510*(.91-gray[k]/bg))));
+          if(y>h*.1&&y<h*.79&&ink[k]>84)density[x]++;
+        }
+      }
+      // Suppress borders adjoining dark desk areas only on the OCR copy.
+      for(let y=0;y<h;y++){
+        for(const dir of [1,-1]){
+          const start=y*w+(dir>0?0:w-1);let offset=0;
+          while(offset<w*.18&&!paper[start+dir*offset])offset++;
+          if(offset>1)for(let j=0;j<offset+2*r;j++)ink[start+dir*j]=0;
+        }
+      }
+      const mean=(l,a)=>{let n=0;for(let i=Math.floor(l*w);i<Math.floor(a*w);i++)n+=density[i];return n/((a-l)*w)};
+      let cut=0,min=Infinity;
+      for(let p=.385;p<=.615;p+=.003){
+        const d=mean(p-.02,p+.02);if(d+Math.abs(p-.5)*1.5<min){min=d+Math.abs(p-.5)*1.5;cut=p}
+      }
+      const side=Math.min(mean(.13,.34),mean(.66,.85));
+      if(side<h*.008||min>side*.38)return [];
+      return [[0,Math.round(w*cut)],[Math.round(w*cut),w]].map(([l,a])=>{
+        const width=a-l,mid=(a+l)/2,step=Math.max(80,Math.round(h/8)),maps=[];
+        for(let cy=0;cy<h+step;cy+=step){
+          const points=[];
+          for(let y=Math.max(0,cy-step);y<Math.min(h,cy+step);y++){
+            for(let x=l+8;x<a-8;x+=2){
+              if(ink[y*w+x]<100)continue;
+              const u=(x-mid)/width;
+              points.push(u,u*u,y-cy);
+            }
+          }
+          const hist=new Float32Array(step*2+8);
+          function score(s,c){
+            hist.fill(0);let total=0;
+            for(let i=0;i<points.length;i+=3){
+              const j=Math.round(points[i+2]-width*(s*points[i]+c*points[i+1]));
+              if(Math.abs(j)>step)continue;
+              hist[step+j]++;total++;
+            }
+            let power=0;
+            for(let i=2;i<hist.length-2;i++){
+              const delta=hist[i-1]+2*hist[i]+hist[i+1];power+=delta*delta;
+            }
+            return power/Math.max(total,1);
+          }
+          let best=0,slope=0,curve=0;
+          if(points.length>600){
+            for(let s=-.18;s<=.18;s+=.015)for(let c=-.36;c<=.36;c+=.03){
+              const v=score(s,c);if(v>best){best=v;slope=s;curve=c}
+            }
+          }
+          maps.push([slope,curve]);
+        }
+        return {l,a,maps,step,ink};
+      });
+    }
+    function veV3FlattenPage({l,a,maps,step,ink},w,h){
+      const width=a-l,scale=Math.min(2.5,2400/h),W=Math.round(width*scale),H=Math.round(h*scale);
+      const pixels=new Uint8ClampedArray(W*H);
+      for(let y=0;y<H;y++){
+        const line=y/scale,idx=Math.floor(line/step),t=line/step-idx;
+        const [s,c]=maps[idx],[ns,nc]=maps[idx+1]||maps[idx];
+        const slope=s+(ns-s)*t,curve=c+(nc-c)*t;
+        for(let x=0;x<W;x++){
+          const u=x/W-.5,v=line+width*u*(slope+curve*u),z=x/scale;
+          if(v<0||v>=h-1||z>=width-1){pixels[y*W+x]=255;continue}
+          const i=Math.floor(z),j=Math.floor(v),b=j*w+l+i,f=z-i,g=v-j;
+          pixels[y*W+x]=255-((1-g)*((1-f)*ink[b]+f*ink[b+1])+g*((1-f)*ink[b+w]+f*ink[b+w+1]));
+        }
+      }
+      return {pixels,W,H};
+    }
+    function veV3PageAnchors(text){
+      const ids=[...String(text).matchAll(/^[ \t]*(?:Q(?:uestion)?\s*)?(\d{1,4})(?:[.)]\s*(?=[a-zA-Z])|[ \t]+(?=[A-Z][a-z]|A [A-Za-z]))/gm)].map(m=>Number(m[1]));
+      // Prefer the longest ordered series, never interpolate absent IDs.
+      const runs=[];
+      for(const n of ids.slice(0,100)){
+        const prev=runs.filter(r=>n>r.at(-1)&&n-r.at(-1)<=3).sort((a,b)=>b.length-a.length)[0]||[];
+        runs.push([...prev,n]);
+      }
+      return runs.sort((a,b)=>b.length-a.length)[0]||[];
+    }
+    // Only locate margin evidence. Never replace the transcript or insert a missing ID.
+    function veV3MarginTargets(tsv,anchors){
+      const words=String(tsv||'').split(/\r?\n/).map(row=>row.split('\t'))
+        .filter(r=>r[0]==='5'&&r[5]==='1'&&/^\d/.test(r[11]))
+        .map(r=>({x:+r[6],y:+r[7],h:+r[9],raw:r[11],id:parseInt(r[11],10)}));
+      const targets=[];
+      for(let i=1;i<anchors.length&&targets.length<3;i++){
+        const before=anchors[i-1],after=anchors[i];
+        if(after-before!==2)continue;
+        const left=words.filter(w=>w.id===before),right=words.filter(w=>w.id===after);
+        if(left.length!==1||right.length!==1)continue;
+        const a=left[0],b=right[0],scale=(a.h+b.h)/2;
+        const candidates=words.filter(w=>w.y>a.y+scale&&w.y<b.y-scale&&w.h>=scale*.65&&w.h<scale*1.6&&Math.abs(w.x-(a.x+b.x)/2)<scale*.6);
+        if(candidates.length===1)targets.push({...candidates[0],before,after});
+      }
+      return targets;
+    }
+    function veV3MarginCrop(pixels,W,H,{x,y,h},ratio){
+      const left=x-3,top=y-4,width=3+Math.round(h*ratio),height=h+8;
+      if(left<0||top<0||left+width>W||top+height>H||h<5||h>180)return null;
+      const out=new Uint8ClampedArray((width+2)*(height+2)).fill(255);
+      for(let row=0;row<height;row++){
+        const p=(top+row)*W+left;
+        out.set(pixels.subarray(p,p+width),1+(row+1)*(width+2));
+      }
+      return {pixels:out,W:width+2,H:height+2};
+    }
+    async function veV3MarginEvidence(data,numbers,pixels,W,H,read,stop){
+      const out=[];
+      for(const target of veV3MarginTargets(data.tsv,numbers)){
+        const seen=[];
+        for(const ratio of [1.25,1.45]){
+          if(stop())break;
+          const crop=veV3MarginCrop(pixels,W,H,target,ratio);
+          if(!crop)continue;
+          const value=String(await read(crop)).trim();
+          if(/^[1-9]\d{0,3}$/.test(value))seen.push(Number(value));
+        }
+        if(!seen.length)continue;
+        const {before,after}=target;
+        out.push({before,after,observed:seen,candidate:seen.find(n=>n>before&&n<after)??null,reviewRequired:true});
+      }
+      return out;
+    }
+    // Keep OCR disagreements as evidence only. No inference from the expected result.
+    async function veV3DigitEvidence(data,numbers,pixels,W,H,read,stop){
+      const words=String(data.tsv||'').split(/\r?\n/).map(s=>s.split('\t')).filter(r=>r[0]==='5');
+      const suspects=[];
+      let id=null;
+      for(const r of words){
+        const word=r[11]||'';
+        if(r[5]==='1'&&/^\d{1,4}(?:[.)]|$)/.test(word)){
+          const n=parseInt(word,10);
+          id=numbers.includes(n)?n:null;
+          continue;
+        }
+        const conf=Number(r[10]);
+        if(id===null||!Number.isFinite(conf)||conf<0||!/^\D?\d{3,6}$/.test(word))continue;
+        const value=word;
+        if(conf>=(word.replace(/^\D/,'').length>=4?85:60))continue;
+        const [x,y,w,h]=r.slice(6,10).map(Number);
+        if(![x,y,w,h].every(Number.isInteger)||w<5||w>360||h<5||h>100||x<1||y<2||x+w>=W||y+h+2>H)continue;
+        suspects.push({id,value,conf,x,y,w,h});
+      }
+      const evidence=[];
+      for(const {id,value,conf,x,y,w,h} of suspects.sort((a,b)=>a.conf-b.conf).slice(0,4)){
+        const item={id,value,confidence:Math.round(conf),reviewRequired:true};
+        evidence.push(item);
+        if(stop())continue;
+        // An oversized quoted word can include the adjacent answer label.
+        const isolated=/^[“”"'‘’]/.test(value)&&w>h*(value.length-1)*1.3;
+        const span=isolated?Math.round(h*(value.length-1)*2/3):w;
+        const width=span+14,height=h+16;
+        const buf=new Uint8ClampedArray(width*height).fill(255);
+        for(let j=0;j<h+4;j++){
+          const k=(y-2+j)*W+x+w-span-1;
+          buf.set(pixels.subarray(k,k+span+2),(j+6)*width+6);
+        }
+        if(isolated){
+          for(let k=0;k<buf.length;k++)if(k<width*10||buf[k]>=145)buf[k]=255;
+        }else if(/^\d+$/.test(value)){
+          // Boost faint, narrow marks near the baseline in otherwise blank gaps.
+          for(let i=7;i<width-7;i++){
+            let top=255,bottom=255;
+            for(let j=0;j<h;j++){
+              const v=buf[(j+8)*width+i];
+              if(j<h*.68)top=Math.min(top,v);
+              else bottom=Math.min(bottom,v);
+            }
+            if(top>=245&&bottom>=150&&bottom<235){
+              for(let j=Math.ceil(h*.68);j<h;j++){
+                const k=(j+8)*width+i;
+                if(buf[k]<235)buf[k]=0;
+              }
+            }
+          }
+        }
+        try{
+          const second=String(await read({pixels:buf,W:width,H:height})).trim();
+          if(/^-?\d+(?:\.\d+)?$/.test(second))item.reread=second;
+        }catch{/* Low confidence still requires review. */}
+      }
+      return evidence;
+    }
+    async function veV3ReadSpread(canvas,worker,stop,monitor){
+      const w=canvas.width,h=canvas.height;
+      if(w<700||h<500||w<h*.8)return null;
+      const pixels=canvas.getContext('2d').getImageData(0,0,w,h).data;
+      const gray=new Uint8Array(w*h);
+      for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[4*i]+.587*pixels[4*i+1]+.114*pixels[4*i+2]);
+      const maps=veV3PageMaps(gray,w,h),parts=[];
+      for(const map of maps){
+        if(stop())return null;
+        const {W,H,pixels}=veV3FlattenPage(map,w,h);
+        const c=document.createElement('canvas');c.width=W;c.height=H;
+        const ctx=c.getContext('2d'),image=ctx.createImageData(W,H);
+        for(let i=0;i<pixels.length;i++){
+          image.data[i*4]=image.data[i*4+1]=image.data[i*4+2]=pixels[i];
+          image.data[i*4+3]=255;
+        }
+        ctx.putImageData(image,0,0);
+        monitor?.count('localOcrPasses');
+        const {data}=await worker.recognize(c,{},{text:true,tsv:true});
+        c.width=c.height=1;
+        const numbers=veV3PageAnchors(data.text);
+        if(numbers.length<3)return null;
+        let evidence=[],digitEvidence=[];
+        try{
+          const readCrop=async (crop,digitsOnly=true)=>{
+            c.width=crop.W;c.height=crop.H;
+            const raster=ctx.createImageData(c.width,c.height);
+            for(let j=0;j<crop.pixels.length;j++){
+              raster.data.fill(crop.pixels[j],4*j,4*j+3);raster.data[4*j+3]=255;
+            }
+            ctx.putImageData(raster,0,0);
+            monitor?.count('localOcrPasses');
+            return (await worker.recognize(c,{tessedit_pageseg_mode:'8',tessedit_char_whitelist:digitsOnly?'0123456789':'0123456789.-'})).data.text;
+          };
+          evidence=await veV3MarginEvidence(data,numbers,pixels,W,H,readCrop,stop);
+          digitEvidence=await veV3DigitEvidence(data,numbers,pixels,W,H,crop=>readCrop(crop,false),stop);
+        }catch{monitor?.count('preprocessFallbacks');}
+        parts.push({numbers,text:data.text,confidence:data.confidence,evidence,digitEvidence});
+      }
+      if(parts.length!==2||parts[0].numbers.at(-1)>=parts[1].numbers[0])return null;
+      return {data:{text:parts.map(p=>p.text).join('\n'),confidence:Math.min(...parts.map(p=>p.confidence)),digitEvidence:parts.flatMap(p=>p.digitEvidence),marginEvidence:parts.flatMap(p=>p.evidence),spreadNumbers:parts.flatMap(p=>p.numbers)}};
+    }
     function veV3LocalBlocks(text,knownNumbers){
-      const blocks=new Map(),known=new Set(knownNumbers);
-      const marks=[...String(text||'').matchAll(/^[ \t]*(?:[vVtT][.]?[ \t]+)?(\d{1,4})[.)][ \t]+(?=\S)/gm)].filter(m=>known.has(Number(m[1])));
-      for(let i=0;i<marks.length;i++){const m=marks[i],n=Number(m[1]);blocks.set(n,blocks.has(n)?null:String(text).slice(m.index,marks[i+1]?.index??text.length));}
+      const blocks=new Map(),known=new Set(knownNumbers),s=String(text||'');
+      // Never infer an ID from position. Weaker boundaries require an adjacent
+      // consecutive printed ID and are used only to locate local OCR evidence.
+      const marks=[...s.matchAll(/^[ \t]*(?:[_~][ \t]*)?(?:(?:[vVtT][.]?|Q(?:uestion)?)[ \t]*)?(\d{1,4})([.)][ \t]*(?=[^\s\d])|[.)][ \t]+(?=\d)|[ \t]+(?=(?:[A-Z][a-z]|[A-Z]\s+[a-zA-Z]|[|I]f\b)))/gm)]
+        .map(m=>({id:Number(m[1]),index:m.index,weak:!/[.)]/.test(m[2])}));
+      const candidates=marks.filter(({id,index,weak})=>known.has(id)&&(!weak||! /^(?:V|A(?! [A-Z]{2,}\b)|Hz|Volts?|Amps?|Watts?|Ohms?|Turns?|Degrees?)\b/i.test(s.slice(index).replace(/^\s*\d+\s+/,''))));
+      const accepted=candidates.filter(({id,weak},i)=>!weak||candidates[i-1]?.id===id-1||candidates[i+1]?.id===id+1);
+      for(let i=0;i<accepted.length;i++){
+        const {id,index}=accepted[i];
+        blocks.set(id,blocks.has(id)?null:s.slice(index,accepted[i+1]?.index??s.length));
+      }
       return blocks;
+    }
+    function veV3CameraIssues(local,remote){
+      if(!local)return [];
+      const issues=[];
+      // Choice rows spanning two columns may be flattened A,C,B,D.
+      const labels=[...local.matchAll(/(?:^|\s)([A-D])[.)](?=\s|[\d+−-])/gm)].map(m=>m[1]).join('');
+      if(labels.includes('ACBD')||(/(?:^|\n)\s*A[.)]\s+.+\s+C[.)]\s+/m.test(local)&&!labels.endsWith('ABCD')))issues.push('choice-order');
+      // Independent decimal check even if confidence is low or choices are damaged.
+      const readings=t=>[...t.matchAll(/(?<![\d.,])([0-9]+(?:\.[0-9]+)?)\s*(mA|µA|μA|kV|kW|kΩ|mV|V|A|Ω|W|Hz|dB|%)(?![\p{L}\d])/gu)];
+      const a=readings(local),b=readings(remote);
+      const key=x=>x[2]+':'+x[1],digits=x=>key(x).replace('.','');
+      const left=new Set(a.map(key)),right=new Set(b.map(key));
+      const unmatched=new Set(a.filter(x=>!right.has(key(x))).map(digits));
+      if(b.some(x=>!left.has(key(x))&&unmatched.has(digits(x))))issues.push('decimal-disagreement');
+      // Compare individual choice labels, including bare values. A swap must
+      // not disappear merely because the two pages contain the same numbers.
+      const options=text=>[...text.matchAll(/(?:^|\n|[ \t]+)([A-D])[.)][ \t]*([+−-]?(?:\d+(?:\.\d+)?|\.\d+))[ \t]*([a-zA-ZµμΩ%]*?)(?=[ \t]+[A-D][.)]|[ \t]*(?:\n|$))/g)]
+        .map(m=>[m[1],m[2].replace('−','-'),m[3].replace('μ','µ')]);
+      const la=options(local),ra=options(remote);
+      if(la.some(([label,n,u])=>ra.some(([k,v,t])=>k===label&&(Number(n)!==Number(v)||u!==t))))issues.push('choice-value-conflict');
+      if(/\d/.test(local)&&/\d/.test(remote)){
+        const values=t=>[...t.matchAll(/(?<![\d.,])([+−-]?\d+(?:\.\d+)?)\s*(Amps?|Volts?|Watts?|dBm|dB|mA|µA|μA|kV|kW|kΩ|mV|V|A|Ω|W|Hz|%)(?![\p{L}\d])/gu)]
+          .map(m=>[m[2].replace('μ','µ').replace(/^Amps?$/,'A').replace(/^Volts?$/,'V').replace(/^Watts?$/,'W'),Number(m[1].replace('−','-'))]);
+        const x=values(local),y=values(remote);
+        if(!issues.includes('decimal-disagreement')){
+          const units=new Set(x.map(([u])=>u));
+          for(const u of units){
+            const left=x.filter(([t])=>t===u).map(([,v])=>v).sort((a,b)=>a-b);
+            const right=y.filter(([t])=>t===u).map(([,v])=>v).sort((a,b)=>a-b);
+            if(right.length&&(left.length!==right.length||left.some((v,i)=>v!==right[i]))){
+              issues.push('quantity-conflict');break;
+            }
+          }
+        }
+      }
+      return issues;
     }
 
 function veV3SymbolCanonical(value){
- const sup='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻',sub='₀₁₂₃₄₅₆₇₈₉₊₋',plain='0123456789+-';
- const letters={'ₐ':'a','ₑ':'e','ₕ':'h','ᵢ':'i','ⱼ':'j','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₒ':'o','ₚ':'p','ᵣ':'r','ₛ':'s','ₜ':'t','ᵤ':'u','ᵥ':'v','ₓ':'x'};
+ const {scripts}=veV3Registry();
  return String(value??'').normalize('NFC').replace(/μ/g,'µ').replace(/−/g,'-')
-  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g,x=>'^'+[...x].map(c=>plain[sup.indexOf(c)]).join(''))
-  .replace(/[₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+/g,x=>'_'+[...x].map(c=>letters[c]??plain[sub.indexOf(c)]).join(''))
+  .replace(/([A-Za-z])[’'](?=\s*\()/g,'$1′').replace(/([A-Za-z])(?:['’′]{2})(?=\s*\()/g,'$1″')
+  .replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/!=/g,'≠')
+  .replace(/([_^])\{([+-]?(?:\d+|[a-zA-Z]))\}/g,'$1$2')
+  .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ]+|[₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ]+/g,x=>scripts[x[0]][0]+[...x].map(c=>scripts[c][1]).join(''))
   .replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'))
   .replace(/([+-])[ \t]+(?=\d|\.\d)/g,'$1')
   .replace(/(?<![\p{L}\p{N}.,])(\d+(?:\.\d+)?)\s*%\s*(?=(?:(?:leading|lagging)\s+)?(?:power factor|PF)\b)/giu,(m,n)=>String(Number(n)/100)+' ');
@@ -3658,7 +4007,9 @@ function veV3OcrEvidencePart(value){
  // Preserve source quantity labels and binary operators as comparison evidence.
  const labels=[...source.matchAll(/(?<![\p{L}\p{N}_])([A-Za-z](?:_[A-Za-z0-9]+|[A-Za-z0-9]{0,4})?)\s*(?==)/gu)].map(m=>'label:'+m[1]);
  const operators=[...source.matchAll(/(?<=\d)[+-](?=\d)/g)].map(m=>'operator:'+m[0]);
- symbols.push(...labels,...operators);
+ const structural=[...rest.matchAll(/\b(?:sin|cos|tan|cot|sec|csc|sinh|cosh|tanh|arcsin|arccos|arctan|log|ln|lim|det|exp|max|min)\b|[∬∭≃≅∅∣\u0305\u0307\u20d7]|(?<![\p{L}\p{N}])([a-zA-Z])(?=\s*(?:[′″]?\(|[+*/^=]|-\s*\w\b))|(?<=[a-zA-Z)])\s*[+*-](?=\s*(?:[a-zA-Z]\b|\())/gu)].map(m=>'math:'+m[0].trim());
+ const expressions=[...rest.matchAll(/(?<![\p{L}\p{N}])(?:[A-Za-z][′″]?\([a-zA-Z]\)|[a-zA-Z](?:\s*[+*/=-]\s*[A-Za-z])+(?![\p{L}\p{N}])|[a-zA-Z](?=\s*\^)|[a-zA-Z]\s*[+*-]\s*\d+\b)/gu)].map(m=>'expr:'+m[0].replace(/\s/g,''));
+ symbols.push(...labels,...operators,...structural,...expressions);
  const qualifiers=[...source.toLowerCase().matchAll(/\b(?:star|wye|delta|y[- ]connected|balanced|unbalanced|line[- ]to[- ]line|line[- ]to[- ]neutral|peak[- ]to[- ]peak|normally\s+(?:open|closed)|(?:in|out of)\s+phase|(?:line|phase)\s+(?:voltage|current)|not|except|leading|lagging|primary|secondary|series|parallel|increase|decrease|minimum|maximum|gauge|absolute|atmospheric|pressurized|semimajor|semiminor|semitransverse|semiconjugate|nonlinear|linear|irreversible|reversible|instantaneous|ideal|nonideal|non-ideal|joint|conditional|ac|dc|rms|peak)\b/g)].map(m=>m[0].replace(/\s+/g,' '));
  return {tokens,symbols,qualifiers};
 }
@@ -3676,6 +4027,42 @@ function veV3OcrSections(value){
 function veV3OcrSignature(value){
  const parts=veV3OcrSections(value);
  return JSON.stringify(parts.length===5?parts.map(veV3OcrEvidencePart):veV3OcrEvidencePart(parts[0]));
+}
+
+// Source of truth. Generate the embedded browser copy and Python aliases with tools/sync-symbols.mjs.
+function veV3Registry(){
+ if(veV3Registry.cache)return veV3Registry.cache;
+ const tex={};
+ const pair=(chars,names)=>{const keys=[...chars],values=names.split(' ');if(keys.length!==values.length)throw Error(chars);keys.forEach((k,i)=>tex[k]='\\'+values[i])};
+ pair('αβγδεζηθικλμνξπρστυφχψω','alpha beta gamma delta varepsilon zeta eta theta iota kappa lambda mu nu xi pi rho sigma tau upsilon varphi chi psi omega');
+ pair('ΓΔΘΛΞΠΣΥΦΨΩ','Gamma Delta Theta Lambda Xi Pi Sigma Upsilon Phi Psi Omega');
+ pair('×÷·⋅±∓≤≥≠≈≡∝∞∑∏∫∬∭∮∂∇∠∥⊥∈∉∪∩⊂⊆⊃⊇∧∨¬⇒⇔→←↔∴∵','times div cdot cdot pm mp leq geq neq approx equiv propto infty sum prod int iint iiint oint partial nabla angle parallel perp in notin cup cap subset subseteq supset supseteq land lor neg Rightarrow Leftrightarrow to leftarrow leftrightarrow therefore because');
+ Object.assign(tex,{'µ':'\\mu','−':'-','°':'{}^{\\circ}','′':'\\prime','″':'\\prime\\prime','√':'\\sqrt{}','∛':'\\sqrt[3]{}','∜':'\\sqrt[4]{}','%':'\\%','≃':'\\simeq','≅':'\\cong','∅':'\\emptyset','∧':'\\wedge','∣':'\\mid','ϕ':'\\phi'});
+ for(const op of 'sin cos tan cot sec csc sinh cosh tanh log ln lim det max min exp arcsin arccos arctan'.split(' '))tex[op]='\\'+op;
+ const scripts={};
+ for(const [chars,plain,mark] of [['⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿⁱ','0123456789+-ni','^'],['₀₁₂₃₄₅₆₇₈₉₊₋ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ','0123456789+-aehijklmnoprstuvx','_']])
+  [...chars].forEach((c,i)=>{scripts[c]=mark+plain[i];tex[c]=mark+'{'+plain[i]+'}'});
+ const unitAliases={'Ω':'Ω','kΩ':'kΩ','MΩ':'MΩ'};
+ for(const unit of ['F','H','A','V','W','Ω','s','m','C'])unitAliases['u'+unit]='µ'+unit;
+ return veV3Registry.cache=Object.freeze({tex:Object.freeze(tex),scripts:Object.freeze(scripts),unitAliases:Object.freeze(unitAliases)});
+}
+function veV3SymbolRisks(value){
+ const s=String(value??'');
+ const checks=[
+ ['uncertain-unit',/\bm\?\/s\b|\d\s*(?:iF|[kM]?Q|kw|m\?\/s|kg\/m[’'?]|m\/s\?)(?!\p{L})/u],
+ ['uncertain-power',/(?:\b[jx]\?\s*=|\be[~*]\s*\(|\^\s*(?:[+−-]\s*)?$)/m],
+ ['decimal-separator',/\b\d+,\d{1,2}\b(?=\s*(?:kvar|[kMµmun]?[VAWFHΩ]|Hz|%)(?![a-zA-Z]))/],
+ ['uncertain-operator',/\)\s*\(\s*\d[^()\n]{0,20}\bj\b/],
+ ['check-derivative',/\bdifferentiable\b/i.test(s)?/\bf\(\w\)\s*=\s*0\b/:null],
+ ['choice-label',/^[ \t]*(?:[A-D][a-d]\.|\d[A-D]\.|[A-D]\d+\s*$|[a-d]\.\s+tl\b)/m]
+ ];
+ return checks.filter(([,re])=>re?.test(s)).map(([name])=>name);
+}
+
+function veV3MarkSymbols(q){
+ if(q.scanStatus!=='OK')return q;
+ const symbolIssues=veV3SymbolRisks(q.question);
+ return symbolIssues.length?{...q,scanStatus:'UNREADABLE',symbolIssues,ocrEvidence:'uncertain symbols — review original'}:q;
 }
     function veV3CompareTokenLists(local,remote){
       if(local.length!==remote.length)return 'conflict';

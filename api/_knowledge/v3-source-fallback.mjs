@@ -63,6 +63,14 @@ for(const u of ['cm','mm','m']){
  quantities('(?:A|The) right triangle has leg a (?:of )?@leg_a['+u+'] and leg b (?:of )?@leg_b['+u+']\\. ASKhypotenuse',['right_triangle'],'hypotenuse',u);
  quantities('(?:A|The) rectangle has (?:an )?area (?:of )?@area['+area+'] and (?:a )?length (?:of )?@length['+u+']\\. ASKwidth',['rectangle_area'],'width',u);
 }
+// Accept only explicit dimensions and named source roles. No values from options.
+quantities('(?:A|The) (?:pipe|duct) carries water at (?:an? )?(?:mean|average) velocity of @speed[m/s] through (?:a )?cross-sectional area of @area[mm²|cm²|m²]\\. ASK(?:volumetric flow(?: rate)?|flow rate)',['incompressible_flow'],'flow','L/s');
+quantities('(?:A|The) (?:steel )?(?:bar|rod|member) has (?:a )?cross-sectional area of @area[mm²|cm²|m²] and (?:carries|supports) an axial tensile (?:load|force) of @force[kN|N]\\. ASK(?:tensile |normal |axial )?stress',['axial_stress'],'stress','MPa');
+quantities('The first term of an arithmetic (?:progression|sequence) is @first_term[1] and the common difference is @common_difference[1]\\. ASKsum of (?:the )?first @term_count[terms] terms',['ap_nth','ap_sum'],'series_sum','1');
+for(const u of ['cm','mm','m']){
+ quantities('The (?:perpendicular )?legs of a right triangle measure @leg_a['+u+'] and @leg_b['+u+']\\. ASKhypotenuse',['right_triangle'],'hypotenuse',u);
+ quantities('(?:A|The) rectangle is @length['+u+'] long and has an area of @area['+u+'²]\\. ASKwidth',['rectangle_area'],'width',u);
+}
 export function sourceFallbackPlan(original){
  if(original?.needsImage!==false||typeof original.question!=='string'||original.question.length>2200)return null;
  const raw=original.question;
@@ -70,6 +78,11 @@ export function sourceFallbackPlan(original){
  const starts=marks.filter((m,i)=>marks.length-i===4&&marks.slice(i).map(t=>t[1]).join('')==='ABCD');
  if(starts.length!==1)return null;
  const stem=raw.slice(0,starts[0].index).replace(/^\s*\d+[.)]\s*/,'').trim().replace(/\s+/g,' ').replace(/μ/g,'µ').replace(/[–−]/g,'-').replace(/\bX(?:_?[lLcC]|ₗ)(?=\s*=)/g,m=>'X_'+(/c/i.test(m)?'C':'L'));
+ // DC current gain from two explicitly labelled, same-unit current magnitudes.
+ const bjt=stem.match(/^(?:If in a (?:transistor|BJT),?|(?:A|The) (?:transistor|BJT) has) (?:I_?[Cc]|collector current) *(?:=|of|is) *(\d+(?:\.\d+)?) *(µA|mA|A) and (?:I_?[Ee]|emitter current) *(?:=|of|is) *(\d+(?:\.\d+)?) *\2(?:, then the value of |\. (?:Calculate|Find|Determine) (?:the )?)(?:(?:DC )?current (?:amplification factor|gain)(?:,? β)?|β)(?: is)?[ ._?]*$/);
+ if(bjt&&n(bjt[3])>n(bjt[1])&&n(bjt[1])>0&&Number.isFinite(n(bjt[3]))){
+  return p(['bjt_kcl','bjt_gain'],'beta_gain',{collector_current:q(n(bjt[1]),bjt[2]),emitter_current:q(n(bjt[3]),bjt[2])},'1');
+ }
  const expanded=expansionPlan(stem);if(expanded)return expanded;
  for(const [re,build] of rules){const m=stem.match(re);if(!m)continue;const result=build(m);if(result&&Object.values(result.givens).every(g=>Number.isFinite(g.value)&&g.value>0))return result;}
  return null;
@@ -150,6 +163,14 @@ export function directStudyDetails(record,computed,evidence){
  const result=Number(computed.value.toPrecision(12))+' '+computed.unit;
  const sourceValue=k=>{const g=plan.givens[k];return g?g.value+' '+g.unit:null;};
  const target=plan.target;
+ if(target==='beta_gain'&&ids.includes('bjt_gain')&&ids.includes('bjt_kcl')&&plan.givens.collector_current?.unit===plan.givens.emitter_current?.unit&&plan.givens.collector_current){
+  const c=plan.givens.collector_current,e=plan.givens.emitter_current;
+  if(e.value>c.value&&c.value>0&&['mA','µA','A'].includes(c.unit)){
+   const unit=c.unit==='µA'?'\\mu\\mathrm{A}':'\\mathrm{'+c.unit+'}';
+   const eq='\\(I_{B}=I_{E}-I_{C}\\), \\(\\beta=\\dfrac{I_{C}}{I_{B}}\\)';
+   return {formula:eq,steps:eq+'\n\\(I_{B}=('+e.value+'-'+c.value+')\\,'+unit+'='+Number((e.value-c.value).toPrecision(10))+'\\,'+unit+'\\)\n\\(\\beta=\\dfrac{'+c.value+'}{'+e.value+'-'+c.value+'}\\approx '+Number(computed.value.toPrecision(10))+'\\)',keypoints:'DC gain is dimensionless. Check current magnitudes, decimal points and units.',calculator:'N/A',shortcut:'N/A',distractors:[]};
+  }
+ }
  let substitution='';
  if(ids.length===1&&ids[0]==='inductor_energy')substitution=target==='magnetic_energy'?'W = ½ × ('+sourceValue('inductance')+') × ('+sourceValue('current')+')²':target==='inductance'?'L = 2 × ('+sourceValue('magnetic_energy')+') / ('+sourceValue('current')+')²':'';
  if(ids.length===1&&ids[0]==='per_unit_base_conversion')substitution='Znew = ('+sourceValue('old_impedance_pu')+') × (('+sourceValue('old_base_voltage')+') / ('+sourceValue('new_base_voltage')+'))² × (('+sourceValue('new_base_va')+') / ('+sourceValue('old_base_va')+'))';

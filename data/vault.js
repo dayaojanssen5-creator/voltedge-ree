@@ -5853,5 +5853,356 @@ const vaultData = [
       "reverseAndSpecialCases": "l=A/w, w=A/l; neither denominator may be zero. Equal sides form a square.",
       "reviewDate": "2026-12-15"
     }
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Series resistor with parallel pair",
+    "formula": "\\[ I=\\frac{V}{R_{1}+\\frac{R_{2} R_{3}}{R_{2}+R_{3}}} \\]",
+    "note": "Assume positive resistances and a DC source with R₁ in series with the parallel pair R₂ and R₃.",
+    "topic": "Series resistor with parallel pair",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Series RLC current magnitude",
+    "formula": "\\[ I=\\frac{V}{\\sqrt{R^{2}+(X_{L}-X_{C})^{2}}} \\]",
+    "note": "Use RMS voltage and reactance magnitudes at the same frequency.",
+    "topic": "Series RLC current magnitude",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Balanced line copper loss at unity power factor",
+    "formula": "\\[ P_{\\mathrm{loss}}=3R\\left(\\frac{P}{\\sqrt{3}V_{LL}}\\right)^{2} \\]",
+    "note": "Use delivered watts, line voltage in volts and resistance per phase in ohms to get watts. Divide by 1000 for kW.",
+    "topic": "Balanced line copper loss at unity power factor",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Three-phase impedance base",
+    "formula": "\\[ Z_{b}=\\frac{V_{LL,b}^{2}}{S_{3\\phi,b}} \\]",
+    "note": "Line-to-line kV squared divided by total MVA gives ohms.",
+    "topic": "Three-phase impedance base",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Series multiplier for a voltmeter",
+    "formula": "\\[ R_{s}=\\frac{V_{\\mathrm{fs}}}{I_{m}}-R_{m} \\]",
+    "note": "Use full-scale movement current in amperes and target voltage above the native range.",
+    "topic": "Series multiplier for a voltmeter",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Resistance referred to the primary",
+    "formula": "\\[ R_{p}=R_{s}\\left(\\frac{N_{p}}{N_{s}}\\right)^{2} \\]",
+    "note": "Ideal transformer with a resistive secondary load.",
+    "topic": "Resistance referred to the primary",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Transformer regulation on loaded voltage",
+    "formula": "\\[ r=\\frac{V_{NL}-V_{FL}}{V_{FL}}\\times100\\% \\]",
+    "note": "Hold primary voltage fixed and use the full-load secondary voltage as denominator.",
+    "topic": "Transformer regulation on loaded voltage",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Impedance in per unit",
+    "formula": "\\[ Z_{\\mathrm{pu}}=\\frac{Z}{Z_{b}} \\]",
+    "note": "Both impedances must refer to the same side and use the same units.",
+    "topic": "Impedance in per unit",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Mutual induction voltage magnitude",
+    "formula": "\\[ \\lvert e\\rvert=M\\left\\lvert\\frac{di}{dt}\\right\\rvert \\]",
+    "note": "Use constant mutual inductance magnitude in henries and current rate in amperes per second.",
+    "topic": "Mutual induction voltage magnitude",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Mechanical power from speed and torque",
+    "formula": "\\[ P=\\frac{2\\pi nT}{60} \\]",
+    "note": "Use rpm and N·m for watts. Divide by 1000 for kW.",
+    "topic": "Mechanical power from speed and torque",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Opposing sources in one loop",
+    "formula": "\\[ I=\\frac{\\lvert V_{1}-V_{2}\\rvert}{R_{1}+R_{2}} \\]",
+    "note": "Magnitude only, with all loop resistance included.",
+    "topic": "Opposing sources in one loop",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Motor efficiency from total losses",
+    "formula": "\\[ \\eta=\\frac{P_{\\mathrm{in}}-P_{\\mathrm{loss}}}{P_{\\mathrm{in}}}\\times100\\% \\]",
+    "note": "Use positive electrical input and total losses in the same units.",
+    "topic": "Motor efficiency from total losses",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Two-wire DC loop voltage drop",
+    "formula": "\\[ \\Delta V=2\\ell r I \\]",
+    "note": "Use one-way length and resistance per unit length of each identical conductor.",
+    "topic": "Two-wire DC loop voltage drop",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Three-phase base line current",
+    "formula": "\\[ I_{b}=\\frac{S_{3\\phi,b}}{\\sqrt{3}V_{LL,b}} \\]",
+    "note": "Use total apparent power in VA and RMS line-to-line voltage in volts.",
+    "topic": "Three-phase base line current",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Parallel ammeter shunt",
+    "formula": "\\[ R_{\\mathrm{sh}}=\\frac{I_{m}R_{m}}{I_{\\mathrm{total}}-I_{m}} \\]",
+    "note": "Use a DC movement. Both currents use the same units and the target exceeds movement full scale.",
+    "topic": "Parallel ammeter shunt",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "EE",
+    "type": "FORMULA",
+    "title": "Sinusoidal winding RMS emf",
+    "formula": "\\[ E=\\frac{2\\pi fN\\Phi_{\\max}}{\\sqrt{2}} \\]",
+    "note": "Every turn links the same sinusoidal flux. Use peak flux in webers.",
+    "topic": "Sinusoidal winding RMS emf",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Horizontal acceleration with sliding friction",
+    "formula": "\\[ a=\\frac{F}{m}-\\mu_{k} g \\]",
+    "note": "Horizontal pull on a sliding body on level ground, positive along motion.",
+    "topic": "Horizontal acceleration with sliding friction",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Steady heat conduction across a plane wall",
+    "formula": "\\[ \\dot Q=\\frac{kA\\lvert\\Delta T\\rvert}{L} \\]",
+    "note": "Heat rate magnitude for a uniform wall with constant conductivity and known face temperatures. Use metres, square metres and W/(m·K) for watts.",
+    "topic": "Steady heat conduction across a plane wall",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Constant acceleration from rest",
+    "formula": "\\[ s=\\frac{at^{2}}{2} \\]",
+    "note": "Use positive acceleration from rest over the stated time.",
+    "topic": "Constant acceleration from rest",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Absolute pressure at fluid depth",
+    "formula": "\\[ p_{\\mathrm{abs}}=p_{\\mathrm{atm}}+\\rho gh \\]",
+    "note": "Open surface, static fluid and constant density. Convert both terms to the same pressure unit.",
+    "topic": "Absolute pressure at fluid depth",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Right reaction for a single point load",
+    "formula": "\\[ R_{B}=\\frac{Fx}{L},\\quad R_{B}(L/2)=\\frac{F}{2} \\]",
+    "note": "For a simply supported beam with negligible self-weight, measure the load position from the left support.",
+    "topic": "Right reaction for a single point load",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Single-year net present value",
+    "formula": "\\[ \\mathrm{NPV}=\\frac{C_{1}}{1+i}-C_{0} \\]",
+    "note": "Use one initial cost and a single end-of-year receipt with an annual decimal discount rate.",
+    "topic": "Single-year net present value",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Simple interest earned",
+    "formula": "\\[ I=Prt \\]",
+    "note": "Use an annual decimal rate and time in years with no compounding.",
+    "topic": "Simple interest earned",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Mass flow through a pipe",
+    "formula": "\\[ \\dot m=\\rho A\\bar v \\]",
+    "note": "Use uniform density, flow area and mean normal speed. SI inputs give kg/s.",
+    "topic": "Mass flow through a pipe",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Acceleration from net force",
+    "formula": "\\[ a=\\frac{F_{\\mathrm{net}}}{m} \\]",
+    "note": "In an inertial frame, use the signed net force on a constant positive mass.",
+    "topic": "Acceleration from net force",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Heat engine efficiency from heat flows",
+    "formula": "\\[ \\eta=\\frac{Q_{\\mathrm{in}}-Q_{\\mathrm{out}}}{Q_{\\mathrm{in}}}\\times100\\% \\]",
+    "note": "For a heat engine, use positive heat magnitudes for the same complete cycle.",
+    "topic": "Heat engine efficiency from heat flows",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Heat transfer without phase change",
+    "formula": "\\[ Q=mc\\Delta T \\]",
+    "note": "Assume constant specific heat over the temperature interval.",
+    "topic": "Heat transfer without phase change",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Gauge pressure at fluid depth",
+    "formula": "\\[ p_{g}=\\rho gh \\]",
+    "note": "Measure depth below an atmospheric free surface in a static fluid of uniform density. Divide Pa by 1000 for kPa.",
+    "topic": "Gauge pressure at fluid depth",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Sliding friction on level ground",
+    "formula": "\\[ F_{k}=\\mu_{k} mg \\]",
+    "note": "No other vertical forces and no vertical acceleration.",
+    "topic": "Sliding friction on level ground",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Refrigeration coefficient of performance",
+    "formula": "\\[ \\mathrm{COP}_{R}=\\frac{Q_{L}}{W_{\\mathrm{in}}} \\]",
+    "note": "Divide heat removed from the cold side by work input over the same cycle.",
+    "topic": "Refrigeration coefficient of performance",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Molarity from mass and solution volume",
+    "formula": "\\[ c=\\frac{m}{M V} \\]",
+    "note": "Use solute mass in grams, molar mass in grams per mole and final solution volume in litres. Divide mL by 1000 first.",
+    "topic": "Molarity from mass and solution volume",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Light speed from refractive index",
+    "formula": "\\[ v=\\frac{c}{n} \\]",
+    "note": "Use the phase refractive index at the given wavelength and the stated vacuum speed.",
+    "topic": "Light speed from refractive index",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "ESAS",
+    "type": "FORMULA",
+    "title": "Total equal undiscounted receipts",
+    "formula": "\\[ C=nA \\]",
+    "note": "Sum equal receipts over n periods without discounting.",
+    "topic": "Total equal undiscounted receipts",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Determinant by cofactor expansion",
+    "formula": "\\[ \\det A=\\sum_{j=1}^{n}(-1)^{1+j}a_{1j}\\det A_{1j} \\]",
+    "note": "For a square matrix of order at least two, delete row one and column j to form each minor.",
+    "topic": "Determinant by cofactor expansion",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Sum of two independent fair dice",
+    "formula": "\\[ P(S=s)=\\frac{6-\\lvert 7-s\\rvert}{36} \\]",
+    "note": "For two fair six-sided dice and integer sums from 2 to 12.",
+    "topic": "Sum of two independent fair dice",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Population variance and standard deviation",
+    "formula": "\\[ \\sigma^{2}=\\frac{\\sum_{i=1}^{N}(x_{i}-\\mu)^{2}}{N},\\quad\\sigma=\\sqrt{\\sigma^{2}} \\]",
+    "note": "Use the population mean μ and divide by N, the full population size. For a sample variance estimate use N − 1 instead.",
+    "topic": "Population variance and standard deviation",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Rectangular complex multiplication",
+    "formula": "\\[ (a+bi)(c+di)=(ac-bd)+(ad+bc)i \\]",
+    "note": "Use real coefficients and the identity i squared equals negative one.",
+    "topic": "Rectangular complex multiplication",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Trace of a square matrix",
+    "formula": "\\[ \\operatorname{tr}(A)=\\sum_{i=1}^{n}a_{ii} \\]",
+    "note": "Sum only the main diagonal.",
+    "topic": "Trace of a square matrix",
+    "formulaVerification": "draft"
+  },
+  {
+    "cat": "MATH",
+    "type": "FORMULA",
+    "title": "Complex arithmetic with real result",
+    "formula": "\\[ i^{2}=-1,\\quad\\frac{z}{w}=\\frac{z\\overline{w}}{\\lvert w\\rvert^{2}} \\]",
+    "note": "For nonzero divisors, multiply by the conjugate. Report a real scalar only if the imaginary component vanishes.",
+    "topic": "Complex arithmetic with real result",
+    "formulaVerification": "draft"
   }
 ];

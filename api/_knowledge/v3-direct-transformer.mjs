@@ -4,7 +4,7 @@ const ROLE=/^(?:the\s+)?(primary|secondary)(?:\s+winding)?\s+(?:has|contains)\s+
 const COUNT=/^((?:\d{1,3}(?:,\d{3})+|\d+))\s+(primary|secondary)\s+(?:winding\s+)?turns?$/i;
 const OPEN=/^(?:an?|the)\s+ideal\s+(?:single[- ]phase\s+)?transformer\s+(?:has|with)\s+/i;
 const VOLT=/^(?:the\s+)?(primary|secondary)\s+(?:(rms)\s+)?voltage\s+is\s+(\d+(?:\.\d+)?)\s*(kV|V)(?:\s+(RMS))?$/i;
-const ASK=/^(?:what\s+is|find|calculate|determine|compute)\s+(?:the\s+)?(primary|secondary)\s+(?:(rms)\s+)?voltage(?:\s+in\s+(kV|V))?$/i;
+const ASK=/^(?:what\s+is|find|calculate|determine|compute|obtain|evaluate)\s+(?:the\s+)?(primary|secondary)\s+(?:(rms)\s+)?voltage(?:\s+in\s+(kV|V))?$/i;
 const volts=u=>/^kv$/i.test(u)?'kV':'V';
 const trim=s=>s.trim().replace(/\s+/g,' ');
 function winding(s){
