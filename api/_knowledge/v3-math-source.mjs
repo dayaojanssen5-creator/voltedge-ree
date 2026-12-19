@@ -55,6 +55,8 @@ export function mathSourcePlan(q){
  if(m=s.match(re('How many distinct committees of (\\d+) can be selected from (\\d+) people(?: if order does not matter|, with order irrelevant)')))return p('combination',{n:m[2],k:m[1]});
  if(m=s.match(re('How many ordered (\\d+)-position arrangements can be formed from (\\d+) distinct objects without repetition')))return p('permutation',{n:m[2],k:m[1]});
  if(m=s.match(re('(?:For positive x, solve|Solve) log base ('+N+') of \\(('+expr+')\\)=('+N+')')))return p('log_equation',{base:m[1],expression:m[2],power:m[3],positive:s.startsWith('For positive')});
+ if(m=s.match(re('Find the (?:real )?roots of ('+expr+')\\s*=\\s*0')))return p('quadratic_roots',{expression:m[1]});
+ if(m=s.match(re('Find the sum of the first (\\d+) terms of an arithmetic progression with first term ('+N+') and common difference ('+N+')')))return p('ap_sum',{n:m[1],first:m[2],difference:m[3]});
  if(m=s.match(re('Find the positive root of ('+expr+')=0')))return p('positive_root',{expression:m[1]});
  if(m=s.match(re('A rectangle has perimeter ('+N+') (cm|m)\\. (?:What is|Determine) its maximum possible area')))return p('rectangle_max',{perimeter:m[1]},m[2]+'²');
  if(m=s.match(re('Starting with x0=('+N+'), perform one Newton-Raphson iteration for ('+expr+')=0')))return p('newton_step',{at:m[1],expression:m[2]});

@@ -134,6 +134,7 @@ MATH_REFERENCE_TITLES = {
     'permutation': 'Permutations, Combinations & Binomial Probability',
     'log_equation': 'Exponent, Radical and Logarithm Laws',
     'positive_root': 'Quadratic Formula & Discriminant',
+    'quadratic_roots': 'Quadratic Formula & Discriminant',
     'rectangle_max': 'Critical Points, Extrema and Inflection Points',
     'newton_step': 'Newton-Raphson iteration',
     'quadratic_min': 'Critical Points, Extrema and Inflection Points',

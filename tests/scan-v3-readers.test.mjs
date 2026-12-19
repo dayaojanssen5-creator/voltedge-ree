@@ -796,3 +796,19 @@ test('DC transistor gain uses emitter minus collector before matching a shuffled
  const p=r.reply.problems?.[0];assert.equal(p?.answer,answer,JSON.stringify(r.reply).slice(0,520));assert.equal(p.answerSource,'python');assert.equal(r.seen.length,0);assert.match(p.steps,/dfrac/);
  }
 });
+
+test('camera follow-up: ten-item text batch includes pair roots through the signed Python bridge without AI',async()=>{
+ const fixture=[
+ ['Find the roots of x² - 7x + 12 = 0.',['2, 6','-3, -4','3, 4','1, 12'],'C. 3, 4'],
+ ['An ideal transformer has 800 primary turns and 200 secondary turns. If the primary voltage is 240 V, find the secondary voltage.',['60 V','120 V','480 V','960 V'],'A. 60 V'],
+ ['Find the sum of the first 12 terms of an arithmetic progression with first term 5 and common difference 3.',['258','246','228','264'],'A. 258'],
+ ['Evaluate ∫₀² (3x² + 2) dx.',['8','12','16','10'],'B. 12'],
+ ...Array.from({length:6},(_,i)=>['A '+(120+30*i)+' V source supplies a 30 Ω resistor. Find the current.',['1 A','2 A','3 A',(4+i)+' A'],'D. '+(4+i)+' A'])
+ ];
+ const batch=fixture.map(([stem,opts],i)=>({id:'q'+i,question:stem+'\n'+opts.map((v,j)=>'ABCD'[j]+'. '+v).join('\n'),needsImage:false}));
+ const r=await run([],{typed:true,realPython:true,env:{OPENROUTER_API_KEY:'',GEMINI_API_KEY:'',GROQ_API_KEY:'',ENABLE_OPENAI:'false'},body:{batchQuestions:batch,quickAnswer:true}});
+ assert.equal(r.status,200,JSON.stringify(r.reply));assert.equal(r.reply.pythonDirectComputed,10);
+ assert.deepEqual(r.reply.problems.map(p=>p.answer),fixture.map(x=>x[2]));
+ assert.deepEqual(r.reply.problems[0].pythonCheck.rootValues,[3,4]);
+ assert.deepEqual(r.seen,[]);assert.deepEqual(r.reservations,[]);
+});

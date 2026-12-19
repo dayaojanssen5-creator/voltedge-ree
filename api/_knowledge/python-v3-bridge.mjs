@@ -244,10 +244,12 @@ export function directPlanSubject(plan){
  return 'EE';
 }
 export function computedValueAvailable(r){
+ if(r?.model==='math_registered'&&r.method==='quadratic_roots')return r.value===undefined&&r.complexValue===undefined&&Array.isArray(r.rootValues)&&r.rootValues.length===2&&r.rootValues.every(Number.isFinite)&&r.rootValues[0]<r.rootValues[1];
  if(r?.model==='math_registered'&&r?.method==='complex_product')return r.value===undefined&&r.complexValue&&Object.keys(r.complexValue).length===2&&Number.isFinite(r.complexValue.real)&&Number.isFinite(r.complexValue.imag);
- return Number.isFinite(r?.value)&&r?.complexValue===undefined;
+ return Number.isFinite(r?.value)&&r?.complexValue===undefined&&r?.rootValues===undefined;
 }
 export function computedDisplay(r){
+ if(r?.method==='quadratic_roots')return r.rootValues.map(x=>Number(x.toPrecision(12))).join(', ');
  if(r?.model==='math_registered'&&r.method==='complex_product'){
   const {real,imag}=r.complexValue;return Number(real.toPrecision(12))+(imag<0?' − ':' + ')+Number(Math.abs(imag).toPrecision(12))+'i';
  }
@@ -289,7 +291,7 @@ async function pythonBatchChunk(records,{url,secret,fetcher=globalThis.fetch,tim
       if(['math_registered','engineering_registered'].includes(r.model)&&r.method!==expected.plan.method)continue;
       if(r.model==='symbolic'&&(r.target!==expected.plan.target||JSON.stringify(r.relations)!==JSON.stringify(expected.plan.relations)))continue;
       const vault=r.vault?.status==='available'&&r.vault.referenceOnly===true?{status:'available',referenceOnly:true,linkedFormulaCount:Number.isInteger(r.vault.linkedFormulaCount)?Math.max(0,Math.min(3,r.vault.linkedFormulaCount)):0,linkedModelCount:Number.isInteger(r.vault.linkedModelCount)?Math.max(0,Math.min(3,r.vault.linkedModelCount)):0,linkStatus:r.vault.linkStatus==='complete'?'complete':r.vault.linkStatus==='partial'?'partial':'unknown',linkedTitles:Array.isArray(r.vault.linkedTitles)?r.vault.linkedTitles.filter(t=>typeof t==='string'&&t.length<=180).slice(0,3):[]}: {status:'unavailable',referenceOnly:true};
-      results.set(r.id,{model:r.model,...(r.method==='complex_product'?{complexValue:{real:r.complexValue.real,imag:r.complexValue.imag}}:{value:r.value}),unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(['math_registered','engineering_registered'].includes(r.model)?{method:r.method}:{}),...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
+      results.set(r.id,{model:r.model,...(r.method==='quadratic_roots'?{rootValues:[...r.rootValues]}:r.method==='complex_product'?{complexValue:{real:r.complexValue.real,imag:r.complexValue.imag}}:{value:r.value}),unit:r.unit,status:r.status,letter:r.status==='unique-match'?r.letter:null,vault,...(['math_registered','engineering_registered'].includes(r.model)?{method:r.method}:{}),...(r.model==='symbolic'?{target:r.target,relations:r.relations}:{})});
    }
    return {status:'completed',results};
  }catch{return {status:'unavailable',results:new Map()};}

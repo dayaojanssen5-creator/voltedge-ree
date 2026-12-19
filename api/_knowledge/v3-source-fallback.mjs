@@ -87,6 +87,12 @@ export function sourceFallbackPlan(original){
  if(bjt&&n(bjt[3])>n(bjt[1])&&n(bjt[1])>0&&Number.isFinite(n(bjt[3]))){
   return p(['bjt_kcl','bjt_gain'],'beta_gain',{collector_current:q(n(bjt[1]),bjt[2]),emitter_current:q(n(bjt[3]),bjt[2])},'1');
  }
+ // An explicitly ideal transformer with both voltages expressed in the
+ // same unspecified convention (no peak/RMS conversion or load inference).
+ const turns=stem.match(/^An ideal transformer has (\d+) primary turns and (\d+) secondary turns\. If the (primary|secondary) voltage is (\d+(?:\.\d+)?) (V|kV), (?:find|determine|calculate) the (primary|secondary) voltage[.?]?$/);
+ if(turns&&turns[3]!==turns[6]&&[turns[1],turns[2],turns[4]].every(x=>Number.isFinite(+x)&&+x>0)){
+  return p(['ideal_transformer_voltage'],turns[6]+'_voltage',{primary_turns:q(+turns[1],'turns'),secondary_turns:q(+turns[2],'turns'),[turns[3]+'_voltage']:q(+turns[4],turns[5])},turns[5]);
+ }
  const expanded=expansionPlan(stem);if(expanded)return expanded;
  for(const [re,build] of rules){const m=stem.match(re);if(!m)continue;const result=build(m);if(result&&Object.values(result.givens).every(g=>Number.isFinite(g.value)&&g.value>0))return result;}
  return null;
@@ -115,7 +121,7 @@ export function directStudyDetails(record,computed,evidence){
    ap_sum:"Sₙ = n[2a+(n−1)d]/2",ap_term:"aₙ = a+(n−1)d",gp_sum:"Sₙ = Σ a rᵏ, k=0,…,n−1",
    exponential_ode:"y(x) = y(0)e^(kx) for y′=ky",cosine_rule:"c = √(a²+b²−2ab cos C)",right_leg:"b = √(h²−a²)",
    combination:"C(n,k) = n!/[k!(n−k)!]",permutation:"P(n,k) = n!/(n−k)!",
-   log_equation:"log_b(u)=k ⇒ u=bᵏ, b>0 and b≠1",positive_root:"x = (−b±√(b²−4ac))/(2a); select the unique positive root",
+   log_equation:"log_b(u)=k ⇒ u=bᵏ, b>0 and b≠1",quadratic_roots:"x₁,₂ = (−b±√(b²−4ac))/(2a)",positive_root:"x = (−b±√(b²−4ac))/(2a); select the unique positive root",
    rectangle_max:"Amax = (P/4)² at equal side lengths",newton_step:"x₁ = x₀ − f(x₀)/f′(x₀)",quadratic_min:"fmin = c−b²/(4a), a>0",bisection_mid:"xmid = (a+b)/2 with a sign-changing bracket",
    linear_system_x:"x = (c₁b₂−b₁c₂)/(a₁b₂−b₁a₂) for aᵢx+bᵢy=cᵢ",
   };

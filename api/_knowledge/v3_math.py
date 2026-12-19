@@ -148,6 +148,12 @@ def calculate_math(plan):
     elif m=='log_equation':
         schema('base','expression','power','positive'); b,k=n('base'),n('power'); need(b>0 and b!=1 and abs(k)<=20 and type(g['positive']) is bool)
         P=poly(g['expression'],X,degree=1); need(P.degree()==1); v=(b**k-P.nth(0))/P.nth(1); need(not g['positive'] or v>0)
+    elif m=='quadratic_roots':
+        schema('expression'); P=poly(g['expression'],X,degree=2); need(P.degree()==2)
+        a,b,d=P.nth(2),P.nth(1),P.nth(0); disc=b*b-4*a*d; need(disc>0)
+        roots=sorted(float(r.evalf()) for r in ((-b-sp.sqrt(disc))/(2*a),(-b+sp.sqrt(disc))/(2*a)))
+        need(all(math.isfinite(r) and abs(r)<=1e50 for r in roots) and roots[0]<roots[1])
+        return {'model':'math_registered','method':m,'unit':u,'rootValues':roots}
     elif m=='positive_root':
         schema('expression'); P=poly(g['expression'],X,degree=2); need(P.degree()==2)
         a,b,d=P.nth(2),P.nth(1),P.nth(0); disc=b*b-4*a*d; need(disc>=0)
@@ -193,6 +199,17 @@ def match_complex_choices(result,choices):
     return {'status':'unique-match','letter':hits[0]} if len(hits)==1 else {'status':'ambiguous-choices' if hits else 'no-matching-choice'}
 
 def match_math_choices(result,choices):
+    if result.get('method')=='quadratic_roots':
+        if not isinstance(choices,list) or len(choices)!=4:return {'status':'unparseable-choices'}
+        seen=set(); hits=[]
+        for c in choices:
+            if not isinstance(c,dict) or set(c)!={'letter','text'} or c['letter'] not in ('A','B','C','D') or c['letter'] in seen or not isinstance(c['text'],str):return {'status':'unparseable-choices'}
+            seen.add(c['letter'])
+            pair=re.fullmatch(r'\s*([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)\s*',c['text'].replace('−','-'))
+            if not pair:return {'status':'unparseable-choices'}
+            vals=sorted(pair.groups(),key=lambda n:float(n))
+            if all(abs(float(x)-r)<=1e-10*max(1,abs(r)) for x,r in zip(vals,result['rootValues'])):hits.append(c['letter'])
+        return {'status':'unique-match','letter':hits[0]} if len(hits)==1 else {'status':'ambiguous-choices' if hits else 'no-matching-choice'}
     if result.get('method')=='complex_product': return match_complex_choices(result,choices)
     if not isinstance(choices,list) or len(choices)!=4: return {'status':'unparseable-choices'}
     hits=[];seen=set(); value=result['value'];unit=result['unit']
