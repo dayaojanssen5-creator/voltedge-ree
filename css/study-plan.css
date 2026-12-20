@@ -1,0 +1,42 @@
+/* Shared compact workspace refinement, preserving established tab behavior. */
+#main-app-shell>header>div{max-width:1120px;margin-inline:auto}
+#main-app-shell #tab-home>.ve-goal{background:#13253b;border-color:#334e62;justify-content:flex-start}
+#ve-study-plan{display:grid;gap:9px;min-width:0}
+.vep-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vep-heading h3{font-size:18px!important}.vep-add,.vep-button,.vep-primary{min-height:40px;border:1px solid #3c566d;background:#102136;border-radius:8px;color:#e2edf8;padding:7px 10px;font-size:12px;line-height:1.4}
+.vep-add{border-color:#a38a40;color:#ffd35e;font-weight:700}
+.vep-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vep-tabs button[aria-pressed=true]{border-color:#d5b049;color:#ffce4b;background:#302d22}
+.vep-progress{display:grid;gap:4px;font-size:12px;color:#a6d9c7}.vep-progress progress{width:100%;height:6px;accent-color:#55cfa1}
+.vep-items{display:grid;gap:6px;max-height:340px;overflow:auto}
+.vep-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;background:#0e2034;border:1px solid #294357;border-radius:9px;padding:8px}
+.vep-check{width:18px;height:18px;accent-color:#54cba1}.vep-task{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}.vep-task strong{font-size:13px;color:#edf4fc}.vep-task small,.vep-note{font-size:12px;line-height:1.4;color:#aabed0}.vep-done{text-decoration:line-through;color:#8da7b7!important}
+.vep-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.vep-actions button{min-height:36px;padding:5px 7px}.vep-actions button:last-child{color:#b6c6d6;font-size:18px}
+.vep-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:#0e2034;border:1px solid #355267;border-radius:10px}
+.vep-field{display:grid;gap:4px;min-width:0;font-size:12px;color:#c8d7e6}.vep-field select{width:100%;min-width:0;min-height:42px;background:#172c42;border:1px solid #425c72;border-radius:8px;color:#eef4fb;font-size:14px;padding:6px;overflow:hidden}.vep-primary{grid-column:1/-1;background:#ffc332;border-color:#ffc332;color:#162335;font-weight:800}
+.vep-success{color:#88e2bb;font-size:13px}.vep-note{margin:0}
+#ve-study-plan :is(button,select,input):focus-visible{outline:2px solid #ffcf55;outline-offset:2px}
+#tab-train .vet-grid>.vet-tile:first-child{grid-column:1/-1;min-height:78px;border-color:#887139}
+#tab-train .vet-icon svg{width:23px;height:23px}
+#tab-train .vet-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px 16px;background:#13283e;border-color:#34516b}
+#tab-train .vet-stat{min-width:0;padding-left:10px;border-left:1px solid #34516b}
+#tab-train .vet-stat:first-child{border:0;padding-left:0}
+#tab-train .vet-stat strong{font-size:26px;line-height:1.2}
+#tab-train .vet-stat small{font-size:12px;line-height:1.4}
+#ve-analytics-panel .vea-box{border-radius:13px;padding:14px}
+@media(min-width:900px){
+ #main-app-shell #tab-home:not(.hidden){grid-template-areas:"review review review review review review review count count count count count" "goal goal goal goal goal goal goal ready ready ready ready ready" "goal goal goal goal goal goal goal stats stats stats stats stats" "recommended recommended recommended recommended recommended recommended recommended weekly weekly weekly weekly weekly" "announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements";align-items:stretch;gap:12px}
+ #tab-home .ve-ready{gap:6px} #tab-home .ve-recommended,#tab-home .ve-weekly{min-height:90px}
+}
+@media(max-width:767px){
+ #main-app-shell #tab-home:not(.hidden){grid-template-areas:"review" "goal" "count" "stats" "recommended" "ready" "weekly" "announcements"}
+ #tab-home .vep-row{grid-template-columns:22px minmax(0,1fr);gap:6px}
+ #tab-home .vep-actions{grid-column:2;justify-content:flex-start}
+ .vep-actions button{min-height:40px}
+ .vep-form{grid-template-columns:1fr}
+ .vep-add,.vep-button,.vep-primary{min-height:44px}
+ #tab-train .vet-stat strong{font-size:23px}
+ #tab-train .vet-stat small{font-size:11px}
+ #tab-train .vet-overview{padding:10px;gap:6px}
+ #tab-train .vet-stat{padding-left:6px}
+ #ve-analytics-panel .vea-box{padding:11px}
+}

@@ -30,12 +30,13 @@
     await loadScript('/js/app.js?v=volt-train-1');
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=2').catch(error=>console.warn('Vault links unavailable:',error.message));
+    loadScript('/js/study-plan-topics.js?v=1').then(()=>loadScript('/js/study-plan.js?v=1')).catch(error=>{const panel=document.getElementById('ve-study-plan');if(panel)panel.textContent='Study Plan unavailable. Reload to retry.';});
     // Load training only when opened.
     const train=document.getElementById('tab-train');
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/js/volt-train-bank.js?v=1');await loadScript('/js/volt-train.js?v=1');loaded=true;observer.disconnect();}
+        try{await loadScript('/js/volt-train-bank.js?v=1');await loadScript('/js/volt-train.js?v=2');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };

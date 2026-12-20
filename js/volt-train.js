@@ -40,13 +40,15 @@ function record(q,correct){const s=read(),cards=s.cards||{},prior=cards[q.id],le
 function answer(choice){if(!session||session.answer!==null||uid()!==owner)return;const q=session.questions[session.index],correct=choice===q.answer;
  session.answer=choice;session.correct+=Number(correct);session.seconds+=(Date.now()-session.questionStart)/1000;
  session.saved=record(q,correct)&&session.saved;render();}
-function advance(){if(!session||session.answer===null)return;if(session.index+1>=session.questions.length){screen='done';const s=read();s.completed=(s.completed||0)+1;session.saved=write(s)&&session.saved;}else{session.index++;session.answer=null;session.questionStart=Date.now();}render();}
+function advance(){if(!session||session.answer===null)return;if(session.index+1>=session.questions.length){screen='done';const s=read();s.completed=(s.completed||0)+1;const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now());s.today=s.day===day?(s.today||0)+1:1;s.day=day;session.saved=write(s)&&session.saved;}else{session.index++;session.answer=null;session.questionStart=Date.now();}render();}
 function render(){
  root.replaceChildren();if(!owner)return;
  if(screen==='menu'){
- const top=add(root,'div','vet-overview');const copy=add(top,'div');add(copy,'h3','','Build your problem-solving skills');add(copy,'p','','Short drills, instant explanations and no effect on your quiz scores.');
- const stat=add(top,'div','vet-stat');add(stat,'strong','',''+(read().completed||0));add(stat,'small','','Sessions completed on this device');
- const grid=add(root,'div','vet-grid');for(const [k,[name,desc,icon]] of Object.entries(modes)){const b=button(grid,'',()=>open(k),'vet-tile');add(b,'span','vet-icon',icon);const body=add(b,'span','vet-copy');add(body,'strong','',name);add(body,'small','',desc);add(b,'span','vet-arrow','›');}
+ const top=add(root,'div','vet-overview');const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now()),data=read();
+ for(const [value,label] of [[data.completed||0,'Sessions completed'],[bank.methods.filter(due).length,'Formulas due'],[data.day===today?data.today||0:0,'Trained today']]){
+ const stat=add(top,'div','vet-stat');add(stat,'strong','',String(value));add(stat,'small','',label);}
+ const paths={adaptive:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',recall:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',setup:'M4 6l2 2 3-4M11 6h9M4 12l2 2 3-4M11 12h9M4 18l2 2 3-4M11 18h9',retention:'M20 7a9 9 0 1 0 1 9M20 3v5h-5',speed:'M9 2h6M12 2v3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 10v5l3 2'};
+ const grid=add(root,'div','vet-grid');for(const [k,[name,desc]] of Object.entries(modes)){const b=button(grid,'',()=>open(k),'vet-tile');b.dataset.module=k;const icon=add(b,'span','vet-icon');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[k]);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');svg.append(path);icon.append(svg);const body=add(b,'span','vet-copy');add(body,'strong','',name);add(body,'small','',desc);add(b,'span','vet-arrow','›');}
  add(root,'p','vet-note','Starter library: 12 calculation methods across EE, ESAS and Mathematics. Progress is stored on this device for your signed-in account.');return;}
  button(root,'‹ All training',back,'vet-back');
  const card=add(root,'section','vet-card');add(card,'h3','',modes[mode][0]);add(card,'p','vet-note',modes[mode][1]);
@@ -75,5 +77,6 @@ function render(){
  if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);button(card,session.index+1===session.questions.length?'Finish drill':'Next question',advance,'vet-primary');}
 }
 function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(id!==owner){owner=id;screen='menu';session=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible)render();wasVisible=vis;}
-new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();
+globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;open(task.mode);};
+new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();globalThis.veTrainApplyTarget();
 })();
