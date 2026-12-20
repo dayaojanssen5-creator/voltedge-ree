@@ -70,20 +70,23 @@ function render(){
  if(screen==='menu'){
  const top=add(root,'div','vet-overview');const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now()),data=read();
  const cards=data.cards||{};
- for(const [value,label,k] of [[data.completed||0,'Sessions completed',null],[bank.methods.filter(m=>status(m,cards)==='new').length,'New formulas','new'],[bank.methods.filter(m=>status(m,cards)==='due').length,'Due for review','due']]){
+ for(const [value,label,k] of [[data.completed||0,'Sessions completed',null],[bank.methods.filter(m=>status(m,cards)==='new').length,'Not yet in review','new'],[bank.methods.filter(m=>status(m,cards)==='due').length,'Due for review','due']]){
  const stat=k?button(top,'',()=>togglePanel(k),'vet-stat vet-stat-action'):add(top,'div','vet-stat');add(stat,'strong','',String(value));add(stat,'small','',label);if(k){stat.setAttribute('aria-expanded',String(panel===k));add(stat,'span','vet-stat-indicator',panel===k?'⌃':'⌄');}}
- const missedBtn=button(root,'Missed topics '+(panel==='missed'?'⌃':'⌄'),()=>togglePanel('missed'),'vet-missed-toggle');missedBtn.setAttribute('aria-expanded',String(panel==='missed'));
- if(panel){const section=add(root,'section','vet-breakdown');add(section,'h3','',panel==='due'?'Due for review':panel==='new'?'New formulas':'Missed topics');
+ const missedBtn=button(root,'Topics to improve '+(panel==='missed'?'⌃':'⌄'),()=>togglePanel('missed'),'vet-missed-toggle');missedBtn.setAttribute('aria-expanded',String(panel==='missed'));
+ if(panel){const section=add(root,'section','vet-breakdown');add(section,'h3','',panel==='due'?'Due for review':panel==='new'?'Not yet in review':'Topics to improve');
  if(panel==='due'||panel==='new'){
  const selected=bank.methods.filter(m=>status(m,cards)===panel);
- if(!selected.length)add(section,'p','vet-note',panel==='due'?'No scheduled formulas due now.':'No new formulas remaining.');
+ if(!selected.length)add(section,'p','vet-note',panel==='due'?'No scheduled formulas due now.':'All methods have entered your recall schedule.');
  for(const [sub,label] of Object.entries(subjects)){const ms=selected.filter(m=>m.subject===sub);if(!ms.length)continue;add(section,'h4','',label+' · '+ms.length);for(const t of bank.orderedTopics(sub,ms)){const count=ms.filter(m=>m.topic===t).length;button(section,t+' · '+count+' '+(count===1?'formula':'formulas')+' ›',()=>openScheduled(sub,t,panel),'vet-topic-link');}}
  }else{
  selectGroup(section,{quiz:'Quiz',mock:'Mock Exam',train:'Train'},source,k=>{source=k;fetchPriorities();});
- if(loading)add(section,'p','vet-note','Loading missed topics…');
+ if(loading)add(section,'p','vet-note','Loading topics to improve…');
  else if(error){add(section,'p','vet-note',error);button(section,'Retry',fetchPriorities);}
- else if(!priorities.length)add(section,'p','vet-note',source==='train'?'No outstanding Train misses on this device.':'No review priorities from completed assessments yet.');
- else for(const [sub,label] of Object.entries(subjects)){const rows=priorities.filter(r=>r.subject===sub);if(!rows.length)continue;add(section,'h4','',label);for(const r of rows){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);add(detail,'small','',r.kind==='theory'?'Theory':'Solving');button(row,supported?'Review ›':'Browse Vault ›',supported?()=>openPriority(r):async()=>{const id=owner;const ok=await globalThis.veOpenAnalyticsVault?.(r.topic,r.subject,r.kind,'train');if(!ok&&uid()===id&&!shell.classList.contains('hidden'))switchTab('vault');});}}
+ else if(!priorities.length)add(section,'p','vet-note',source==='train'?'No outstanding Train misses on this device.':'Complete an assessment to identify topics to improve.');
+ else for(const [sub,label] of Object.entries(subjects)){const rows=priorities.filter(r=>r.subject===sub);if(!rows.length)continue;add(section,'h4','',label);
+ for(const kind of ['theory','solving']){const group=rows.filter(r=>r.kind===kind);if(!group.length)continue;add(section,'h5','vet-kind-heading',kind==='theory'?'Theory':'Solving');
+ for(const r of group){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);const actions=add(row,'div','vet-missed-actions');if(supported)button(actions,'Practice ›',()=>openPriority(r));button(actions,'Review in Vault ›',async()=>{const id=owner;const ok=await globalThis.veOpenAnalyticsVault?.(r.topic,r.subject,r.kind,'train');if(!ok&&uid()===id&&!shell.classList.contains('hidden'))switchTab('vault');});}}}
+
  }}
  const paths={adaptive:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',recall:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',setup:'M4 6l2 2 3-4M11 6h9M4 12l2 2 3-4M11 12h9M4 18l2 2 3-4M11 18h9',retention:'M20 7a9 9 0 1 0 1 9M20 3v5h-5',speed:'M9 2h6M12 2v3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 10v5l3 2'};
  const grid=add(root,'div','vet-grid');for(const [k,[name,desc]] of Object.entries(modes)){const b=button(grid,'',()=>open(k),'vet-tile');b.dataset.module=k;const icon=add(b,'span','vet-icon');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[k]);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');svg.append(path);icon.append(svg);const body=add(b,'span','vet-copy');add(body,'strong','',name);add(body,'small','',desc);if(data.modules?.[k])add(body,'small','',data.modules[k]+' sessions completed');add(b,'span','vet-arrow','›');}
@@ -94,19 +97,19 @@ function render(){
  if(mode==='adaptive'){selectGroup(card,{quiz:'Regular Quiz',mock:'Mock Exam',train:'Train'},source,k=>{source=k;topic='all';focusPriority=null;fetchPriorities();});
  if(loading){add(card,'p','','Loading review priorities…');return;}if(error){add(card,'p','vet-note',error);button(card,'Retry',fetchPriorities);return;}
  const rows=priorities.filter(r=>r.subject===subject),covered=rows.filter(r=>[...bank.methods,...bank.concepts].some(m=>matches(m,r)));
- if(focusPriority){add(card,'p','vet-note','Reviewing: '+focusPriority.topic+' · '+(focusPriority.kind==='theory'?'Theory':'Solving'));button(card,'Show all missed topics',()=>{focusPriority=null;render();});}
+ if(focusPriority){add(card,'p','vet-note','Reviewing: '+focusPriority.topic+' · '+(focusPriority.kind==='theory'?'Theory':'Solving'));button(card,'Show all topics to improve',()=>{focusPriority=null;render();});}
  if(rows.length){add(card,'p','vet-note',covered.length+' of '+rows.length+' priorities have matching drills. Other topics still need Vault review.');}
  }
  add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;focusEntry=null;render();});
- if(mode==='retention'){const cards=state(),all=bank.methods.filter(m=>m.subject===subject);selectGroup(card,{due:'Due ('+all.filter(m=>status(m,cards)==='due').length+')',new:'New ('+all.filter(m=>status(m,cards)==='new').length+')'},retentionQueue,k=>{retentionQueue=k;topic='all';render();});
- add(card,'p','vet-note','New formulas enter your schedule after recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards retry after 10 minutes.');
+ if(mode==='retention'){const cards=state(),all=bank.methods.filter(m=>m.subject===subject);selectGroup(card,{due:'Due ('+all.filter(m=>status(m,cards)==='due').length+')',new:'Not yet scheduled ('+all.filter(m=>status(m,cards)==='new').length+')'},retentionQueue,k=>{retentionQueue=k;topic='all';render();});
+ add(card,'p','vet-note','Methods enter your review schedule after recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards retry after 10 minutes.');
  }
  const all=pool(true);const topics=bank.orderedTopics(subject,all);if(topic!=='all'&&!topics.includes(topic))topic='all';
  if(topics.length){add(card,'h4','','Choose topic');choicesSelect(card,[['all','All available topics'],...topics.map(x=>[x,x])],topic,k=>{topic=k;render();});}
  if(focusEntry){const ref=globalThis.veKnowledgeIndex?.byId(focusEntry);if(ref)add(card,'p','vet-note','Formula: '+ref.title);button(card,'Show all formulas in subject',()=>{focusEntry=null;render();});}
  const p=pool();
  if(mode==='adaptive'&&!p.length)add(card,'p','vet-note',priorities.length?'No matching drills for this selection. Select another subject or review in Vault.':'No review priorities yet. Complete an assessment first.');
- if(mode==='retention'&&!p.length)add(card,'p','vet-note',retentionQueue==='due'?'No scheduled reviews due now. Try new formulas or come back later.':'All formulas in this selection have been introduced.');
+ if(mode==='retention'&&!p.length)add(card,'p','vet-note',retentionQueue==='due'?'No scheduled reviews due now. Introduce unscheduled methods or come back later.':'All formulas in this selection have been introduced.');
  if(mode!=='speed'&&p.length){add(card,'h4','','Session length');selectGroup(card,{'5':'Up to 5','10':'Up to 10','15':'Up to 15'},String(length),k=>{length=Number(k);render();});}
  if(p.length)add(card,'p','vet-note',p.length+' available · '+Math.min(mode==='speed'?5:length,p.length)+' in this session');
  const startBtn=button(card,mode==='retention'?'Start review':'Start drill',()=>start(),'vet-primary');startBtn.disabled=!p.length;return;
@@ -127,7 +130,7 @@ function render(){
  q.choices.forEach((c,i)=>{const b=button(choices,String.fromCharCode(65+i)+'. '+c,()=>answer(c));b.disabled=session.answer!==null;if(session.answer!==null){if(c===q.answer)b.classList.add('vet-correct');else if(c===session.answer)b.classList.add('vet-wrong');}});
  if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);if(mode==='recall'||mode==='retention'){const c=state()[q.id];if(c)add(feedback,'p','vet-note','Next review: '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}).format(c.due));}button(card,session.index+1===session.questions.length?'Finish drill':'Next question',advance,'vet-primary');}
 }
-function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible)render();if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
+function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible){if(screen==='menu'&&panel==='missed')fetchPriorities();else render();}if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
 globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;open(task.mode);if(task.entry&&bank.methodsForEntry(task.entry).some(x=>x.subject===subject)){focusEntry=task.entry;render();}};
 new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();globalThis.veTrainApplyTarget();
 })();

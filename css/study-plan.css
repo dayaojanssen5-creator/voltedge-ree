@@ -58,3 +58,7 @@
 #tab-train .vet-missed-row small{color:#a9c6db;font-size:12px}
 #tab-train .vet-missed-row button{flex-shrink:0;font-size:12px;padding:6px 8px}
 #tab-train :is(.vet-stat-action,.vet-topic-link,.vet-missed-toggle):focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+
+#tab-train .vet-kind-heading{font-size:12px;color:#a9c6db;margin:9px 0 2px;font-weight:600}
+#tab-train .vet-missed-row>.vet-missed-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:100%}
+@media(max-width:480px){#tab-train .vet-missed-row{align-items:flex-start;flex-direction:column}#tab-train .vet-missed-row>.vet-missed-actions{justify-content:flex-start}}
