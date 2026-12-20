@@ -6,7 +6,7 @@ const subjects={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
 const types={vault:'Vault',train:'Train',quiz:'Regular Quiz',mock:'Mock Exam'};
 const modules={adaptive:'Adaptive Recovery',recall:'Formula Recall',setup:'Problem Setup',retention:'Memory Retention',speed:'Speed Training'};
 const modes={THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'};
-const catalog=globalThis.vePlanTopics||[];
+const catalog=globalThis.veKnowledgeIndex?.planTopics||[];
 const uid=()=>getActiveUser()?.id||null;
 let owner=null,period='today',adding=false,kind='vault',subject='EE',deadline='today',status='';
 const day=offset=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(Date.now()+offset*86400000);return ['year','month','day'].map(x=>parts.find(p=>p.type===x).value).join('-');};
@@ -24,7 +24,7 @@ async function launch(t){
  if(t.kind==='vault'){
   const id=owner;status='Opening topic…';render();
   try{await globalThis.veEnsureVault();if(uid()!==id||owner!==id||document.getElementById('tab-home').classList.contains('hidden'))return;
-    const item=veVaultData.find(x=>!veLabsFormulaItems.has(x)&&x.cat===t.subject&&x.title===t.title&&x.type===t.view);
+    const item=veVaultData.find(x=>!veLabsFormulaItems.has(x)&&(t.entry?veHandbookKey(x)===t.entry:x.cat===t.subject&&x.title===t.title&&x.type===t.view));
     if(!item)throw Error('Topic unavailable');switchTab('vault');
     veRestoreVaultEntry({view:t.view==='FORMULA'?'FORMULA':'KNOWLEDGE',cat:t.subject,topic:veHandbookGroup(item),key:veHandbookKey(item)});status='';
   }catch{status='Could not open topic. Try again.';render();}
@@ -53,7 +53,7 @@ function render(){
  if(kind==='train')targetSelect=select(form,'Training module',modules,'recall',()=>{});
  if(kind==='quiz')targetSelect=select(form,'Question type',modes,'MIXED',()=>{});
  select(form,'Target date',{today:'Today',tomorrow:'Tomorrow',week:'Within 7 days'},deadline,v=>{deadline=v;});
- btn(form,'Add to study plan',()=>{if(uid()!==owner)return;const a=read();if(a.length>=100){status='Remove an older target before adding more.';render();return;}const selected=options[Number(targetSelect?.value)],t={id:crypto.randomUUID(),kind,subject,target:kind==='mock'?'mock':targetSelect?.value,due:day(deadline==='today'?0:deadline==='tomorrow'?1:6),done:false};if(kind==='vault'){if(!selected)return;Object.assign(t,{group:selected.group,title:selected.title,view:selected.type});}if(save([...a,t])){adding=false;period=t.due===day(0)?'today':'week';}render();},'vep-primary');
+ btn(form,'Add to study plan',()=>{if(uid()!==owner)return;const a=read();if(a.length>=100){status='Remove an older target before adding more.';render();return;}const selected=options[Number(targetSelect?.value)],t={id:crypto.randomUUID(),kind,subject,target:kind==='mock'?'mock':targetSelect?.value,due:day(deadline==='today'?0:deadline==='tomorrow'?1:6),done:false};if(kind==='vault'){if(!selected)return;Object.assign(t,{group:selected.group,title:selected.title,view:selected.type,entry:selected.id});}if(save([...a,t])){adding=false;period=t.due===day(0)?'today':'week';}render();},'vep-primary');
  }
  put(root,'p','vep-note','Preview checklist · Mark targets when finished. Saved on this device, not in assessment results.');
  if(status)put(root,'p','vep-note',status);

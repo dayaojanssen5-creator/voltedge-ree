@@ -4,7 +4,7 @@ const root=document.getElementById('ve-train-root'),shell=document.getElementByI
 const bank=globalThis.veTrainBank;
 const modes={adaptive:['Adaptive Recovery','Practice new variants for review priorities from completed assessments.','◎'],recall:['Formula Recall','Retrieve the right equation without notes.','ƒ'],setup:['Problem Setup','Choose the first step before calculating.','☷'],retention:['Memory Retention','Revisit formulas on a spaced schedule.','↻'],speed:['Speed Training','Measure speed and accuracy in a drill of up to five questions.','ϟ']};
 const subjects={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
-let owner=null,screen='menu',mode='recall',subject='EE',source='quiz',topic='all',length=5,retentionQueue='due',ticket=0,priorities=[],loading=false,error='',session=null,wasVisible=false,panel=null,focusPriority=null;
+let owner=null,screen='menu',mode='recall',subject='EE',source='quiz',topic='all',length=5,retentionQueue='due',ticket=0,priorities=[],loading=false,error='',session=null,wasVisible=false,panel=null,focusPriority=null,focusEntry=null;
 const uid=()=>getActiveUser()?.id||null;
 const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
 const add=(parent,tag,cls,txt)=>{const e=element(tag,cls,txt);parent.append(e);return e;};
@@ -23,10 +23,11 @@ let timer=null;
 function syncClock(){if(visible())resume();else pause();const t=root.querySelector('.vet-timer');if(t&&session)t.textContent=(elapsed()/1000).toFixed(1)+' s';}
 document.addEventListener('visibilitychange',syncClock);
 function choicesSelect(parent,items,value,handler){const el=add(parent,'select','vet-select');for(const [k,label] of items){const o=add(el,'option','',label);o.value=k;}el.value=value;el.onchange=()=>handler(el.value);return el;}
-function openVault(q){const id=owner;globalThis.veEnsureVault().then(()=>{if(uid()!==id||shell.classList.contains('hidden'))return;const matches=veVaultData.filter(x=>x.cat===q.subject&&!veLabsFormulaItems.has(x)&&veHandbookGroup(x)===q.topic&&(x.type||'FORMULA')===(q.kind==='theory'?'THEORY':'FORMULA'));switchTab('vault');if(matches.length){const method=[...bank.methods,...bank.concepts].find(m=>m.id===q.id);const item=matches.find(x=>method&&bank.match(method,{subject:x.cat,topic:x.title}))||matches[0];veRestoreVaultEntry({view:q.kind==='theory'?'KNOWLEDGE':'FORMULA',cat:item.cat,topic:veHandbookGroup(item),key:veHandbookKey(item),search:'',title:item.title});}}).catch(()=>showToast('Vault could not load. Try again.'));}
+function openVault(q){const id=owner;globalThis.veEnsureVault().then(()=>{if(uid()!==id||shell.classList.contains('hidden'))return;const method=[...bank.methods,...bank.concepts].find(m=>m.id===q.id);const ref=method&&bank.reference(method);const item=ref&&veVaultData.find(x=>!veLabsFormulaItems.has(x)&&veHandbookKey(x)===ref.row.id);switchTab('vault');if(item){veRestoreVaultEntry({view:item.type==='THEORY'?'KNOWLEDGE':'FORMULA',cat:item.cat,topic:veHandbookGroup(item),key:veHandbookKey(item),search:'',title:item.title});if(ref.level==='topic')showToast('Related Vault topic — not an exact formula match.');}else showToast('No matching Vault reference yet. Browse the study library.');}).catch(()=>showToast('Vault could not load. Try again.'));}
+
 
 function selectGroup(parent,items,selected,handler){const grid=add(parent,'div','vet-segment');for(const [k,label] of Object.entries(items)){const b=button(grid,label,()=>handler(k));b.setAttribute('aria-pressed',String(k===selected));}}
-function back(){pause();ticket++;loading=false;session=null;focusPriority=null;screen='menu';if(panel==='missed')fetchPriorities();else render();}
+function back(){pause();ticket++;loading=false;session=null;focusPriority=null;focusEntry=null;screen='menu';if(panel==='missed')fetchPriorities();else render();}
 async function fetchPriorities(){
  const id=owner,run=++ticket;loading=true;error='';priorities=[];render();
  try{
@@ -38,7 +39,7 @@ async function fetchPriorities(){
  }catch{if(run===ticket)error='Review priorities could not load. Try again.';}
  finally{if(run===ticket){loading=false;render();}}
 }
-function open(k){pause();mode=k;focusPriority=null;topic='all';length=5;retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
+function open(k){pause();mode=k;focusPriority=null;focusEntry=null;topic='all';length=5;retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
 const matches=(m,r)=>bank.match(m,r)&&(!r.methodIds||r.methodIds.includes(m.id));
 function togglePanel(k){ticket++;loading=false;error='';panel=panel===k?null:k;if(panel==='missed'){fetchPriorities();}else render();}
 function openScheduled(sub,t,queue){subject=sub;open('retention');retentionQueue=queue;topic=t;render();}
@@ -46,6 +47,7 @@ function openPriority(r){subject=r.subject;mode='adaptive';focusPriority=r;topic
 function pool(ignoreTopic=false){let a=(mode==='adaptive'?[...bank.methods,...bank.concepts]:bank.methods).filter(m=>m.subject===subject);
  if(mode==='adaptive')a=a.filter(m=>focusPriority?matches(m,focusPriority):priorities.some(r=>matches(m,r)));
  if(mode==='retention'){const cards=state();a=a.filter(m=>status(m,cards)===retentionQueue);}
+ if(focusEntry)a=a.filter(m=>bank.methodsForEntry(focusEntry).some(x=>x.id===m.id));
  return ignoreTopic||topic==='all'?a:a.filter(m=>m.topic===topic);}
 function start(retryIds=null){
  let available=pool();if(retryIds)available=available.filter(m=>retryIds.includes(m.id));if(!available.length)return;
@@ -81,7 +83,7 @@ function render(){
  if(loading)add(section,'p','vet-note','Loading missed topics…');
  else if(error){add(section,'p','vet-note',error);button(section,'Retry',fetchPriorities);}
  else if(!priorities.length)add(section,'p','vet-note',source==='train'?'No outstanding Train misses on this device.':'No review priorities from completed assessments yet.');
- else for(const [sub,label] of Object.entries(subjects)){const rows=priorities.filter(r=>r.subject===sub);if(!rows.length)continue;add(section,'h4','',label);for(const r of rows){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);add(detail,'small','',r.kind==='theory'?'Theory':'Solving');button(row,supported?'Review ›':'Browse Vault ›',supported?()=>openPriority(r):()=>switchTab('vault'));}}
+ else for(const [sub,label] of Object.entries(subjects)){const rows=priorities.filter(r=>r.subject===sub);if(!rows.length)continue;add(section,'h4','',label);for(const r of rows){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);add(detail,'small','',r.kind==='theory'?'Theory':'Solving');button(row,supported?'Review ›':'Browse Vault ›',supported?()=>openPriority(r):async()=>{const id=owner;const ok=await globalThis.veOpenAnalyticsVault?.(r.topic,r.subject,r.kind,'train');if(!ok&&uid()===id&&!shell.classList.contains('hidden'))switchTab('vault');});}}
  }}
  const paths={adaptive:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',recall:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',setup:'M4 6l2 2 3-4M11 6h9M4 12l2 2 3-4M11 12h9M4 18l2 2 3-4M11 18h9',retention:'M20 7a9 9 0 1 0 1 9M20 3v5h-5',speed:'M9 2h6M12 2v3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 10v5l3 2'};
  const grid=add(root,'div','vet-grid');for(const [k,[name,desc]] of Object.entries(modes)){const b=button(grid,'',()=>open(k),'vet-tile');b.dataset.module=k;const icon=add(b,'span','vet-icon');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',paths[k]);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');svg.append(path);icon.append(svg);const body=add(b,'span','vet-copy');add(body,'strong','',name);add(body,'small','',desc);if(data.modules?.[k])add(body,'small','',data.modules[k]+' sessions completed');add(b,'span','vet-arrow','›');}
@@ -95,12 +97,13 @@ function render(){
  if(focusPriority){add(card,'p','vet-note','Reviewing: '+focusPriority.topic+' · '+(focusPriority.kind==='theory'?'Theory':'Solving'));button(card,'Show all missed topics',()=>{focusPriority=null;render();});}
  if(rows.length){add(card,'p','vet-note',covered.length+' of '+rows.length+' priorities have matching drills. Other topics still need Vault review.');}
  }
- add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;render();});
+ add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;focusEntry=null;render();});
  if(mode==='retention'){const cards=state(),all=bank.methods.filter(m=>m.subject===subject);selectGroup(card,{due:'Due ('+all.filter(m=>status(m,cards)==='due').length+')',new:'New ('+all.filter(m=>status(m,cards)==='new').length+')'},retentionQueue,k=>{retentionQueue=k;topic='all';render();});
  add(card,'p','vet-note','New formulas enter your schedule after recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards retry after 10 minutes.');
  }
  const all=pool(true);const topics=bank.orderedTopics(subject,all);if(topic!=='all'&&!topics.includes(topic))topic='all';
  if(topics.length){add(card,'h4','','Choose topic');choicesSelect(card,[['all','All available topics'],...topics.map(x=>[x,x])],topic,k=>{topic=k;render();});}
+ if(focusEntry){const ref=globalThis.veKnowledgeIndex?.byId(focusEntry);if(ref)add(card,'p','vet-note','Formula: '+ref.title);button(card,'Show all formulas in subject',()=>{focusEntry=null;render();});}
  const p=pool();
  if(mode==='adaptive'&&!p.length)add(card,'p','vet-note',priorities.length?'No matching drills for this selection. Select another subject or review in Vault.':'No review priorities yet. Complete an assessment first.');
  if(mode==='retention'&&!p.length)add(card,'p','vet-note',retentionQueue==='due'?'No scheduled reviews due now. Try new formulas or come back later.':'All formulas in this selection have been introduced.');
@@ -124,7 +127,7 @@ function render(){
  q.choices.forEach((c,i)=>{const b=button(choices,String.fromCharCode(65+i)+'. '+c,()=>answer(c));b.disabled=session.answer!==null;if(session.answer!==null){if(c===q.answer)b.classList.add('vet-correct');else if(c===session.answer)b.classList.add('vet-wrong');}});
  if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);if(mode==='recall'||mode==='retention'){const c=state()[q.id];if(c)add(feedback,'p','vet-note','Next review: '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}).format(c.due));}button(card,session.index+1===session.questions.length?'Finish drill':'Next question',advance,'vet-primary');}
 }
-function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;source='quiz';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible)render();if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
-globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;open(task.mode);};
+function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible)render();if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
+globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;open(task.mode);if(task.entry&&bank.methodsForEntry(task.entry).some(x=>x.subject===subject)){focusEntry=task.entry;render();}};
 new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();globalThis.veTrainApplyTarget();
 })();

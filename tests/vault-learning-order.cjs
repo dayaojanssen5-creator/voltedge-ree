@@ -15,7 +15,7 @@ assert.equal(Object.values(order).reduce((sum,g)=>sum+Object.keys(g).length,0),3
 assert.deepEqual(Array.from(cards).reverse().sort(context.veHandbookSort).map(key),expected);
 assert.deepEqual(Array.from(cards).sort(context.veHandbookSort).map(key),expected);
 const promoted=cards.filter(i=>context.veHandbookTopShortcut(i));
-assert.equal(promoted.length,18);assert.equal(Object.keys(shortcuts).length,18);
+assert.equal(promoted.length,30);assert.equal(Object.keys(shortcuts).length,30);
 for(const i of promoted){const shortcut=context.veHandbookTopShortcut(i);assert(shortcut.note.length>20);assert(shortcut.formula.startsWith('$$'));assert.notEqual(shortcut.formula,i.formula);assert.equal((context.veHandbookTopShortcutHtml(shortcut).match(/Shortcut formula/g)||[]).length,1);}
 assert.equal(context.veHandbookTopShortcut({cat:'EE',type:'THEORY',title:"Ohm's law and basic DC power"}),null);
 context.veLabsFormulaItems.add(promoted[0]);assert.equal(context.veHandbookTopShortcut(promoted[0]),null);
@@ -39,4 +39,16 @@ approx(820/(820-295),295/(820-295)+1);
 approx(2*30*60/(30+60),2/(1/30+1/60));
 for(const [s,a,w] of [[2,3,4],[3,2,1]]){const u=s+a;approx(w/(u*u+w*w),w/((s+a)**2+w*w));approx(u/(u*u+w*w),(s+a)/((s+a)**2+w*w));}
 for(const x of [[2,5,7,10],[1,6,9,12],[3,4,8,13]]){const n=x.length,total=x.reduce((a,b)=>a+b,0),sq=x.reduce((a,b)=>a+b*b,0);approx((sq-total*total/n)/(n-1),x.reduce((a,b)=>a+(b-total/n)**2,0)/(n-1));}
-console.log('PASS: 348 exact entries, 35 groups, 200 formulas, 148 theory; 18 conditioned shortcuts; numerical equivalence spot checks.');
+approx(20+((120/100)-1)/.004,70);
+approx(240/(40*12),20/40);
+approx(1200/100,12);
+approx(100*(1-5/100),95);
+approx(4/(1+4),.8);
+approx(30**2/(2*150),.5*150*.2**2);
+approx(10*30/(30-10),1/(1/10-1/30));
+approx(12*1.8*40/1000,12e-6*1.8*40*1000);
+approx(2000/(50-30),100);
+approx(13/2*(2*6+12*4),390);
+approx(6*Math.exp(-.3*2),3.2928698165641586);
+approx(Math.hypot(3,4),5);
+console.log('PASS: 348 exact entries, 35 groups, 200 formulas, 148 theory; 30 conditioned shortcuts; numerical equivalence spot checks.');

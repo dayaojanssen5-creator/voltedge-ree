@@ -5198,6 +5198,54 @@ function veAnswersAgree(question,a,b) {
   "MATH|Normal Distribution Z-Score & Sample Variance": {
     "formula": "$$s^2=\\frac{\\sum x_i^2-(\\sum x_i)^2/n}{n-1}$$",
     "note": "Sample variance for n > 1; keep full precision. Centered calculation is more numerically stable for large similar values."
+  },
+  "EE|Conductor resistance and temperature": {
+    "formula": "$$t_2=t_1+\\frac{R_2/R_1-1}{\\alpha_1}$$",
+    "note": "Linear resistance correction; R₁ and α₁ nonzero, same uniform conductor and reference temperature."
+  },
+  "EE|Load Factor, Demand Factor & Diversity Factor": {
+    "formula": "$$\\mathrm{LF}=\\frac{E}{P_{\\max}t}$$",
+    "note": "Energy E and peak demand Pmax measured over the same interval t; use kWh, kW and hours."
+  },
+  "EE|Luminous efficacy": {
+    "formula": "$$P=\\frac{\\Phi}{K}$$",
+    "note": "Luminous flux Φ in lm and positive luminous efficacy K in lm/W; result watts."
+  },
+  "EE|Measurement error and percentage error": {
+    "formula": "$$x_{\\rm meas}=x_{\\rm ref}\\left(1+\\frac{\\%e}{100}\\right)$$",
+    "note": "Signed percentage error; reference value nonzero. Absolute error alone does not indicate high or low readings."
+  },
+  "EE|Negative-feedback closed-loop gain": {
+    "formula": "$$T=\\frac{G}{1+G}$$",
+    "note": "Unity negative feedback only, with 1+G nonzero; G may be a transfer function."
+  },
+  "ESAS|Linear spring energy": {
+    "formula": "$$U=\\frac{F^2}{2k}=\\frac{Fx}{2}$$",
+    "note": "Ideal linear spring, k>0, displacement from unstretched length, force magnitude at final displacement."
+  },
+  "ESAS|Thin lens equation and signed magnification": {
+    "formula": "$$d_i=\\frac{fd_o}{d_o-f}$$",
+    "note": "Paraxial thin lens, real-is-positive convention, nonzero f and do, do≠f."
+  },
+  "ESAS|Thermal expansion and constrained stress": {
+    "formula": "$$\\Delta L_{\\rm mm}=\\alpha_{\\mu}\\,L_{\\rm m}\\,\\Delta T/1000$$",
+    "note": "αμ is the numerical coefficient in microstrain per °C (e.g. 12 for 12×10⁻⁶/°C); L in m, ΔT in °C; free expansion only."
+  },
+  "ESAS|Contribution margin and operating profit": {
+    "formula": "$$Q_{\\rm break-even}=\\frac{F}{p-v}$$",
+    "note": "Constant price and unit variable cost, positive contribution margin; whole units round up to reach nonnegative profit."
+  },
+  "MATH|Arithmetic & Geometric Progressions (AP & GP)": {
+    "formula": "$$S_n=\\frac{n}{2}[2a_1+(n-1)d]$$",
+    "note": "Arithmetic finite sum, n positive integer and constant difference."
+  },
+  "MATH|First-Order Linear Differential Equation": {
+    "formula": "$$y=y_0e^{k(x-x_0)}$$",
+    "note": "Special case dy/dx=ky with constant k and y(x₀)=y₀; not general forcing."
+  },
+  "MATH|Right Triangle and Fundamental Trigonometric Identities": {
+    "formula": "$$H=\\sqrt{O^2+A^2}$$",
+    "note": "Right triangle; O and A are perpendicular leg lengths in the same unit."
   }
 };
     function veHandbookTopShortcut(item){

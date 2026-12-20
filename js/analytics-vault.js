@@ -40,7 +40,7 @@
   let request = 0, returnState = null;
   const byId = id => document.getElementById(id);
   const onAnalytics = () => !byId('tab-analytics')?.classList.contains('hidden') && !!byId('tab-analytics');
-  const onOrigin = origin => origin === 'home' ? !!byId('tab-home') && !byId('tab-home').classList.contains('hidden') : onAnalytics();
+  const onOrigin = origin => origin === 'home' || origin === 'train' ? !!byId('tab-'+origin) && !byId('tab-'+origin).classList.contains('hidden') : onAnalytics();
   const onVault = () => !byId('tab-vault')?.classList.contains('hidden') && !!byId('tab-vault');
   const userId = () => typeof getActiveUser === 'function' ? getActiveUser()?.id : undefined;
   function resolve(topic, subject, kind) {
@@ -51,6 +51,8 @@
     const allowed = veVaultData.filter(item => item.cat === subject && !veLabsFormulaItems.has(item) &&
       (item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY')) === type);
     const same = (label, item) => normal(item.title) === label || normal(veVaultTopic(item)) === label || normal(veHandbookTopic(item)) === label;
+    const shared=globalThis.veKnowledgeIndex?.resolve(subject,type,[topic,...(Object.hasOwn(canonicalAliases[subject],name)&&(!theoryOnly[subject+'|'+name]||kind==='theory')?canonicalAliases[subject][name]:[])]);
+    if(shared){const exact=allowed.find(item=>veHandbookKey(item)===shared.row.id);if(exact)return exact;}
     const directTitle = allowed.find(item => normal(item.title) === name);
     if (directTitle) return directTitle;
     const matches = [name, ...((!theoryOnly[subject+'|'+name] || kind === 'theory') &&
@@ -99,7 +101,7 @@
     globalThis.veVaultReady ? !!resolve(topic,subject,kind) : null;
   globalThis.veOpenAnalyticsVault = async (topic,subject,kind,origin='analytics') => {
     const uid=userId();
-    if(!['home','analytics'].includes(origin)||!uid || !onOrigin(origin) || typeof globalThis.veEnsureVault !== 'function') return false;
+    if(!['home','analytics','train'].includes(origin)||!uid || !onOrigin(origin) || typeof globalThis.veEnsureVault !== 'function') return false;
     const ticket=++request;
     const source=document.activeElement, scroll=window.scrollY||0;
     try {await globalThis.veEnsureVault();}
@@ -115,7 +117,7 @@
       topic:veHandbookGroup(entry),key:veHandbookKey(entry),search:'',title:entry.title
     });
     const b=backButton();
-    if(b){b.textContent='← Back to '+(origin==='home'?'Home':'Analytics');b.hidden=false;}
+    if(b){b.textContent='← Back to '+(origin==='home'?'Home':origin==='train'?'Train':'Analytics');b.hidden=false;}
     return true;
   };
 })();
