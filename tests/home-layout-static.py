@@ -41,8 +41,10 @@ for idx,layout in enumerate(layouts):
  assert set(' '.join(rows).split())==set(expected)
  if idx==0: assert ' '.join(rows).split()==expected
  else: assert rows[0].split().count('count')==12 and rows[1].split().count('review')==7
-for file in [root/'css/main.css',root/'css/student-workspace.css',root/'css/study-refinement.css',root/'index.html']:
- assert not re.search(r'#tab-home[^{}]*\{[^{}]*grid-template-areas:',file.read_text()),file
+for file in [*root.glob('css/*.css'),root/'index.html']:
+ if file.name=='home.css':continue
+ # The top-level Home grid is owned exclusively by home.css, including later-loaded stylesheets.
+ assert not re.search(r'#tab-home(?:\s*:not\(\.hidden\))?\s*\{[^{}]*grid-template-areas\s*:',file.read_text()),file
 assert len([a for a in p.links if '/css/home.css?' in a])==1
 assert html.index('/css/student-workspace.css?')<html.index('/css/home.css?')<html.index('</head>')
 assert not re.search(r'#tab-home:has\([^\n]*data-ve-mock-monitor',html+(root/'css/main.css').read_text()+css)

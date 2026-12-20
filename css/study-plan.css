@@ -24,11 +24,11 @@
 #tab-train .vet-stat small{font-size:12px;line-height:1.4}
 #ve-analytics-panel .vea-box{border-radius:13px;padding:14px}
 @media(min-width:900px){
- #main-app-shell #tab-home:not(.hidden){grid-template-areas:"review review review review review review review count count count count count" "goal goal goal goal goal goal goal ready ready ready ready ready" "goal goal goal goal goal goal goal stats stats stats stats stats" "recommended recommended recommended recommended recommended recommended recommended weekly weekly weekly weekly weekly" "announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements announcements";align-items:stretch;gap:12px}
+
  #tab-home .ve-ready{gap:6px} #tab-home .ve-recommended,#tab-home .ve-weekly{min-height:90px}
 }
 @media(max-width:767px){
- #main-app-shell #tab-home:not(.hidden){grid-template-areas:"review" "goal" "count" "stats" "recommended" "ready" "weekly" "announcements"}
+
  #tab-home .vep-row{grid-template-columns:22px minmax(0,1fr);gap:6px}
  #tab-home .vep-actions{grid-column:2;justify-content:flex-start}
  .vep-actions button{min-height:40px}
