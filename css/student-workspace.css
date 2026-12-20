@@ -1,19 +1,3 @@
-/* Student-facing composition; legacy nodes remain for existing update handlers. */
-#tab-home .ve-workspace,#tab-home .ve-journey,#tab-home .ve-home-legacy-progress,#tab-home [data-ve-mock-monitor],#tab-home .ve-home-score{display:none!important}
-#tab-home .ve-dashboard-stats{display:block!important}
-#tab-home .ve-dashboard-stats>.ve-home-card:first-child{width:100%}
-#tab-home .ve-ready{display:flex!important;flex-direction:column;align-items:stretch}
-#tab-home .ve-ready>.ve-readiness-ring{align-self:center;margin:12px auto!important}
-#tab-home .ve-ready>.ve-home-action{align-self:center;min-height:44px}
-#tab-home .ve-announcements{grid-area:announcements}
-#tab-home .ve-weekly{grid-area:weekly}
-#tab-home .ve-recommended{grid-area:recommended}
-#tab-home .ve-home-card h3{color:#f1f5f9}
-#tab-home .ve-weekly .ve-resume{margin-top:12px}
-#main-app-shell #tab-home:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"count" "stats" "goal" "review" "ready" "recommended" "weekly" "announcements"!important}
-@media(min-width:900px){
- #main-app-shell #tab-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"count ready" "stats goal" "review recommended" "weekly announcements"!important;align-items:stretch}
-}
 .ve-study-link{display:block;width:100%;min-height:44px;padding:9px 12px;text-align:left;color:#e2e8f0;border:1px solid #294563;background:#0a192f;border-radius:8px;margin-top:6px;overflow-wrap:anywhere;font-size:14px}
 .ve-study-link small{display:block;color:#94a3b8;font-size:11px;margin-top:4px}
 .ve-study-link:hover,.ve-study-link:focus-visible{border-color:#ffbd19}
@@ -43,12 +27,6 @@
 .vea-review-nav{display:flex;justify-content:space-between;gap:8px}
 .vea-review-nav button{min-height:44px;padding:5px 12px;border:1px solid #294563;border-radius:8px}
 .vea-review-nav button:disabled{opacity:.4}
-#main-app-shell #tab-home>[data-ve-mock-monitor]{display:none!important}
-#tab-home>.ve-countdown{grid-area:count}
-#tab-home>.ve-dashboard-stats{grid-area:stats}
-#tab-home>.ve-goal{grid-area:goal}
-#tab-home>.ve-review{grid-area:review}
-#tab-home>.ve-ready{grid-area:ready}
 
 /* Reviewed quick equations: compact immediately below the main equation. */
 #tab-vault #vault-list .ve-top-shortcut{min-width:0;padding:.7rem .85rem;border:1px solid #746125;border-left:3px solid #f4c74b;border-radius:10px;background:#182638;color:#e2e8f0;}

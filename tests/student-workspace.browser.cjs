@@ -87,6 +87,18 @@ const root=path.resolve(__dirname,'..');
  for(const width of [320,390,768,1024,1440]){
   await page.setViewportSize({width,height:900});
   assert.equal(await page.locator('#tab-home').evaluate(x=>x.scrollWidth<=x.clientWidth+2),true,'overflow at '+width);
+  const geometry=await page.locator('#tab-home').evaluate(el=>{
+   const names=['ve-review','ve-countdown','ve-dashboard-stats','ve-goal','ve-recommended','ve-ready','ve-weekly','ve-announcements'];
+   const cards=names.map(name=>{const node=el.querySelector(':scope > .'+name),rect=node.getBoundingClientRect();return {name,x:rect.x,y:rect.y,w:rect.width,h:rect.height};});
+   return {cards,unexpected:[...el.children].filter(x=>getComputedStyle(x).display!=='none'&&!names.some(n=>x.classList.contains(n))).length};
+  });
+  assert.equal(geometry.unexpected,0);
+  const cards=geometry.cards;
+  assert(cards.every(c=>c.w>0&&c.h>0),'missing visible Home card at '+width);
+  const near=(a,b)=>Math.abs(a-b)<=2;
+  if(width>=900){for(let i=0;i<8;i+=2){assert(near(cards[i].y,cards[i+1].y),'misaligned row at '+width);assert(near(cards[i].w,cards[i+1].w),'unequal tracks at '+width);assert(near(cards[i].h,cards[i+1].h),'unequal cards at '+width);assert(cards[i].x<cards[i+1].x);if(i>0)assert(cards[i].y>cards[i-2].y+cards[i-2].h);}}
+  else for(let i=1;i<8;i++){assert(near(cards[i].x,cards[i-1].x));assert(cards[i].y>cards[i-1].y+cards[i-1].h);}
+
  }
  assert.deepEqual(errors,[]);
  console.log('PASS: Home routing, hidden duplicates, Vault search/privacy, bookmark and recents isolation, Ohm example, Analytics priority/encouragement, read-only pagination and incomplete-attempt rejection, 5 responsive viewport widths. Mock data; not authenticated live.');
