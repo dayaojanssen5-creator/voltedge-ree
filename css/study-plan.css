@@ -45,3 +45,16 @@
 #tab-train .vet-result-row span{min-width:0;overflow-wrap:anywhere;font-size:13px}
 #tab-train .vet-timer{color:#ffd054;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:16px}
 #tab-train .vet-card :is(button,select):focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+#tab-train .vet-stat-action{appearance:none;background:transparent;text-align:left;border-top:0;border-right:0;border-bottom:0;position:relative;padding-right:15px;cursor:pointer;width:100%}
+#tab-train .vet-stat-action[aria-expanded=true]{background:#20384a;border-radius:6px}
+#tab-train .vet-stat-indicator{position:absolute;right:4px;top:3px;color:#a8bfd2;font-size:13px}
+#tab-train .vet-missed-toggle{width:100%;text-align:left;padding:10px 12px;border:1px solid #36516a;border-radius:10px;background:#142a40;color:#dceaf6;font-size:14px;font-weight:700;min-height:44px}
+#tab-train .vet-breakdown{display:grid;gap:7px;padding:12px;border:1px solid #36516a;border-radius:10px;background:#12263a;min-width:0}
+#tab-train .vet-breakdown h3{font-size:16px;font-weight:750;color:#f5f8fc}
+#tab-train .vet-breakdown h4{font-size:13px;font-weight:700;color:#a9c6db;margin-top:5px}
+#tab-train .vet-topic-link{width:100%;min-height:44px;padding:8px 10px;border:1px solid #314c65;border-radius:7px;background:#0e2034;color:#e8eff7;text-align:left;overflow-wrap:anywhere;font-size:13px}
+#tab-train .vet-missed-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #314b64}
+#tab-train .vet-missed-row>div{min-width:0;display:grid;gap:3px;overflow-wrap:anywhere;font-size:13px}
+#tab-train .vet-missed-row small{color:#a9c6db;font-size:12px}
+#tab-train .vet-missed-row button{flex-shrink:0;font-size:12px;padding:6px 8px}
+#tab-train :is(.vet-stat-action,.vet-topic-link,.vet-missed-toggle):focus-visible{outline:2px solid #ffd054;outline-offset:2px}
