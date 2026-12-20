@@ -44,7 +44,7 @@ globalThis.veDecorateStudyEntry=(item,card,focus)=>{
   paint();library();
  });
  function paint(){const saved=load().bookmarks.includes(key);b.textContent=saved?'★ Bookmarked':'☆ Bookmark';b.setAttribute('aria-pressed',String(saved));}
- paint();card.querySelector('h4')?.after(b);
+ paint();b.classList.add('ve-entry-bookmark');const heading=card.querySelector('h4');if(heading){const row=el('div',null,'ve-entry-title-row');heading.before(row);row.append(heading,b);}
  globalThis.veVaultIllustrations?.attach(item,card);
 };
 let searchTicket=0;

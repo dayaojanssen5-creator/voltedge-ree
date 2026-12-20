@@ -1,0 +1,74 @@
+/* Compact shell: natural content height, readable line lengths, five equal navigation targets. */
+#main-app-shell #screen-container{padding-inline:clamp(12px,2.4vw,24px)}
+#main-app-shell #screen-container>div:first-child{width:100%;max-width:1120px;margin-inline:auto}
+#main-app-shell:has(#tab-home:not(.hidden),#tab-quiz:not(.hidden),#tab-vault:not(.hidden),#tab-analytics:not(.hidden),#tab-mock:not(.hidden),#tab-train:not(.hidden)) #screen-container>div:first-child{max-width:1120px}
+#main-app-shell>nav>div{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible}
+#main-app-shell>nav .nav-btn{width:100%;min-width:0;min-height:44px}
+#tab-vault>.ve-page-heading{margin:0;text-align:left!important;padding:0!important}
+#tab-vault>.ve-page-heading h2{font-size:clamp(23px,2.3vw,30px);line-height:1.2;margin:0}
+#tab-vault:has(#ve-vault-back:not(.hidden))>.ve-page-heading{display:none}
+#tab-vault #ve-vault-menu:not(.hidden){gap:12px}
+#tab-vault #ve-vault-menu .ve-vault-discovery{padding:12px}
+#tab-vault #ve-vault-menu .ve-hub-grid>button{min-height:78px!important;padding:12px!important;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:3px;align-content:center;position:relative;padding-right:26px!important}
+#tab-vault #ve-vault-menu .ve-hub-grid>button>.ve-hub-top{grid-row:1 / span 3;display:flex;align-items:center;margin:0;align-self:center}
+#tab-vault #ve-vault-menu .ve-hub-grid>button .ve-hub-top svg{width:25px;height:25px}
+#tab-vault #ve-vault-menu .ve-hub-grid>button .ve-hub-arrow{position:absolute;right:10px;top:50%;transform:translateY(-50%)}
+#tab-vault #ve-vault-menu .ve-hub-grid>button>strong{font-size:15px!important;line-height:1.35}
+#tab-vault #ve-vault-menu .ve-hub-grid>button>p{font-size:12px;line-height:1.45;margin:0}
+#tab-vault #ve-vault-menu button[aria-busy=true]{opacity:.65;cursor:progress}
+#tab-vault #ve-vault-back #ve-vault-section-title{margin:6px 0!important;text-align:left;font-size:20px}
+#tab-vault #ve-vault-library>.ve-vault-pec-note{text-align:left;margin:4px 0 8px;font-size:12px}
+#tab-vault #vault-list .ve-entry-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;margin-block:7px}
+#tab-vault #vault-list .ve-entry-title-row h4{flex:1;min-width:0;margin:0;font-size:clamp(17px,2.1vw,22px);line-height:1.3}
+#tab-vault #vault-list .ve-entry-bookmark{width:auto;flex:0 0 auto;min-height:40px;padding:6px 10px;margin:0;font-size:12px;white-space:nowrap}
+#tab-vault #vault-list .ve-formula-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;margin:10px 0}
+#tab-vault #vault-list .ve-formula-pair .ve-vault-equation-card{margin:0 auto;max-width:100%;font-size:clamp(18px,3vw,24px)}
+#tab-vault #vault-list .ve-top-shortcut{padding:8px 10px;max-width:100%;text-align:center}
+#tab-vault #vault-list .ve-top-shortcut h5{text-align:left;margin-bottom:3px}
+#tab-vault #vault-list .ve-top-shortcut-equation,#tab-vault #vault-list .ve-top-shortcut-equation *{text-align:center!important}
+#tab-vault #vault-list .ve-top-shortcut-equation mjx-container svg{margin-inline:auto!important}
+#tab-vault #vault-list .ve-top-shortcut p{text-align:left;font-size:12px;line-height:1.5}
+#tab-vault #vault-list .ve-top-shortcut-equation .ve-standalone-equation{margin:2px 0}
+#tab-vault .ve-handbook-layout{gap:12px;min-width:0}
+#tab-vault .ve-handbook-reader{min-width:0}
+#tab-vault #vault-list>div>div{padding:14px;border-radius:13px}
+#tab-vault #vault-list details summary{min-height:38px}
+#tab-home .ve-review-content{max-width:none}
+#main-app-shell #tab-home>.ve-review{padding:clamp(16px,2.4vw,26px)}
+#main-app-shell #tab-home>.ve-home-card,#main-app-shell #tab-home>.ve-dashboard-stats>.ve-home-card{padding:14px 16px}
+#tab-home .ve-review-content h3{font-size:clamp(23px,2.8vw,32px)}
+#tab-home .ve-ready>.ve-readiness-ring{width:94px;height:94px;margin:4px auto}
+#tab-home .ve-ready>.ve-readiness-ring>div{width:80px;height:80px}
+#main-app-shell #tab-home>.ve-weekly .ve-resume{width:auto;align-self:flex-start;padding-inline:18px}
+#exercise-level-gate .gate-subj-card{min-height:80px!important}
+#main-app-shell #tab-quiz #exercise-level-gate{padding:16px}
+#tab-quiz .ve-quiz-title h2{font-size:25px}
+#tab-quiz .ve-quiz-title{margin-bottom:9px}
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch{min-height:60px;padding:9px 12px}
+#exercise-level-gate .ve-regular-modes>button{min-height:54px}
+#tab-train{color:#e7eff8;max-width:100%;margin:0}
+.vet-heading{margin:0 0 14px}.vet-heading h2{color:#fff;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.03em}.vet-heading p,.vet-note{color:#a9bccf;font-size:13px;line-height:1.5;margin:4px 0}
+#ve-train-root{display:grid;gap:12px;min-width:0}
+.vet-overview{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:19px;border:1px solid #496256;border-radius:14px;background:linear-gradient(125deg,#203b45,#10243b)}
+.vet-overview h3{font-size:21px;color:white;font-weight:800}.vet-overview p{font-size:14px;color:#b2c7d7;margin-top:4px}
+.vet-stat{display:grid;gap:2px}.vet-stat strong,.vet-score{font-size:32px;color:#ffd054;font-weight:800}.vet-stat small{font-size:12px;color:#b2c7d7}
+.vet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vet-tile{display:grid;grid-template-columns:42px minmax(0,1fr) 12px;align-items:center;gap:10px;text-align:left;background:#12263b;border:1px solid #314b64;border-radius:12px;padding:14px;min-height:90px;color:#e8eff7}
+.vet-tile:first-child{border-color:#887139;background:linear-gradient(130deg,#302d25,#15263a)}
+.vet-icon{display:grid;place-items:center;width:40px;height:40px;background:#22394b;color:#f6c756;border-radius:10px;font-size:25px}
+.vet-copy{display:grid;gap:4px;min-width:0}.vet-copy strong{font-size:15px}.vet-copy small{font-size:13px;color:#acbfd1;line-height:1.4}.vet-arrow{color:#a7b8cb;font-size:22px}
+.vet-card{max-width:800px;width:100%;margin:0 auto;display:grid;gap:12px;padding:18px;border:1px solid #324d65;background:#12263a;border-radius:14px;min-width:0}
+.vet-card h3{font-size:21px;color:#fff;font-weight:800}.vet-card h4{font-size:16px;font-weight:700}
+.vet-back{color:#ffce56;font-size:14px;justify-self:start;min-height:44px}
+.vet-segment{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.vet-btn,.vet-primary{border:1px solid #37546d;border-radius:9px;min-height:44px;padding:9px 12px;background:#0e2034;color:#e8eff7;font-size:14px;overflow-wrap:anywhere}
+.vet-btn[aria-pressed=true]{border-color:#dfb84d;color:#ffcf52;background:#352e20}
+.vet-primary{background:#ffc332;color:#162335;border-color:#ffc332;font-weight:800}
+.vet-primary:disabled{opacity:.4;cursor:not-allowed}
+.vet-topics{display:flex;gap:6px;flex-wrap:wrap}.vet-topics span{padding:5px 8px;background:#1b3748;border-radius:6px;color:#b4d8e4;font-size:12px}
+.vet-progress{width:100%;height:7px;accent-color:#ffbd19}.vet-choices{display:grid;gap:7px}.vet-choices button{text-align:left;min-height:48px}
+.vet-choices .vet-correct{color:#9bf0ca;border-color:#53b78c;background:#163b35}.vet-choices .vet-wrong{color:#ffc0b8;border-color:#b35f5d;background:#3c252d}
+.vet-feedback{padding:12px;border-radius:9px;background:#1a3443;color:#d9e9ee}.vet-feedback p{margin-top:5px;overflow-wrap:anywhere}
+#tab-train button:focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+@media(min-width:1024px){#tab-vault #vault-list .ve-formula-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#tab-vault .ve-handbook-layout{grid-template-columns:minmax(205px,245px) minmax(0,1fr)}#exercise-level-gate .gate-subj-card{min-height:112px!important}#tab-home .ve-review-content .ve-resume{margin-top:5px}}
+@media(max-width:767px){#main-app-shell>nav .nav-btn{font-size:10px;padding:5px 2px;gap:3px;min-height:48px}#main-app-shell #screen-container{padding-top:10px;padding-bottom:calc(75px + env(safe-area-inset-bottom,0px))}#tab-vault #ve-vault-menu .ve-hub-grid{grid-template-columns:1fr;gap:7px}#tab-vault #ve-vault-menu .ve-hub-grid>button{min-height:66px!important;padding:9px 26px 9px 10px!important}#tab-vault #vault-list>div>div{padding:12px}#tab-vault .ve-entry-title-row{gap:6px}#tab-vault #vault-list .ve-entry-bookmark{font-size:11px;padding:5px 7px}#tab-home .ve-review-content .ve-resume{width:100%}#tab-home .ve-ready>.ve-readiness-ring{width:84px;height:84px}#tab-home .ve-ready>.ve-readiness-ring>div{width:70px;height:70px}.vet-grid{grid-template-columns:1fr;gap:7px}.vet-tile{min-height:70px;padding:10px}.vet-card,.vet-overview{padding:13px}.vet-heading{margin-bottom:9px}#tab-vault #ve-vault-menu .ve-vault-learn .ve-hub-grid>button>strong{font-size:15px!important}}

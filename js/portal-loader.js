@@ -27,9 +27,20 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=student-complete-1');
-    await loadScript('/js/app.js?v=student-complete-1');
-    loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=2')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
+    await loadScript('/js/app.js?v=volt-train-1');
+    loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=2').catch(error=>console.warn('Vault links unavailable:',error.message));
+    // Load training only when opened.
+    const train=document.getElementById('tab-train');
+    if(train){
+      let busy=false,loaded=false;
+      const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
+        try{await loadScript('/js/volt-train-bank.js?v=1');await loadScript('/js/volt-train.js?v=1');loaded=true;observer.disconnect();}
+        catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
+        finally{busy=false;}
+      };
+      const observer=new MutationObserver(ensure);observer.observe(train,{attributes:true,attributeFilter:['class']});ensure();
+    }
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
