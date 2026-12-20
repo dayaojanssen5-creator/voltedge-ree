@@ -36,7 +36,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/js/volt-train-bank.js?v=1');await loadScript('/js/volt-train.js?v=2');loaded=true;observer.disconnect();}
+        try{await loadScript('/js/volt-train-bank.js?v=3');await loadScript('/js/volt-train.js?v=3');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };
