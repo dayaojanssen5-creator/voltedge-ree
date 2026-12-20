@@ -14,6 +14,19 @@ assert.equal(cards.filter(i=>i.type==='THEORY').length,148);assert.equal(new Set
 assert.equal(Object.values(order).reduce((sum,g)=>sum+Object.keys(g).length,0),35);
 assert.deepEqual(Array.from(cards).reverse().sort(context.veHandbookSort).map(key),expected);
 assert.deepEqual(Array.from(cards).sort(context.veHandbookSort).map(key),expected);
+const seq=(cat,topic,type)=>order[cat][topic][type];
+const before=(a,x,y)=>assert(a.includes(x)&&a.includes(y)&&a.indexOf(x)<a.indexOf(y),x+' must precede '+y);
+before(seq('EE','Electric Circuits 1','FORMULA'),'Current divider (two parallel resistors)','Joule heating and electrolysis');
+before(seq('EE','Electric Circuits 1','FORMULA'),'Thevenin and Norton source equivalence','Maximum Power Transfer Theorem (AC & DC)');
+before(seq('MATH','Calculus 1 — Differential','THEORY'),'L’Hôpital’s rule','Stationary points');
+before(seq('ESAS','PEC, Safety and EE Laws','THEORY'),'RA 11361 — Anti-Obstruction of Power Lines Act','Transmission lines — RA 11361 definition');
+assert(source.includes('Maximum power transfer (AC) ↗'));
+const labTitles=['Signal flow graph','Transfer function','Free and forced response','Differential equation','Linearity and superposition','Force analogy'];
+const labs=labTitles.map(title=>({cat:'EE',type:'FORMULA',topic:'Feedback and control systems',title}));
+for(const item of labs)context.veLabsFormulaItems.add(item);
+const labOrder=labs.slice().sort(context.veHandbookSort).map(x=>x.title);
+assert.deepEqual(labOrder,['Linearity and superposition','Differential equation','Free and forced response','Force analogy','Transfer function','Signal flow graph']);
+for(const item of labs)context.veLabsFormulaItems.delete(item);
 const promoted=cards.filter(i=>context.veHandbookTopShortcut(i));
 assert.equal(promoted.length,30);assert.equal(Object.keys(shortcuts).length,30);
 for(const i of promoted){const shortcut=context.veHandbookTopShortcut(i);assert(shortcut.note.length>20);assert(shortcut.formula.startsWith('$$'));assert.notEqual(shortcut.formula,i.formula);assert.equal((context.veHandbookTopShortcutHtml(shortcut).match(/Shortcut formula/g)||[]).length,1);}

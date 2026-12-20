@@ -3,7 +3,7 @@
 .ve-study-link:hover,.ve-study-link:focus-visible{border-color:#ffbd19}
 .ve-study-link[aria-pressed=true]{color:#ffbd19}
 .ve-profile-menu{position:relative;color:#cbd5e1}
-.ve-profile-menu summary{list-style:none;border:1px solid #294563;background:#112240;border-radius:10px;padding:10px;cursor:pointer;font-size:12px}
+.ve-profile-menu summary{list-style:none;border:1px solid #1e3a5f;background:#112240;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;padding:0;cursor:pointer;color:#94a3b8}.ve-profile-menu summary:hover{color:#fb7185;border-color:#fb7185}.ve-profile-menu summary:focus-visible{outline:2px solid #facc65;outline-offset:2px}
 .ve-profile-menu summary::-webkit-details-marker{display:none}
 .ve-profile-options{position:absolute;right:0;top:100%;z-index:75;background:#112240;border:1px solid #294563;border-radius:8px;min-width:120px;padding:6px}
 .ve-profile-options button{display:block;width:100%;min-height:44px;color:#fda4af}
@@ -35,3 +35,5 @@
 #tab-vault #vault-list .ve-top-shortcut-equation mjx-container[display="true"]{margin:.35em 0!important;}
 #tab-vault #vault-list .ve-top-shortcut p{margin:.35rem 0 0;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere;color:#cbd5e1;}
 @media(max-width:480px){#tab-vault #vault-list .ve-top-shortcut{padding:.55rem .65rem;}}
+
+#tab-vault .ve-handbook-crosslink{color:#93c5fd;font-size:.88em;padding-left:16px;border-left:2px solid #365875}

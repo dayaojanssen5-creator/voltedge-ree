@@ -4540,7 +4540,7 @@ function veAnswersAgree(question,a,b) {
     let veHandbookSelected='',veHandbookContext='';
     const VE_HANDBOOK_GROUPS={
       EE:[
-        ['Electric Circuits 1','Circuits'],['Electric Circuits 2'],['Electric Circuits 3'],['Electrical Machines 1','Transformers','DC machines'],['Electrical Machines 2','Induction motors','Synchronous machines'],['Electrical Apparatus and Devices','Electrical apparatus and devices'],['Power Plant and Substation Engineering','Power plant engineering','Substation design'],['Power Systems and Distribution','Power systems'],['Electrical System and Illumination Design','Electrical wiring design','Illumination'],['Electronics and Industrial Electronics','Electronics','Industrial electronics','Electronic communications'],['Electric Instruments','Instrumentation'],['Feedback Control Systems','Feedback control systems'],['Research Methods','Research methods'],['Electromagnetics','Electrostatics','Electromagnetics']],
+        ['Electric Circuits 1','Circuits'],['Electric Circuits 2'],['Electric Circuits 3'],['Electrical Machines 1','Transformers','DC machines'],['Electrical Machines 2','Induction motors','Synchronous machines'],['Electrical Apparatus and Devices','Electrical apparatus and devices'],['Power Plant and Substation Engineering','Power plant engineering','Substation design'],['Power Systems and Distribution','Power systems'],['Electrical System and Illumination Design','Electrical wiring design','Illumination'],['Electronics and Industrial Electronics','Electronics','Industrial electronics','Electronic communications'],['Electric Instruments','Instrumentation','Electrical instruments'],['Feedback Control Systems','Feedback control systems','Feedback and control systems'],['Research Methods','Research methods'],['Electromagnetics','Electrostatics','Electromagnetics']],
       ESAS:[['Engineering Mechanics','Mechanics'],['Fundamentals of Deformable Bodies','Materials'],['Fluid Mechanics','Fluids'],['Basic Thermodynamics','Thermodynamics'],['Engineering Economics','Economics'],['Physics and Materials Science','Physics'],['Chemistry and Environmental Science','Chemistry','Environmental science'],['Computer Fundamentals and Programming','Computer programming','Microprocessor systems'],['Logic Circuits and Switching Theory','Logic circuits and switching theory'],['Electronic Communication and Electronics','Electronics'],['PEC, Safety and EE Laws','Engineering law','Electrical safety','PEC formulas','PEC 2017','Service and wiring','Hazardous locations','Grounding','Obligations and contracts','Professional ethics','Occupational safety','EE laws','Power industry standards','PEC 2009','PEC location classifications','PEC wireways','PEC grounding','PEC navigation','PEC and EE laws','Philippine EE laws','Grid operations alerts'],['Technopreneurship and Project Management','Project management','Technopreneurship']],
       MATH:[['Algebra and Complex Numbers','Algebra','Series','Complex numbers'],['Trigonometry','Trigonometry'],['Analytic Geometry','Analytic geometry'],['Calculus 1 — Differential','Calculus'],['Calculus 2 — Integral'],['Differential Equations','Differential equations'],['Engineering Mathematics for EE','Transforms','Linear algebra'],['Probability, Statistics and Data Analysis','Probability','Statistics','Engineering data analysis'],['Numerical Methods and Analysis','Numerical methods']]
     };
@@ -4560,11 +4560,11 @@ function veAnswersAgree(question,a,b) {
       "FORMULA": [
         "Ohm's law and basic DC power",
         "Conductor resistance and temperature",
-        "Joule heating and electrolysis",
         "Series and parallel resistance",
         "Kirchhoff's current and voltage laws",
         "Voltage divider (unloaded)",
         "Current divider (two parallel resistors)",
+        "Joule heating and electrolysis",
         "Delta-Wye & Wye-Delta Impedance Transform",
         "Millman's theorem (parallel voltage-source branches)",
         "Thevenin and Norton source equivalence",
@@ -4613,9 +4613,9 @@ function veAnswersAgree(question,a,b) {
         "Capacitor combinations and pressure",
         "Magnetic flux and flux density",
         "Magnetic field of wire, coil and solenoid",
+        "Magnetic Circuit Ohm's Law & Reluctance",
         "Toroid and parallel conductor force",
         "Magnetic force and coil torque",
-        "Magnetic Circuit Ohm's Law & Reluctance",
         "Faraday induction and motional EMF",
         "Mutual and coupled inductance",
         "Maxwell field equations",
@@ -4657,9 +4657,9 @@ function veAnswersAgree(question,a,b) {
         "Commutator",
         "Simplex lap winding",
         "Generator polarity",
+        "Long and short shunt compound connections",
         "Armature torque",
         "Interpoles",
-        "Long and short shunt compound connections",
         "Motor and generator power balance",
         "Maximum efficiency assumptions",
         "Shunt motor field weakening",
@@ -4682,18 +4682,18 @@ function veAnswersAgree(question,a,b) {
         "Synchronous speed limit",
         "Starting slip",
         "Rotor frequency",
+        "No-load and blocked-rotor tests",
         "Low-slip torque",
         "Maximum torque",
         "Wound rotor starting",
         "Double-cage rotor",
         "Part-winding starting",
-        "No-load and blocked-rotor tests",
-        "Single-phase starting",
         "Single-phase motor categories",
+        "Single-phase starting",
         "Crawling and cogging",
+        "Alternator rotor construction",
         "Synchronous speed",
         "Electrical angle",
-        "Alternator rotor construction",
         "Over-excitation",
         "Synchronous condenser",
         "Synchronization",
@@ -4754,8 +4754,8 @@ function veAnswersAgree(question,a,b) {
         "Surge termination",
         "Distribution arrangements",
         "Open delta",
-        "Differential protection",
-        "Distance relay"
+        "Distance relay",
+        "Differential protection"
       ]
     },
     "Electrical Apparatus and Devices": {
@@ -4789,8 +4789,8 @@ function veAnswersAgree(question,a,b) {
         "Load calculation conventions",
         "Grounding and bonding distinctions",
         "Fluorescent and incandescent lamps",
-        "Lighting design methods",
-        "General and task lighting"
+        "General and task lighting",
+        "Lighting design methods"
       ]
     },
     "Electronics and Industrial Electronics": {
@@ -4877,8 +4877,8 @@ function veAnswersAgree(question,a,b) {
       "THEORY": [
         "Present worth",
         "Sunk cost",
-        "Break-even",
-        "Depreciation"
+        "Depreciation",
+        "Break-even"
       ]
     },
     "Physics and Materials Science": {
@@ -4934,27 +4934,27 @@ function veAnswersAgree(question,a,b) {
       ],
       "THEORY": [
         "RA 7920",
+        "Electrical system design — statutory definition",
         "Signing and sealing",
         "RA 8981 — PRC Modernization Act of 2000",
         "PRBEE acronym",
         "Board powers — administrative",
         "Board powers — quasi-legislative",
         "Board powers — quasi-judicial",
-        "Electrical system design — statutory definition",
         "Certificate of specialty — RA 7920",
         "Foreign reciprocity — RA 7920",
+        "Disciplinary grounds — RA 7920 Section 29",
         "RA 7920 final provisions versus penalty clause",
+        "RA 11361 — Anti-Obstruction of Power Lines Act",
         "Transmission lines — RA 11361 definition",
         "Power line corridor — BEE and DOE",
         "RA 10968 — Philippine Qualifications Framework Act",
         "RA 7832 — Anti-electricity pilferage",
-        "RA 11361 — Anti-Obstruction of Power Lines Act",
         "RA 11285 — Energy Efficiency and Conservation Act",
         "PSALM Corporation",
         "SPUG — missionary electrification",
         "RA 11371 — Murang Kuryente Act",
         "Supplier of Last Resort (SoLR)",
-        "Disciplinary grounds — RA 7920 Section 29",
         "Isolation",
         "Grounding versus bonding",
         "Ampacity",
@@ -4991,9 +4991,9 @@ function veAnswersAgree(question,a,b) {
     "Trigonometry": {
       "FORMULA": [
         "Right Triangle and Fundamental Trigonometric Identities",
-        "Law of Sines, Law of Cosines & Triangle Area",
         "Sum and Difference Identities",
-        "Trigonometric Double-Angle & Half-Angle Identities"
+        "Trigonometric Double-Angle & Half-Angle Identities",
+        "Law of Sines, Law of Cosines & Triangle Area"
       ],
       "THEORY": [
         "Inverse trigonometric functions"
@@ -5019,8 +5019,8 @@ function veAnswersAgree(question,a,b) {
       "THEORY": [
         "Continuity and differentiability",
         "Rolle’s theorem",
-        "Stationary points",
-        "L’Hôpital’s rule"
+        "L’Hôpital’s rule",
+        "Stationary points"
       ]
     },
     "Calculus 2 — Integral": {
@@ -5071,14 +5071,14 @@ function veAnswersAgree(question,a,b) {
         "Normal Distribution Z-Score & Sample Variance",
         "Pearson correlation coefficient",
         "Simple least-squares linear regression",
-        "Confidence interval for population mean (unknown variance)",
         "One-sample t statistic",
+        "Confidence interval for population mean (unknown variance)",
         "One-way ANOVA F statistic"
       ],
       "THEORY": [
+        "Standard deviation",
         "Conditional probability",
         "Independent events",
-        "Standard deviation",
         "Central limit theorem"
       ]
     },
@@ -5108,11 +5108,21 @@ function veAnswersAgree(question,a,b) {
     }
     function veHandbookKey(item){return [item.cat,item.type||'',veVaultTopic(item),item.title].join('|');}
     function veHandbookGroup(item){return item.cat+' · '+veHandbookTopic(item);}
+    function veHandbookPrivateRank(item){
+      if(!veLabsFormulaItems.has(item))return 999;
+      // Standard prerequisite progression for control-system material, evaluated only on loaded owner entries.
+      if(veHandbookTopic(item)==='Feedback Control Systems'){
+        const text=String(item.title||'').toLowerCase();
+        const stages=[/linearity|superposition/,/differential equation/,/free.*forced|natural.*forced/,/analogy/,/transfer function/,/signal flow|mason/];
+        const i=stages.findIndex(re=>re.test(text));if(i>=0)return i;
+      }
+      return 999;
+    }
     function veHandbookSort(a,b){
       const order=['EE','ESAS','MATH','MY'],rank=(arr,v)=>{const x=arr.indexOf(v);return x<0?999:x;};
       const groups=cat=>Object.keys(VE_HANDBOOK_LEARNING_ORDER[cat]||{});
       const entryRank=item=>VE_HANDBOOK_ITEM_ORDER.get(JSON.stringify([item.cat,item.type,veHandbookTopic(item),item.title]))??999;
-      return rank(order,a.cat)-rank(order,b.cat)||rank(groups(a.cat),veHandbookTopic(a))-rank(groups(b.cat),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1))||entryRank(a)-entryRank(b);
+      return rank(order,a.cat)-rank(order,b.cat)||rank(groups(a.cat),veHandbookTopic(a))-rank(groups(b.cat),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1))||entryRank(a)-entryRank(b)||(veLabsFormulaItems.has(a)&&veLabsFormulaItems.has(b)?veHandbookPrivateRank(a)-veHandbookPrivateRank(b)||String(a.title).localeCompare(String(b.title)):0);
     }
     function veHandbookResetSelection(){
       veHandbookSelected='';veHandbookContext='';
@@ -5365,6 +5375,7 @@ function veAnswersAgree(question,a,b) {
       const casio=String(guide?.casio||'COMP').replace(/\s*\(general calculation\)/i,'');
       const calcText=guide||calc||special?.example?('<div class="ve-handbook-calc">'+(calc?'<div class="ve-computation-label">Calculator input</div><div class="ve-handbook-input">'+formatCalculatorText(calc)+'</div>':'')+(approach?'<p>'+escapeHtml(approach)+'</p>':'')+(!calc&&special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+'<div class="ve-handbook-models"><p><strong>Canon F-789SGA:</strong> '+escapeHtml(canon)+'</p><p><strong>Casio fx-570MS:</strong> '+escapeHtml(casio)+'</p></div><p class="ve-handbook-note">Exact keys require model verification.</p></div>'):'';
       return veHandbookTopShortcutHtml(topShortcut)+(conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
+      +(sharedFormula&&item.cat==='EE'&&item.title==='Maximum Power Transfer Theorem (AC & DC)'?'<div class="ve-handbook-note"><strong>DC:</strong> Match load resistance to positive Thevenin resistance. <strong>AC:</strong> Use the conjugate of Thevenin impedance for an adjustable complex load; use RMS voltage.</div>':'')
       +veHandbookSection(sharedFormula?'Formula selection guide':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
       +(globalThis.veVaultPracticeHtml?.(item)||'')
       +veHandbookShortcutDetails(item,special)
@@ -6060,7 +6071,12 @@ function veAnswersAgree(question,a,b) {
       const current=veHandbookGroup(selected);document.getElementById('ve-handbook-current').textContent=current;
       for(const [group,items] of groups){const details=document.createElement('details'),summary=document.createElement('summary');details.className='ve-handbook-group';details.open=group===current;summary.textContent=group+' ('+items.length+')';details.append(summary);
         const entries=document.createElement('div');entries.className='ve-handbook-entries';details.append(entries);
-        const populate=()=>{if(entries.childNodes.length)return;for(const [i,item] of items){const btn=document.createElement('button');btn.type='button';btn.textContent=item.title;btn.className='ve-handbook-entry';if(i===start)btn.setAttribute('aria-current','true');btn.onclick=()=>{document.getElementById('ve-handbook-browse').open=window.matchMedia('(min-width:1024px)').matches;veHandbookShow(i,true);};entries.append(btn);}};
+        const populate=()=>{if(entries.childNodes.length)return;for(const [i,item] of items){const btn=document.createElement('button');btn.type='button';btn.textContent=item.title;btn.className='ve-handbook-entry';if(i===start)btn.setAttribute('aria-current','true');btn.onclick=()=>{document.getElementById('ve-handbook-browse').open=window.matchMedia('(min-width:1024px)').matches;veHandbookShow(i,true);};entries.append(btn);
+          if(activeVaultScope==='foundation'&&item.cat==='EE'&&item.title==='Complex AC power'){
+            const shared=veVaultData.find(x=>x.cat==='EE'&&!veLabsFormulaItems.has(x)&&x.title==='Maximum Power Transfer Theorem (AC & DC)');
+            if(shared){const link=document.createElement('button');link.type='button';link.className='ve-handbook-entry ve-handbook-crosslink';link.textContent='Maximum power transfer (AC) ↗';link.title='Open shared AC/DC formula reference';link.onclick=()=>veOpenVaultRelated(veHandbookKey(shared));entries.append(link);}
+          }
+        }};
         details.addEventListener('toggle',()=>{if(details.open)populate();});if(details.open)populate();nav.append(details);
       }
       typesetMath(batch);
