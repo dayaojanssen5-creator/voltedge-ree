@@ -4,7 +4,7 @@ const part=src.slice(src.indexOf('function encouragement(data)'),src.indexOf('fu
 function element(tag,cls,value){return {tag,cls,value,dataset:{},children:[],append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},setAttribute(){}}}
 const calls=[];let completed=true,account='a',visible=true,mode='quiz',stale=false;
 const context={
- Math,Date,AbortSignal,node:element,card:(title,cls)=>element('card',cls,title),
+ Math,Date,AbortSignal,subjects:{EE:'EE',ESAS:'ESAS',MATH:'MATH'},node:element,card:(title,cls)=>element('card',cls,title),
  number:n=>Number.isFinite(n)?n:0,accuracy:(c,n)=>n?c/n*100:null,
  button:(label,click)=>({...element('button','',label),click}),
  getAuth:()=>({getSession:async()=>({data:{session:{access_token:'fixture',user:{id:account}}}})}),

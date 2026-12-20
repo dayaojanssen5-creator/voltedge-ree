@@ -196,7 +196,7 @@ function showResult(item,detail){
   dialog.append(button('View finished questions',()=>openQuizReview(dialog,item,host,1),'vea-action'),host);
  }
  if(mode==='mock'&&typeof item.id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.id)&&typeof window.veOpenAnalyticsMockReview==='function'){
-  dialog.append(button('Open full Mock Exam review',()=>{
+  dialog.append(button('View finished question status',()=>{
    dialog.close();Promise.resolve(window.veOpenAnalyticsMockReview(item.id)).then(ok=>{if(!ok&&isVisible()&&typeof showToast==='function')showToast('Could not open that Mock Exam review. Please try again.');}).catch(()=>{});
   },'vea-action'));
  }
@@ -209,7 +209,14 @@ function encouragement(data){
  const comparable=a&&b&&(mode==='mock'||(a.subject===b.subject&&a.type===b.type));
  const delta=comparable&&current!==null&&previous!==null?Math.round((current-previous)*10)/10:null;
  const message=delta>0?'Your latest comparable result is up '+delta+' percentage points. Keep building on it.':current===100?'Excellent work — you answered every question correctly in your latest completed set.':a?'Every completed attempt helps you identify what to study next.':'Start with one completed attempt. Progress comes through consistent practice.';
- box.append(node('p','vea-sub',message));return box;
+ box.append(node('p','vea-sub',message));
+ const completed=number(data.finishedCount)||data.attempts.length;
+ if(completed){const milestones=node('div','vea-milestones');milestones.append(node('span','','✓ '+completed+' completed '+(completed===1?'attempt':'attempts')));
+  if(current===100)milestones.append(node('span','','✓ Perfect latest set'));
+  else if(current!==null&&current>=90)milestones.append(node('span','','✓ 90%+ on the latest set'));
+  if(mode==='quiz'&&new Set(data.attempts.filter(x=>Object.hasOwn(subjects,x.subject)).map(x=>x.subject)).size===3)milestones.append(node('span','','✓ All three subjects practiced'));
+  box.append(milestones);
+ }return box;
 }
 async function openQuizReview(dialog,item,host,page){
  const ticket=String(Date.now())+Math.random();host.dataset.ticket=ticket;

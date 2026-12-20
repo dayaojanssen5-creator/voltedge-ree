@@ -178,6 +178,7 @@
     if(!stats||stats.uid!==uid())return;
     const today=Math.max(0,Number(stats.data.todayAnswered)||0),a=stats.data.active;
     set('ve-home-goal-count',Math.min(today,10)+' / 10');bar('ve-home-goal-bar',today*10);
+    set('ve-home-goal-note',today>=10?'Daily goal complete. Nice work!':today>0?(10-today)+' more to reach today’s goal.':'Answer 10 quiz questions today.');
     if(use(getActiveUser())){const n=Number(a?.answered)||0;set('home-exercise-progress',n+' / 50');set('ve-home-review-pct',Math.round(n*2)+'%');bar('ve-home-review-bar',n*2);set('ve-review-subject',a?a.subject+' · '+a.type:'Choose your subject and question type');set('home-exercise-cta',a?'Continue Quiz →':'Start Quiz →');}
   }
   function mistakeRecords(deck,now=new Date().toISOString()){
@@ -208,9 +209,9 @@
     else{
       set('home-exercise-progress','— / 50');set('ve-home-review-pct','—');bar('ve-home-review-bar',0);
       set('ve-review-subject','Choose your subject and question type');set('home-exercise-cta','Open Quiz →');
-      set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);
+      set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);set('ve-home-goal-note','Progress appears when your quiz statistics sync.');
     }
-    if(!stats||stats.uid!==uid()){set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);}
+    if(!stats||stats.uid!==uid()){set('ve-home-goal-count','— / 10');bar('ve-home-goal-bar',0);set('ve-home-goal-note','Progress appears when your quiz statistics sync.');}
   }
   function render(){
     if(!use(getActiveUser()))return;
@@ -226,7 +227,9 @@
     set('exercise-reviewed-count',state.answered+' / 50 Answered');bar('exercise-progress-bar',state.answered*2);
     status(state.completed?'Completed — '+state.score+' / 50. Review your results or choose a new set.':'Subject and type locked until you finish the set or 24 hours pass.');
     list.replaceChildren();
-    for(const q of state.items||[]){
+    const pageItems=state.items||[];
+    add(list,'p','Questions '+((state.page-1)*5+1)+'–'+((state.page-1)*5+pageItems.length)+' · '+pageItems.filter(q=>Number.isInteger(q.selected)).length+' of '+pageItems.length+' answered on this page','ve-quiz-page-status');
+    for(const q of pageItems){
       const card=add(list,'article',null,'bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3');
       add(card,'p','Question '+q.position+' · '+q.topic+' · '+q.kind+' · '+q.difficulty,'text-sm text-amber-300 font-semibold');
       addMath(card,'p',q.prompt,'text-base text-white leading-relaxed whitespace-pre-wrap break-words');
@@ -247,7 +250,7 @@
     }
     const nav=add(list,'div',null,'ve-quiz-pager');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Quiz pages');
     button(nav,'Previous',e=>go(state.page-1,e.currentTarget),busy||state.page<=1);
-    add(nav,'span','Page '+state.page+' / '+state.pages,'text-sm text-slate-300');
+    const pageChoice=add(nav,'select',null,'ve-quiz-page-select');pageChoice.setAttribute('aria-label','Jump to quiz page');pageChoice.disabled=busy;for(let i=1;i<=state.pages;i++){const o=add(pageChoice,'option','Page '+i+' / '+state.pages);o.value=String(i);}pageChoice.value=String(state.page);pageChoice.onchange=()=>go(Number(pageChoice.value));
     button(nav,'Next',e=>go(state.page+1,e.currentTarget),busy||state.page>=state.pages);
     if(state.completed)button(list,'Choose another set',picker,busy);
     typesetMath(list);
@@ -257,7 +260,7 @@
     if(!list||!selected||!list.contains(selected))return false;
     selected.classList.remove('border-[#1E3A5F]','bg-[#0A192F]');
     selected.classList.add('border-sky-400','bg-sky-500/10');
-    for(const b of list.querySelectorAll('button'))b.disabled=true;
+    for(const b of list.querySelectorAll('button,select'))b.disabled=true;
     const saving=add(selected.parentElement,'p','Saving your answer…','text-sm text-sky-200');
     saving.setAttribute('role','status');
     status('Saving your answer…');
@@ -267,7 +270,7 @@
     const list=$('exercise-questions-list');
     if(!list||!selected||!list.contains(selected))return null;
     const originalLabel=selected.textContent;
-    const controls=[...list.querySelectorAll('button')].map(b=>[b,b.disabled]);
+    const controls=[...list.querySelectorAll('button,select')].map(b=>[b,b.disabled]);
     const keepFocus=document.activeElement===selected;
     selected.textContent='Loading…';
     selected.setAttribute('aria-busy','true');

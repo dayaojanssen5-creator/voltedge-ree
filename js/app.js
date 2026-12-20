@@ -1975,7 +1975,7 @@ function calculatorSymbols(value = '') {
       if (homeEl) homeEl.textContent = `${done} / ${total}`;
       const note=document.getElementById('ve-quiz-eval-note');if(note)note.textContent=dailyItems.length&&done===total?(total===50?'Evaluation saved.':'Practice set complete. Board evaluation requires 50 items.'):(dailyItems.length?`${total}-item set · Subject and type locked until completion`:'Results after 50 answers · Finish your set before switching');
       const setHome=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-      setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
+      setHome('ve-home-review-pct',`${pct}%`);setHome('ve-home-goal-count',`${Math.min(done,10)} / 10`);setHome('ve-home-goal-note','Answer 10 quiz questions today.');setHome('ve-review-subject',`${normalizeSubject(user.dailySubject || activeExerciseSubject) || 'Choose a subject'} · Exercise Quiz`);
       const reviewBar=document.getElementById('ve-home-review-bar');if(reviewBar)reviewBar.style.width=`${pct}%`;
       const goalBar=document.getElementById('ve-home-goal-bar');if(goalBar)goalBar.style.width=`${Math.min(done*10,100)}%`;
     }
@@ -2199,7 +2199,7 @@ function calculatorSymbols(value = '') {
         list.appendChild(card);
       });
 
-      const nav=document.createElement('div');nav.className='ve-quiz-pager py-3';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Quiz pages');for(const [label,delta,disabled] of [['Previous',-1,veQuizPage===0],['Next',1,veQuizPage===pages-1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.disabled=disabled;b.addEventListener('click',e=>veQuizGoPage(delta,e.currentTarget));nav.append(b);if(delta===-1){const p=document.createElement('span');p.textContent='Page '+(veQuizPage+1)+' / '+pages;p.className='text-sm text-slate-300';nav.append(p);}}list.append(nav);
+      const nav=document.createElement('div');nav.className='ve-quiz-pager py-3';nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Quiz pages');for(const [label,delta,disabled] of [['Previous',-1,veQuizPage===0],['Next',1,veQuizPage===pages-1]]){const b=document.createElement('button');b.type='button';b.textContent=label;b.className='rounded-lg border border-slate-500 px-3 py-2 text-sm';b.disabled=disabled;b.addEventListener('click',e=>veQuizGoPage(delta,e.currentTarget));nav.append(b);if(delta===-1){const p=document.createElement('select');p.className='ve-quiz-page-select';p.setAttribute('aria-label','Jump to quiz page');for(let i=0;i<pages;i++){const o=document.createElement('option');o.value=String(i);o.textContent='Page '+(i+1)+' / '+pages;p.append(o);}p.value=String(veQuizPage);p.addEventListener('change',e=>veQuizGoPage(Number(p.value)-veQuizPage,e.currentTarget));nav.append(p);}}list.append(nav);
       typesetMath(list);
     }
 
@@ -5647,13 +5647,13 @@ function veAnswersAgree(question,a,b) {
       const type=item.type||(isApplicableField(item.formula)?'FORMULA':'THEORY');
       veRestoreVaultEntry({view:type==='THEORY'?'KNOWLEDGE':'FORMULA',cat:item.cat,topic:veHandbookGroup(item),search:'',key});
     }
-    function veVaultView(view, returnFocus = false, preserveTrail = false) {
+    function veVaultView(view, returnFocus = false, preserveTrail = false, subject = 'ALL') {
       if(!preserveTrail){veVaultRelatedTrail.length=0;vePaintVaultBack();}
       const ticket=++veVaultViewTicket;
       globalThis.veResetVaultPractice?.();
       if(['FORMULA','THEORY','KNOWLEDGE','LABS'].includes(view)&&!globalThis.veVaultReady){
         const uid=currentAuthUser?.id;
-        globalThis.veEnsureVault().then(()=>{if(ticket===veVaultViewTicket&&uid===currentAuthUser?.id&&!document.getElementById('tab-vault').classList.contains('hidden'))veVaultView(view,returnFocus,preserveTrail);}).catch(()=>{if(ticket===veVaultViewTicket)showToast('Study guides could not load. Tap the tile to retry.');});return;
+        globalThis.veEnsureVault().then(()=>{if(ticket===veVaultViewTicket&&uid===currentAuthUser?.id&&!document.getElementById('tab-vault').classList.contains('hidden'))veVaultView(view,returnFocus,preserveTrail,subject);}).catch(()=>{if(ticket===veVaultViewTicket)showToast('Study guides could not load. Tap the tile to retry.');});return;
       }
       if(view==='LABS'&&veCanUsePrivateFormulas()&&!veLabsFormulaItems.size){veLoadLabsFormulas().catch(()=>{});}
 
@@ -5713,7 +5713,7 @@ function veAnswersAgree(question,a,b) {
       } else {
         document.getElementById('vault-search').value = '';
         document.getElementById('vault-topic').value = '';
-        setVaultCategory('ALL',false);
+        setVaultCategory(['ALL','EE','ESAS','MATH'].includes(subject)?subject:'ALL',false);
         setVaultType(activeVaultScope==='knowledge'?'THEORY':'FORMULA',false);
         filterVault();
       }

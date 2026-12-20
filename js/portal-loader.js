@@ -26,9 +26,9 @@
       loadScript('/js/scan-access.js?v=retired-1'),
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
-    await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
-    await loadScript('/js/app.js?v=student-redesign-1');
-    loadScript('/js/study-dashboard.js?v=1').catch(error=>console.warn('Study dashboard unavailable:',error.message));
+    await loadScript('/js/secure-quiz.js?v=student-complete-1');
+    await loadScript('/js/app.js?v=student-complete-1');
+    loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=2')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=2').catch(error=>console.warn('Vault links unavailable:',error.message));
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
@@ -37,7 +37,7 @@
       const ensureAnalytics=()=>{
         if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
         loadingAnalytics=true;
-        Promise.all([loadScript('/js/analytics-panel.js?v=2'),loadScript('/js/analytics-vault.js?v=2')])
+        Promise.all([loadScript('/js/analytics-panel.js?v=3'),loadScript('/js/analytics-vault.js?v=2')])
           .then(()=>{analyticsLoaded=true;observer.disconnect();})
           .catch(error=>console.warn('Analytics module unavailable:',error.message))
           .finally(()=>{loadingAnalytics=false;});
@@ -50,7 +50,7 @@
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],
-      ['/js/board-pilot.js?v=analytics-review-1',()=>globalThis.veShowBoardPilot?.()],
+      ['/js/board-pilot.js?v=analytics-review-2',()=>globalThis.veShowBoardPilot?.()],
       ['/js/mock-monitor.js?v=owner-mock-1',()=>globalThis.veRefreshMockMonitor?.()]
     ])loadScript(src).then(ready).catch(error=>console.warn('Optional section unavailable:',error.message));
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});updateExerciseProgressUI(u);if(!document.getElementById('tab-quiz')?.classList.contains('hidden'))renderExerciseQuestions(u);}},30000);

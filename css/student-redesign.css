@@ -40,3 +40,21 @@
 #tab-vault #vault-list .ve-top-shortcut{background:linear-gradient(120deg,#303021,#1b2b3c);border-color:#a78839}
 @media(min-width:760px){#exercise-level-gate .ve-quiz-subject-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#exercise-level-gate .gate-subj-card{min-height:155px;padding:15px!important;justify-content:flex-start}#exercise-level-gate .ve-quiz-subject-icon{position:static;transform:none;margin-bottom:6px}#exercise-level-gate .gate-subj-card>div{flex-wrap:wrap;gap:5px}#tab-vault #ve-vault-menu .ve-vault-learn .ve-hub-grid>button{min-height:174px}}
 @media(max-width:360px){#tab-vault #ve-vault-menu .ve-vault-learn .ve-hub-grid{grid-template-columns:1fr}#exercise-level-gate .gate-subj-card>div{flex-wrap:wrap}}
+/* Direct subject selection within the same library, not another destination. */
+#tab-vault .ve-vault-subject-picker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:14px;color:#b5c8dc}
+#tab-vault .ve-vault-subject-picker select,#tab-quiz .ve-quiz-page-select{min-width:0;min-height:44px;border:1px solid #44627d;border-radius:10px;background:#10253b;color:#e8f0f8;padding:8px 10px;font-size:14px}
+#tab-vault .ve-vault-subject-picker select{max-width:65%;flex:1}
+#tab-vault .ve-illustration{padding:12px 14px;border:1px solid #385c65;border-radius:12px;background:#102a3a}
+#tab-vault .ve-illustration summary{color:#83e4c1;min-height:36px;line-height:1.5}
+#tab-vault .ve-illustration-note{font-size:13px;color:#bfceda;line-height:1.5;margin:8px 0}
+#tab-vault .ve-illustration-graphic{display:block;width:100%;max-width:480px;height:auto;margin:10px auto;background:#0b1b2b;border:1px solid #2a485e;border-radius:10px}
+#tab-vault .ve-illustration .ve-ohm-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#tab-vault .ve-illustration-results{color:#8ce8c6;font-weight:650;line-height:1.6;overflow-wrap:anywhere}
+#tab-vault .ve-illustration-reset{min-height:44px;border:1px solid #406078;border-radius:8px;padding:8px 12px;margin-top:8px;color:#cfe3f2}
+#tab-quiz .ve-quiz-page-select{width:100%;text-align:center;font-variant-numeric:tabular-nums}
+#tab-quiz .ve-quiz-page-status{font-size:14px;color:#b6c8dc;font-weight:600;padding:9px 12px;border-left:3px solid #75c6e5;background:#142a40;border-radius:6px}
+#tab-quiz #exercise-questions-list>article{border-color:#39516b;background:linear-gradient(140deg,#142b42,#112238);padding:clamp(13px,2vw,23px)}
+#tab-quiz #exercise-questions-list>article>div[id^="exercise-choices-"] button{min-height:48px}
+#tab-analytics .vea-milestones{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#tab-analytics .vea-milestones span{padding:6px 9px;border:1px solid #3b685b;border-radius:8px;color:#a3e6ca;font-size:12px;line-height:1.4}
+@media(max-width:360px){#tab-vault .ve-illustration .ve-ohm-fields{grid-template-columns:1fr}}

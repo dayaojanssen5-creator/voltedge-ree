@@ -72,11 +72,24 @@ window.veOpenAnalyticsMockReview=async function(attemptId){
     add(dlg,'p',score+' of '+total+' correct · Read only','text-sm text-slate-200');
     const outcomes=Array.isArray(data.review)?data.review.filter(x=>Number.isInteger(x?.number)&&['correct','incorrect','blank'].includes(x.outcome)):[];
     if(outcomes.length){
-      const group=add(dlg,'details','','border-t border-[#1E3A5F] mt-2 pt-2');
-      add(group,'summary','Question-by-question status','text-sm font-semibold cursor-pointer text-sky-300');
+      const group=add(dlg,'section','','vea-mock-history-pages');
+      add(group,'h4','Finished questions','text-sm font-semibold text-sky-300');
+      add(group,'p','Recorded outcome by question. Mock question text and choices are not returned by the current review service.','vea-sub');
       const list=add(group,'ol','','space-y-1');
-      const labels={correct:'Correct',incorrect:'Incorrect',blank:'Blank'};
-      for(const q of outcomes)add(list,'li',q.number+'. '+[subjectLabel[q.subject],typeof q.topic==='string'?q.topic:'',labels[q.outcome]].filter(Boolean).join(' · '),'text-sm text-slate-300');
+      const nav=add(group,'div','','vea-review-nav');
+      const prev=add(nav,'button','Previous','ve-analytics-action'),position=add(nav,'span','','text-sm text-slate-300'),next=add(nav,'button','Next','ve-analytics-action');
+      prev.type=next.type='button';
+      const labels={correct:'Correct',incorrect:'Incorrect',blank:'Blank'},pages=Math.ceil(outcomes.length/5);
+      let page=0;
+      const paint=()=>{
+        if(!valid())return;
+        list.replaceChildren();
+        for(const q of outcomes.slice(page*5,page*5+5))add(list,'li',q.number+'. '+[subjectLabel[q.subject],typeof q.topic==='string'?q.topic:'',labels[q.outcome]].filter(Boolean).join(' · '),q.outcome==='correct'?'vea-correct':q.outcome==='incorrect'?'vea-incorrect':'vea-sub');
+        position.textContent='Page '+(page+1)+' / '+pages;prev.disabled=page===0;next.disabled=page===pages-1;
+      };
+      prev.onclick=()=>{if(page>0){page--;paint();}};
+      next.onclick=()=>{if(page<pages-1){page++;paint();}};
+      paint();
     }
     if(!dlg.open)dlg.showModal();
     return true;

@@ -45,15 +45,7 @@ globalThis.veDecorateStudyEntry=(item,card,focus)=>{
  });
  function paint(){const saved=load().bookmarks.includes(key);b.textContent=saved?'★ Bookmarked':'☆ Bookmark';b.setAttribute('aria-pressed',String(saved));}
  paint();card.querySelector('h4')?.after(b);
- // A single deterministic, interactive example; existing diagrams elsewhere remain unchanged.
- if(/^ohm.s law and basic dc power$/i.test(item.title)){
-  const d=el('details',null,'ve-ohm-demo');d.append(el('summary','Explore Ohm’s law'));
-  const fields=el('div',null,'ve-ohm-fields');
-  const field=(name,initial,min,max,step)=>{const l=el('label',name),input=el('input');input.type='number';input.value=initial;input.min=min;input.max=max;input.step=step;l.append(input);fields.append(l);return input;};
-  const v=field('Voltage (V)',24,0,1000,0.1),r=field('Resistance (Ω)',6,0.1,100000,0.1),result=el('p');result.setAttribute('aria-live','polite');
-  const paintDemo=()=>{const volts=v.valueAsNumber,ohms=r.valueAsNumber;result.textContent=v.validity.valid&&r.validity.valid&&Number.isFinite(volts)&&Number.isFinite(ohms)&&ohms>0?'Current = '+Number((volts/ohms).toPrecision(5))+' A · Power = '+Number((volts*volts/ohms).toPrecision(5))+' W':'Enter valid voltage and positive resistance.';};
-  v.addEventListener('input',paintDemo);r.addEventListener('input',paintDemo);paintDemo();d.append(fields,result);card.append(d);
- }
+ globalThis.veVaultIllustrations?.attach(item,card);
 };
 let searchTicket=0;
 $('ve-vault-global-search')?.addEventListener('submit',async event=>{
