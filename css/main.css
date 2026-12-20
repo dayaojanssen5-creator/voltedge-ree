@@ -1121,3 +1121,22 @@ body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",san
 @media(max-width:380px) {
   #tab-vault .ve-projectile-methods > div {grid-template-columns:minmax(0,1fr);gap:1px}
 }
+
+/* White study sheets must use dark ink, even when they also carry dark-card copy styles.
+   MathJax SVG uses currentColor, so this covers prose and rendered equations. */
+.math-sheet-box.ve-study-copy,
+#tab-vault #worked-solutions-list .math-sheet-box.ve-study-copy {
+  color:#121d32;
+}
+.math-sheet-box.ve-study-copy :is(.ve-solution-line,.ve-standalone-equation,.ve-study-math,.ve-study-step-caption,math,mjx-container) {
+  color:inherit;
+}
+#tab-vault #worked-solutions-list .math-sheet-box.ve-study-copy {
+  font-size:var(--ve-vault-body,16px)!important;
+  line-height:1.6;
+  overflow-x:auto;
+}
+#tab-vault #worked-solutions-list .math-sheet-box.ve-study-copy .ve-standalone-equation,
+#tab-vault #worked-solutions-list .math-sheet-box.ve-study-copy mjx-container[display="true"] {
+  max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;
+}
