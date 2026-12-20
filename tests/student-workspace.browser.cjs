@@ -89,7 +89,7 @@ const root=path.resolve(__dirname,'..');
   await page.setViewportSize({width,height:900});
   assert.equal(await page.locator('#tab-home').evaluate(x=>x.scrollWidth<=x.clientWidth+2),true,'overflow at '+width);
   const geometry=await page.locator('#tab-home').evaluate(el=>{
-   const names=['ve-review','ve-countdown','ve-dashboard-stats','ve-goal','ve-recommended','ve-ready','ve-weekly','ve-announcements'];
+   const names=['ve-countdown','ve-review','ve-goal','ve-recommended','ve-ready','ve-weekly','ve-announcements'];
    const cards=names.map(name=>{const node=el.querySelector(':scope > .'+name),rect=node.getBoundingClientRect();return {name,x:rect.x,y:rect.y,w:rect.width,h:rect.height};});
    return {cards,unexpected:[...el.children].filter(x=>getComputedStyle(x).display!=='none'&&!names.some(n=>x.classList.contains(n))).length};
   });
@@ -98,12 +98,14 @@ const root=path.resolve(__dirname,'..');
   assert(cards.every(c=>c.w>0&&c.h>0),'missing visible Home card at '+width);
   const near=(a,b)=>Math.abs(a-b)<=2;
   if(width>=900){
-    assert(near(cards[0].y,cards[1].y)&&cards[0].w>cards[1].w,'hero layout');
-    assert(near(cards[2].y,cards[3].y)&&near(cards[3].y,cards[5].y),'metric and readiness row');
-    assert(cards[4].y>cards[2].y+cards[2].h&&near(cards[4].y+cards[4].h,cards[5].y+cards[5].h),'readiness spans recommendation');
-    assert(near(cards[6].y,cards[7].y)&&cards[6].y>cards[5].y+cards[5].h,'bottom row');
+    assert(cards[0].y+cards[0].h<cards[1].y,'countdown first');
+    assert(near(cards[1].y,cards[2].y)&&cards[1].w>cards[2].w,'review and plan');
+    assert(near(cards[3].y,cards[4].y),'review priorities and readiness');
+    assert(near(cards[5].y,cards[6].y),'bottom row');
+    const shared=await page.locator('.ve-countdown').evaluate(el=>({clock:el.querySelector('.ve-home-clock').getBoundingClientRect().width,streak:el.querySelector('#ve-home-streak-card').getBoundingClientRect().width}));
+    assert(shared.clock>shared.streak*2,'countdown dominates streak');
   }
-  else for(let i=1;i<8;i++){assert(near(cards[i].x,cards[i-1].x));assert(cards[i].y>cards[i-1].y+cards[i-1].h);}
+  else for(let i=1;i<7;i++){assert(near(cards[i].x,cards[i-1].x));assert(cards[i].y>cards[i-1].y+cards[i-1].h);}
 
  }
  assert.deepEqual(errors,[]);

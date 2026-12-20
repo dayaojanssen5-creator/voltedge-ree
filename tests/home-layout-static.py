@@ -20,8 +20,8 @@ class Home(HTMLParser):
   if self.depth==0 and tag=='section':self.in_home=False;return
   self.depth-=1
 p=Home();p.feed(html)
-expected=['review','count','stats','goal','recommended','ready','weekly','announcements']
-mapping={'ve-review':'review','ve-countdown':'count','ve-dashboard-stats':'stats','ve-goal':'goal','ve-recommended':'recommended','ve-ready':'ready','ve-weekly':'weekly','ve-announcements':'announcements'}
+expected=['count','review','goal','recommended','ready','weekly','announcements']
+mapping={'ve-review':'review','ve-countdown':'count','ve-goal':'goal','ve-recommended':'recommended','ve-ready':'ready','ve-weekly':'weekly','ve-announcements':'announcements'}
 shown=[]
 for tag,a in p.children:
  if 'hidden' in a:
@@ -33,17 +33,20 @@ for tag,a in p.children:
 assert shown==expected,shown
 assert p.monitor==0
 assert html.count('data-ve-mock-monitor')==1
-layouts=re.findall(r'grid-template-areas:\s*((?:"[^"]+"\s*)+);',css)
+layouts=[x for x in re.findall(r'grid-template-areas:\s*((?:"[^"]+"\s*)+);',css) if 'announcements' in x]
 assert len(layouts)==2
 for idx,layout in enumerate(layouts):
  rows=re.findall(r'"([^"]+)"',layout)
  assert all(len(r.split())==(1 if idx==0 else 12) for r in rows)
  assert set(' '.join(rows).split())==set(expected)
  if idx==0: assert ' '.join(rows).split()==expected
- else: assert rows[0].split().count('review')==7 and rows[0].split().count('count')==5
+ else: assert rows[0].split().count('count')==12 and rows[1].split().count('review')==7
 for file in [root/'css/main.css',root/'css/student-workspace.css',root/'css/study-refinement.css',root/'index.html']:
  assert not re.search(r'#tab-home[^{}]*\{[^{}]*grid-template-areas:',file.read_text()),file
 assert len([a for a in p.links if '/css/home.css?' in a])==1
 assert html.index('/css/student-workspace.css?')<html.index('/css/home.css?')<html.index('</head>')
 assert not re.search(r'#tab-home:has\([^\n]*data-ve-mock-monitor',html+(root/'css/main.css').read_text()+css)
-print('PASS: single Home stylesheet, exactly eight visible cards in DOM and mobile/desktop grid order, no owner monitor in Home or competing Home layout.')
+assert html.index('ve-home-card ve-countdown') < html.index('id="ve-home-streak-card"') < html.index('ve-home-card ve-review')
+assert 'grid-template-columns:minmax(0,3fr) minmax(0,1fr)' in css
+assert html.count('id="ve-home-streak"')==1
+print('PASS: Home countdown and streak share the first card, seven visible cards in responsive order, existing IDs preserved.')
