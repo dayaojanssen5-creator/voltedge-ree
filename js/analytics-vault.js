@@ -40,6 +40,7 @@
   let request = 0, returnState = null;
   const byId = id => document.getElementById(id);
   const onAnalytics = () => !byId('tab-analytics')?.classList.contains('hidden') && !!byId('tab-analytics');
+  const onOrigin = origin => origin === 'home' ? !!byId('tab-home') && !byId('tab-home').classList.contains('hidden') : onAnalytics();
   const onVault = () => !byId('tab-vault')?.classList.contains('hidden') && !!byId('tab-vault');
   const userId = () => typeof getActiveUser === 'function' ? getActiveUser()?.id : undefined;
   function resolve(topic, subject, kind) {
@@ -75,9 +76,9 @@
       const state = returnState;
       if (!state || state.uid !== userId()) return;
       clear();
-      switchTab('analytics');
+      switchTab(state.origin);
       requestAnimationFrame(() => {
-        if (!onAnalytics() || state.uid !== userId()) return;
+        if (!onOrigin(state.origin) || state.uid !== userId()) return;
         if (state.source?.isConnected) state.source.focus({preventScroll:true});
         window.scrollTo({top:state.scroll,behavior:'instant'});
       });
@@ -96,17 +97,17 @@
   }).observe(vault,{attributes:true,attributeFilter:['class']});
   globalThis.veHasAnalyticsVault = (topic, subject, kind) =>
     globalThis.veVaultReady ? !!resolve(topic,subject,kind) : null;
-  globalThis.veOpenAnalyticsVault = async (topic,subject,kind) => {
+  globalThis.veOpenAnalyticsVault = async (topic,subject,kind,origin='analytics') => {
     const uid=userId();
-    if(!uid || !onAnalytics() || typeof globalThis.veEnsureVault !== 'function') return false;
+    if(!['home','analytics'].includes(origin)||!uid || !onOrigin(origin) || typeof globalThis.veEnsureVault !== 'function') return false;
     const ticket=++request;
     const source=document.activeElement, scroll=window.scrollY||0;
     try {await globalThis.veEnsureVault();}
-    catch {if(ticket===request&&uid===userId()&&onAnalytics())showToast('Vault could not load. Please try again.');return false;}
-    if(ticket!==request||uid!==userId()||!onAnalytics())return false;
+    catch {if(ticket===request&&uid===userId()&&onOrigin(origin))showToast('Vault could not load. Please try again.');return false;}
+    if(ticket!==request||uid!==userId()||!onOrigin(origin))return false;
     const entry=resolve(topic,subject,kind);
     if(!entry){noMatch();return false;}
-    returnState={uid,source,scroll};
+    returnState={uid,source,scroll,origin};
     switchTab('vault');
     if(!onVault()){clear();return false;}
     veRestoreVaultEntry({
@@ -114,7 +115,7 @@
       topic:veHandbookGroup(entry),key:veHandbookKey(entry),search:'',title:entry.title
     });
     const b=backButton();
-    if(b)b.hidden=false;
+    if(b){b.textContent='← Back to '+(origin==='home'?'Home':'Analytics');b.hidden=false;}
     return true;
   };
 })();

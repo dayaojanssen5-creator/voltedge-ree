@@ -1,0 +1,51 @@
+/* Student-facing composition; legacy nodes remain for existing update handlers. */
+#tab-home .ve-workspace,#tab-home .ve-journey,#tab-home .ve-home-legacy-progress,#tab-home [data-ve-mock-monitor],#tab-home .ve-home-score{display:none!important}
+#tab-home .ve-dashboard-stats{display:block!important}
+#tab-home .ve-dashboard-stats>.ve-home-card:first-child{width:100%}
+#tab-home .ve-ready{display:flex!important;flex-direction:column;align-items:stretch}
+#tab-home .ve-ready>.ve-readiness-ring{align-self:center;margin:12px auto!important}
+#tab-home .ve-ready>.ve-home-action{align-self:center;min-height:44px}
+#tab-home .ve-announcements{grid-area:announcements}
+#tab-home .ve-weekly{grid-area:weekly}
+#tab-home .ve-recommended{grid-area:recommended}
+#tab-home .ve-home-card h3{color:#f1f5f9}
+#tab-home .ve-weekly .ve-resume{margin-top:12px}
+#main-app-shell #tab-home:not(.hidden){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"count" "stats" "goal" "review" "ready" "recommended" "weekly" "announcements"!important}
+@media(min-width:900px){
+ #main-app-shell #tab-home:not(.hidden){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-areas:"count ready" "stats goal" "review recommended" "weekly announcements"!important;align-items:stretch}
+}
+.ve-study-link{display:block;width:100%;min-height:44px;padding:9px 12px;text-align:left;color:#e2e8f0;border:1px solid #294563;background:#0a192f;border-radius:8px;margin-top:6px;overflow-wrap:anywhere;font-size:14px}
+.ve-study-link small{display:block;color:#94a3b8;font-size:11px;margin-top:4px}
+.ve-study-link:hover,.ve-study-link:focus-visible{border-color:#ffbd19}
+.ve-study-link[aria-pressed=true]{color:#ffbd19}
+.ve-profile-menu{position:relative;color:#cbd5e1}
+.ve-profile-menu summary{list-style:none;border:1px solid #294563;background:#112240;border-radius:10px;padding:10px;cursor:pointer;font-size:12px}
+.ve-profile-menu summary::-webkit-details-marker{display:none}
+.ve-profile-options{position:absolute;right:0;top:100%;z-index:75;background:#112240;border:1px solid #294563;border-radius:8px;min-width:120px;padding:6px}
+.ve-profile-options button{display:block;width:100%;min-height:44px;color:#fda4af}
+.ve-vault-discovery{padding:12px;border:1px solid #294563;border-radius:12px;background:#112240;min-width:0}
+#ve-vault-global-search{display:flex;gap:8px;margin:8px 0}
+#ve-vault-global-search input,.ve-ohm-fields input{width:100%;min-width:0;padding:10px;background:#0a192f;border:1px solid #294563;border-radius:8px;color:#e2e8f0;font-size:16px}
+#ve-vault-global-search button{color:#ffbd19;border:1px solid #7c6426;border-radius:8px;padding:0 12px;min-height:44px}
+.ve-vault-personal{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:14px 0}
+@media(min-width:700px){.ve-vault-personal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ve-vault-personal p,.ve-vault-discovery>p{color:#94a3b8;font-size:12px}
+.ve-ohm-demo{border:1px solid #294563;border-radius:10px;padding:10px;color:#e2e8f0}
+.ve-ohm-demo summary{cursor:pointer;color:#ffbd19;font-weight:600;padding:4px}
+.ve-ohm-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.ve-ohm-fields label{font-size:12px}
+.vea-encouragement{border-color:#315b52!important}
+.vea-readonly-question{margin:12px 0;padding:12px;border:1px solid #294563;border-radius:8px;overflow-wrap:anywhere}
+.vea-readonly-question h4{margin-bottom:10px}
+.vea-readonly-question p{padding:5px 0;white-space:pre-wrap}
+.vea-correct{color:#6ee7b7;font-weight:600}
+.vea-incorrect{color:#fda4af}
+.vea-review-nav{display:flex;justify-content:space-between;gap:8px}
+.vea-review-nav button{min-height:44px;padding:5px 12px;border:1px solid #294563;border-radius:8px}
+.vea-review-nav button:disabled{opacity:.4}
+#main-app-shell #tab-home>[data-ve-mock-monitor]{display:none!important}
+#tab-home>.ve-countdown{grid-area:count}
+#tab-home>.ve-dashboard-stats{grid-area:stats}
+#tab-home>.ve-goal{grid-area:goal}
+#tab-home>.ve-review{grid-area:review}
+#tab-home>.ve-ready{grid-area:ready}

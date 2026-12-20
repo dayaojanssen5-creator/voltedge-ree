@@ -5339,6 +5339,7 @@ function veAnswersAgree(question,a,b) {
           ${veVaultRelatedHtml(item)}
           ${veCompactFormulaReference(item)}
         `;
+        globalThis.veDecorateStudyEntry?.(item,card,focus);
         batch.appendChild(card);
       });
       list.appendChild(batch);

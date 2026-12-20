@@ -151,7 +151,7 @@ function priorities(rows){
   const ul=node('ul'),showAll=pref.expanded.has(kind);
   for(const r of showAll?selected:selected.slice(0,5)){
    const li=node('li'),b=button(null,()=>openVault(r.topic,r.subject,r.kind,b,status),'vea-priority-button');
-   b.append(node('span','',r.topic),node('small','',number(r.wrong)+' wrong'));li.append(b);ul.append(li);
+   b.append(node('span','',r.topic),node('small','',(subjects[r.subject]||r.subject)+' ›'));li.append(b);ul.append(li);
   }
   if(!selected.length)pane.append(node('p','vea-sub','No topics to review.'));
   else pane.append(ul);
@@ -183,7 +183,7 @@ function historyCard(data){
  if(!rows.length)d.append(node('p','vea-sub','No completed attempts in this date range.'));
  if(pref.historyCount<rows.length)d.append(button('Show more results',()=>{pref.historyCount+=10;replaceKeepingFocus(d,historyCard(data),'summary');},'vea-action'));
  if(number(data.finishedCount)>data.attempts.length)d.append(node('p','vea-sub','Showing recent completed attempts.'));
- d.append(button(mode==='mock'?'Open Mock Exam':'Open Regular Quiz',()=>{if(typeof switchTab==='function')switchTab(mode);},'vea-action'));return d;
+ return d;
 }
 function showResult(item,detail){
  const dialog=node('dialog','vea-result-dialog'),head=node('div','vea-result-head');
@@ -191,12 +191,48 @@ function showResult(item,detail){
  head.append(title,button('Close',()=>dialog.close()));
  dialog.append(head,node('p','vea-sub',stamp(item.date,'medium')||'Completed attempt'),node('p','vea-result-score',pct(accuracy(number(item.correct),number(item.total)))),node('p','vea-sub',number(item.correct)+' / '+number(item.total)+' correct'));
  if(detail)dialog.append(node('p','vea-sub',detail));
+ if(mode==='quiz'&&typeof item.id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.id)){
+  const host=node('div','vea-finished-questions');
+  dialog.append(button('View finished questions',()=>openQuizReview(dialog,item,host,1),'vea-action'),host);
+ }
  if(mode==='mock'&&typeof item.id==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(item.id)&&typeof window.veOpenAnalyticsMockReview==='function'){
   dialog.append(button('Open full Mock Exam review',()=>{
    dialog.close();Promise.resolve(window.veOpenAnalyticsMockReview(item.id)).then(ok=>{if(!ok&&isVisible()&&typeof showToast==='function')showToast('Could not open that Mock Exam review. Please try again.');}).catch(()=>{});
   },'vea-action'));
  }
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});root.append(dialog);dialog.showModal();
+}
+function encouragement(data){
+ const box=card('Progress check','vea-encouragement'),a=data.attempts[0],b=data.attempts[1];
+ const current=a?accuracy(number(a.correct),number(a.total)):null;
+ const previous=b?accuracy(number(b.correct),number(b.total)):null;
+ const comparable=a&&b&&(mode==='mock'||(a.subject===b.subject&&a.type===b.type));
+ const delta=comparable&&current!==null&&previous!==null?Math.round((current-previous)*10)/10:null;
+ const message=delta>0?'Your latest comparable result is up '+delta+' percentage points. Keep building on it.':current===100?'Excellent work — you answered every question correctly in your latest completed set.':a?'Every completed attempt helps you identify what to study next.':'Start with one completed attempt. Progress comes through consistent practice.';
+ box.append(node('p','vea-sub',message));return box;
+}
+async function openQuizReview(dialog,item,host,page){
+ const ticket=String(Date.now())+Math.random();host.dataset.ticket=ticket;
+ const active=()=>dialog.isConnected&&dialog.open&&isVisible()&&mode==='quiz'&&host.dataset.ticket===ticket;
+ host.replaceChildren(node('p','vea-sub','Loading finished questions…'));
+ try{
+  const auth=getAuth(),session=(await auth.getSession())?.data?.session;
+  if(!session?.access_token||session.user.id!==identity||!active())return;
+  const res=await fetch('/api/quiz',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'page',attempt:item.id,page}),signal:AbortSignal.timeout(18000)});
+  if(!res.ok)throw Error('review unavailable');
+  const deck=await res.json();
+  if(!active()||(await auth.getSession())?.data?.session?.user?.id!==session.user.id||!active())return;
+  if(deck.completed!==true||deck.attempt!==item.id||deck.page!==page||!Array.isArray(deck.items)||deck.items.length!==5||deck.items.some(q=>!Array.isArray(q.choices)||q.choices.length!==4||!q.choices.every(c=>typeof c==='string')||typeof q.prompt!=='string'||!Number.isInteger(q.correctIndex)||q.correctIndex<0||q.correctIndex>3||!Number.isInteger(q.selected)||q.selected<0||q.selected>3))throw Error('invalid completed page');
+  host.replaceChildren(node('h4','','Finished questions · Page '+page+' of 10'));
+  for(const q of deck.items){
+   const section=node('section','vea-readonly-question');section.append(node('h4','',q.position+'. '+q.prompt));
+   q.choices.forEach((c,i)=>section.append(node('p',i===q.correctIndex?'vea-correct':i===q.selected?'vea-incorrect':'vea-sub',String.fromCharCode(65+i)+'. '+c+(i===q.correctIndex?' · Correct answer':'')+(i===q.selected?' · Your answer':''))));
+   if(typeof q.explanation?.solution==='string')section.append(node('p','vea-sub',q.explanation.solution));
+   host.append(section);
+  }
+  const nav=node('div','vea-review-nav'),prev=button('Previous',()=>openQuizReview(dialog,item,host,page-1)),next=button('Next',()=>openQuizReview(dialog,item,host,page+1));prev.disabled=page===1;next.disabled=page===10;nav.append(prev,next);host.append(nav);
+  if(typeof typesetMath==='function')typesetMath(host);
+ }catch{if(active())host.replaceChildren(node('p','vea-sub','Finished questions could not be loaded.'),button('Try again',()=>openQuizReview(dialog,item,host,page)));}
 }
 function normalized(data){
  const validRows=rows=>Array.isArray(rows)?rows.filter(r=>r&&typeof r==='object'):[];
@@ -214,8 +250,8 @@ function render(){
  }
  const rows=mode==='mock'&&Array.isArray(result.latestGroups)?result.latestGroups:result.groups;
  const top=node('div','vea-grid'),lower=node('div','vea-grid'),left=node('div','vea-left');
- top.append(scoreCard(result),strengths(rows));left.append(subjectCard(rows),chart(result));lower.append(left,topicStrengths(rows));
- root.append(top,lower,priorities(result.priorities),historyCard(result));
+ top.append(scoreCard(result),strengths(rows));lower.append(subjectCard(rows),chart(result));
+ root.append(top,encouragement(result),lower,priorities(result.priorities),historyCard(result));
 }
 const getAuth=()=>typeof supabaseClient!=='undefined'?supabaseClient?.auth:null;
 async function refresh(){
