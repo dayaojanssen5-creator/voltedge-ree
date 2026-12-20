@@ -4552,12 +4552,566 @@ function veAnswersAgree(question,a,b) {
       if(item.cat==='MATH'&&t==='calculus'&&/integr|antiderivative|substitution|partial fractions|area between|volumes/.test(n))return 'Calculus 2 — Integral';
       return (VE_HANDBOOK_GROUPS[item.cat]||[]).find(g=>g.some(x=>x.toLowerCase()===t))?.[0]||veVaultTopic(item);
     }
-    const VE_HANDBOOK_STARTERS=["ohm's law and basic dc power","conductor resistance and temperature","series and parallel resistance","voltage divider (unloaded)","current divider (two parallel resistors)","kirchhoff's current and voltage laws","delta-wye & wye-delta impedance transform","millman's theorem (parallel voltage-source branches)","thevenin and norton source equivalence","maximum power transfer theorem (ac & dc)","waveform rms and average","complex ac power","series rlc resonance & quality factor","balanced three-phase power (line values)","two-wattmeter method (power & angle)","exponent, radical and logarithm laws","factoring and inequality rules","quadratic formula & discriminant","right triangle and fundamental trigonometric identities","derivatives of common functions & chain rule","differentiation product and quotient rules","critical points, extrema and inflection points","l'hôpital's rule for indeterminate limits","radius of curvature of a graph","gradient and directional derivative","basic antiderivatives and u-substitution","standard integration formulas & integration by parts","trigonometric substitution and partial fractions","area between curves and average function value","volumes of revolution: disk, washer and shell","improper integrals","work, kinetic energy & impulse-momentum","linear spring energy","projectile motion (range & max height)","circular motion and frictionless banking","first-order linear differential equation","second-order homogeneous linear ode (constant coeff.)"];
+    // Shared Vault sequence: foundations, prerequisites, then applications.
+    const VE_HANDBOOK_LEARNING_ORDER={
+  "EE": {
+    "Electric Circuits 1": {
+      "FORMULA": [
+        "Ohm's law and basic DC power",
+        "Conductor resistance and temperature",
+        "Joule heating and electrolysis",
+        "Series and parallel resistance",
+        "Kirchhoff's current and voltage laws",
+        "Voltage divider (unloaded)",
+        "Current divider (two parallel resistors)",
+        "Delta-Wye & Wye-Delta Impedance Transform",
+        "Millman's theorem (parallel voltage-source branches)",
+        "Thevenin and Norton source equivalence",
+        "Maximum Power Transfer Theorem (AC & DC)",
+        "Energy Stored in Inductor & Capacitor"
+      ],
+      "THEORY": [
+        "Kirchhoff current law",
+        "Kirchhoff voltage law",
+        "Source models and superposition",
+        "Thevenin equivalent",
+        "Blondel theorem"
+      ]
+    },
+    "Electric Circuits 2": {
+      "FORMULA": [
+        "RC & RL First-Order Transient Response",
+        "Series RLC transient damping",
+        "Waveform RMS and average",
+        "Complex AC power",
+        "Power Factor Correction Capacitor kVAR",
+        "Series RLC Resonance & Quality Factor",
+        "Parallel resonance quality factor",
+        "Harmonic RMS and real power"
+      ],
+      "THEORY": [
+        "Transient continuity",
+        "Power factor",
+        "AC resonance",
+        "Harmonic sequences"
+      ]
+    },
+    "Electric Circuits 3": {
+      "FORMULA": [
+        "Balanced Three-Phase Power (Line Values)",
+        "Two-Wattmeter Method (Power & Angle)"
+      ]
+    },
+    "Electromagnetics": {
+      "FORMULA": [
+        "Coulomb force and electric potential",
+        "Gauss law and electric field",
+        "Potential gradient and Poisson equation",
+        "Capacitance geometry",
+        "Layered dielectric capacitor",
+        "Capacitor combinations and pressure",
+        "Magnetic flux and flux density",
+        "Magnetic field of wire, coil and solenoid",
+        "Toroid and parallel conductor force",
+        "Magnetic force and coil torque",
+        "Magnetic Circuit Ohm's Law & Reluctance",
+        "Faraday induction and motional EMF",
+        "Mutual and coupled inductance",
+        "Maxwell field equations",
+        "Wave propagation and skin depth"
+      ],
+      "THEORY": [
+        "Field and potential distinctions",
+        "Magnetic material and energy",
+        "Lenz law and magnetic polarity"
+      ]
+    },
+    "Electrical Machines 1": {
+      "FORMULA": [
+        "Transformer EMF Equation & Turns Ratio",
+        "Hysteresis and eddy current loss scaling",
+        "Transformer short-circuit test (single phase)",
+        "Transformer Voltage Regulation & Efficiency",
+        "Autotransformer Rating Advantage",
+        "Open-delta transformer bank capacity",
+        "Armature winding paths and current",
+        "DC Generator EMF & Motor Back-EMF",
+        "DC motor speed and torque",
+        "DC motor starting resistance"
+      ],
+      "THEORY": [
+        "Operating principle",
+        "Ideal transformer",
+        "Conductor cross-section",
+        "No-load current",
+        "Core lamination",
+        "Open-circuit test",
+        "Short-circuit test",
+        "Maximum efficiency",
+        "Autotransformer",
+        "Parallel operation",
+        "Wye-wye harmonics",
+        "Breather",
+        "Buchholz relay",
+        "Commutator",
+        "Simplex lap winding",
+        "Generator polarity",
+        "Armature torque",
+        "Interpoles",
+        "Long and short shunt compound connections",
+        "Motor and generator power balance",
+        "Maximum efficiency assumptions",
+        "Shunt motor field weakening",
+        "Series motor reversal",
+        "Series motor load"
+      ]
+    },
+    "Electrical Machines 2": {
+      "FORMULA": [
+        "Synchronous Speed & Induction Motor Slip",
+        "Blocked-rotor equivalent impedance",
+        "Induction Motor Power Flow & Torque",
+        "Wye-delta starting ratios",
+        "Alternator winding factors and generated EMF",
+        "Synchronous impedance test",
+        "Synchronous Generator Real & Reactive Power"
+      ],
+      "THEORY": [
+        "Squirrel-cage rotor",
+        "Synchronous speed limit",
+        "Starting slip",
+        "Rotor frequency",
+        "Low-slip torque",
+        "Maximum torque",
+        "Wound rotor starting",
+        "Double-cage rotor",
+        "Part-winding starting",
+        "No-load and blocked-rotor tests",
+        "Single-phase starting",
+        "Single-phase motor categories",
+        "Crawling and cogging",
+        "Synchronous speed",
+        "Electrical angle",
+        "Alternator rotor construction",
+        "Over-excitation",
+        "Synchronous condenser",
+        "Synchronization",
+        "Damper winding",
+        "Hunting",
+        "Pull-in torque",
+        "Pull-out torque",
+        "Hydrogen cooling"
+      ]
+    },
+    "Power Plant and Substation Engineering": {
+      "FORMULA": [
+        "Capacity, utilization and plant use factors",
+        "Load Factor, Demand Factor & Diversity Factor",
+        "Hydroelectric power",
+        "Thermal efficiency and heat rate",
+        "Boiler horsepower and evaporation equivalent",
+        "Two-part and three-part tariffs",
+        "Economic Dispatch (Equal Incremental Cost)"
+      ],
+      "THEORY": [
+        "Generation and turbine types",
+        "Rankine and Carnot cycles",
+        "Plant dispatch and reserves",
+        "Kelvin economic conductor principle",
+        "Bus configurations",
+        "Switchgear and instrument transformers"
+      ]
+    },
+    "Power Systems and Distribution": {
+      "FORMULA": [
+        "Per-Unit Impedance Base Conversion",
+        "Three-phase distribution transformer rated current",
+        "Geometric Mean Radius (GMR) & GMD",
+        "Bundled conductor equivalent GMR",
+        "Line inductance and reactance",
+        "Transmission Line Capacitance to Neutral",
+        "Skin Effect & DC-to-AC Resistance Ratio",
+        "Transmission Line ABCD Parameters",
+        "Transmission voltage regulation and efficiency",
+        "Surge Impedance & SIL (Surge Impedance Loading)",
+        "Level-support sag and tension",
+        "Exact catenary sag and length",
+        "Underground cable insulation and capacitance",
+        "Travelling wave reflection",
+        "Symmetrical Three-Phase Fault Current",
+        "Symmetrical Components Operator \"a\"",
+        "Line-to-Line Fault Current (Symmetrical)",
+        "Single Line-to-Ground (SLG) Fault Current"
+      ],
+      "THEORY": [
+        "Transmission line model selection",
+        "Skin effect",
+        "Transposition",
+        "Bundled conductors",
+        "Ferranti effect",
+        "Corona",
+        "Surge termination",
+        "Distribution arrangements",
+        "Open delta",
+        "Differential protection",
+        "Distance relay"
+      ]
+    },
+    "Electrical Apparatus and Devices": {
+      "FORMULA": [
+        "Circuit breaker three-phase apparent interrupting power"
+      ]
+    },
+    "Electric Instruments": {
+      "FORMULA": [
+        "Measurement error and percentage error",
+        "Current transformer ratio (ideal)"
+      ]
+    },
+    "Electrical System and Illumination Design": {
+      "FORMULA": [
+        "Grouped demand and current",
+        "Corrected conductor ampacity",
+        "Luminous flux and solid angle",
+        "Luminous efficacy",
+        "Illuminance and unit conversion",
+        "Illumination: Inverse Square & Cosine Law",
+        "Vertical surface illuminance",
+        "Lamp displacement for changed illumination",
+        "Equal illuminance between two sources",
+        "Cavity ratio and mounting height",
+        "Spacing and maintenance factors",
+        "Lumen Method (Indoor Lighting Design)",
+        "Floodlighting lumen estimate"
+      ],
+      "THEORY": [
+        "Load calculation conventions",
+        "Grounding and bonding distinctions",
+        "Fluorescent and incandescent lamps",
+        "Lighting design methods",
+        "General and task lighting"
+      ]
+    },
+    "Electronics and Industrial Electronics": {
+      "FORMULA": [
+        "Ideal full-wave bridge rectifier average voltage",
+        "Ideal buck converter duty ratio",
+        "AM modulation index and sidebands"
+      ]
+    },
+    "Feedback Control Systems": {
+      "FORMULA": [
+        "Negative-feedback closed-loop gain",
+        "Second-order damping ratio and natural frequency"
+      ]
+    },
+    "Research Methods": {
+      "FORMULA": [
+        "Relative experimental discrepancy"
+      ]
+    }
+  },
+  "ESAS": {
+    "Engineering Mechanics": {
+      "FORMULA": [
+        "Projectile Motion (Range & Max Height)",
+        "Circular motion and frictionless banking",
+        "Work, Kinetic Energy & Impulse-Momentum",
+        "Linear spring energy"
+      ],
+      "THEORY": [
+        "Newton’s second law",
+        "Static equilibrium",
+        "Work and energy",
+        "Momentum"
+      ]
+    },
+    "Fundamentals of Deformable Bodies": {
+      "FORMULA": [
+        "Strength of Materials: Axial Stress, Strain & Hooke's Law",
+        "Young's modulus in linear elasticity",
+        "Thermal expansion and constrained stress",
+        "Torsion in Circular Shafts & Beam Bending Stress",
+        "Maximum transverse shear stress in solid beams"
+      ],
+      "THEORY": [
+        "Ductility",
+        "Fatigue"
+      ]
+    },
+    "Fluid Mechanics": {
+      "FORMULA": [
+        "Buoyant force and floating fraction",
+        "Fluid Mechanics: Continuity & Bernoulli Equation",
+        "Darcy-Weisbach Pipe Head Loss & Reynolds Number"
+      ],
+      "THEORY": [
+        "Continuity",
+        "Bernoulli principle"
+      ]
+    },
+    "Basic Thermodynamics": {
+      "FORMULA": [
+        "Ideal Gas Law & First Law of Thermodynamics",
+        "Polytropic, Isothermal & Adiabatic Processes",
+        "Carnot Heat Engine & Refrigerator COP"
+      ],
+      "THEORY": [
+        "First law",
+        "Isothermal versus adiabatic",
+        "Second law",
+        "Carnot efficiency"
+      ]
+    },
+    "Engineering Economics": {
+      "FORMULA": [
+        "Compound Interest & Future/Present Worth",
+        "Uniform Series (Annuity) Present & Future Worth",
+        "Annuity due present and future worth",
+        "Perpetuity present worth",
+        "Capital recovery and sinking fund factors",
+        "Straight-Line & Declining Balance Depreciation",
+        "Break-Even Point (Engineering Economy)"
+      ],
+      "THEORY": [
+        "Present worth",
+        "Sunk cost",
+        "Break-even",
+        "Depreciation"
+      ]
+    },
+    "Physics and Materials Science": {
+      "FORMULA": [
+        "Thin lens equation and signed magnification"
+      ]
+    },
+    "Chemistry and Environmental Science": {
+      "FORMULA": [
+        "Chemistry: Molarity, Molality & Dilution",
+        "Battery charge and stored energy estimate",
+        "Solar cell conversion efficiency",
+        "Pollutant mass flow rate"
+      ],
+      "THEORY": [
+        "Oxidation and reduction"
+      ]
+    },
+    "Computer Fundamentals and Programming": {
+      "FORMULA": [
+        "Unsigned binary positional value",
+        "Clock period and instruction execution time",
+        "Ideal ADC quantization step"
+      ]
+    },
+    "Logic Circuits and Switching Theory": {
+      "FORMULA": [
+        "Boolean identities and De Morgan laws"
+      ]
+    },
+    "Electronic Communication and Electronics": {
+      "FORMULA": [
+        "BJT Transistor Bias & Current Gain",
+        "Operational Amplifier Gain (Inverting & Non-Inverting)",
+        "Shannon-Hartley Channel Capacity & Decibels"
+      ],
+      "THEORY": [
+        "Diode bias"
+      ]
+    },
+    "PEC, Safety and EE Laws": {
+      "FORMULA": [
+        "PEC Continuous vs. Non-Continuous Load Sizing",
+        "PEC Voltage Drop (Single-Phase & Three-Phase)",
+        "PEC Motor Branch Circuit Conductor & OCPD",
+        "Hermetic motor-compressor disconnect",
+        "Multiple motor feeder minimum ampacity",
+        "Multiple motor feeder non-time-delay fuse study method",
+        "Generator conductor minimum ampacity",
+        "Supervised transformer protection classroom case",
+        "Capacitor circuit conductor minimum ampacity",
+        "Solar photovoltaic conductor sizing study rule"
+      ],
+      "THEORY": [
+        "RA 7920",
+        "Signing and sealing",
+        "RA 8981 — PRC Modernization Act of 2000",
+        "PRBEE acronym",
+        "Board powers — administrative",
+        "Board powers — quasi-legislative",
+        "Board powers — quasi-judicial",
+        "Electrical system design — statutory definition",
+        "Certificate of specialty — RA 7920",
+        "Foreign reciprocity — RA 7920",
+        "RA 7920 final provisions versus penalty clause",
+        "Transmission lines — RA 11361 definition",
+        "Power line corridor — BEE and DOE",
+        "RA 10968 — Philippine Qualifications Framework Act",
+        "RA 7832 — Anti-electricity pilferage",
+        "RA 11361 — Anti-Obstruction of Power Lines Act",
+        "RA 11285 — Energy Efficiency and Conservation Act",
+        "PSALM Corporation",
+        "SPUG — missionary electrification",
+        "RA 11371 — Murang Kuryente Act",
+        "Supplier of Last Resort (SoLR)",
+        "Disciplinary grounds — RA 7920 Section 29",
+        "Isolation",
+        "Grounding versus bonding",
+        "Ampacity",
+        "Overcurrent protection",
+        "Ground-fault protection",
+        "Electrical Safety Month — Proclamation 193"
+      ]
+    },
+    "Technopreneurship and Project Management": {
+      "FORMULA": [
+        "Contribution margin and operating profit",
+        "PERT expected activity duration and variance",
+        "Critical path total float"
+      ]
+    }
+  },
+  "MATH": {
+    "Algebra and Complex Numbers": {
+      "FORMULA": [
+        "Exponent, Radical and Logarithm Laws",
+        "Factoring and Inequality Rules",
+        "Quadratic Formula & Discriminant",
+        "Arithmetic & Geometric Progressions (AP & GP)",
+        "Equal-distance average speed",
+        "Complex Number Polar & Rectangular Conversion",
+        "De Moivre's Theorem & Euler's Formula"
+      ],
+      "THEORY": [
+        "Logarithm domain",
+        "Extraneous roots",
+        "Geometric series"
+      ]
+    },
+    "Trigonometry": {
+      "FORMULA": [
+        "Right Triangle and Fundamental Trigonometric Identities",
+        "Law of Sines, Law of Cosines & Triangle Area",
+        "Sum and Difference Identities",
+        "Trigonometric Double-Angle & Half-Angle Identities"
+      ],
+      "THEORY": [
+        "Inverse trigonometric functions"
+      ]
+    },
+    "Analytic Geometry": {
+      "FORMULA": [
+        "Straight Lines and Slope",
+        "Distance Between Two Points & Point-to-Line",
+        "Conic Sections: Circle, Parabola, Ellipse & Hyperbola"
+      ]
+    },
+    "Calculus 1 — Differential": {
+      "FORMULA": [
+        "Derivatives of Common Functions & Chain Rule",
+        "Differentiation Product and Quotient Rules",
+        "L'Hôpital's Rule for Indeterminate Limits",
+        "Critical Points, Extrema and Inflection Points",
+        "Radius of curvature of a graph",
+        "Gradient and directional derivative",
+        "Divergence and curl of a vector field"
+      ],
+      "THEORY": [
+        "Continuity and differentiability",
+        "Rolle’s theorem",
+        "Stationary points",
+        "L’Hôpital’s rule"
+      ]
+    },
+    "Calculus 2 — Integral": {
+      "FORMULA": [
+        "Basic Antiderivatives and U-Substitution",
+        "Standard Integration Formulas & Integration by Parts",
+        "Trigonometric Substitution and Partial Fractions",
+        "Area Between Curves and Average Function Value",
+        "Volumes of Revolution: Disk, Washer and Shell",
+        "Improper Integrals"
+      ],
+      "THEORY": [
+        "Definite integral"
+      ]
+    },
+    "Differential Equations": {
+      "FORMULA": [
+        "First-Order Linear Differential Equation",
+        "Newton's law of cooling",
+        "Second-Order Homogeneous Linear ODE (Constant Coeff.)"
+      ],
+      "THEORY": [
+        "Order and degree",
+        "Homogeneous linear equation"
+      ]
+    },
+    "Engineering Mathematics for EE": {
+      "FORMULA": [
+        "Vector Dot Product & Cross Product",
+        "Matrices: 2×2 Determinant, Inverse & Cramer's Rule",
+        "Eigenvalues of a square matrix",
+        "Laplace Transform Table (Board Exam Essentials)"
+      ],
+      "THEORY": [
+        "Matrix rank",
+        "Eigenvalues",
+        "Laplace final value theorem",
+        "Fourier symmetry"
+      ]
+    },
+    "Probability, Statistics and Data Analysis": {
+      "FORMULA": [
+        "Quadratic mean (root mean square)",
+        "Conditional probability and multiplication rule",
+        "Permutations, Combinations & Binomial Probability",
+        "Multinomial distribution",
+        "Poisson distribution",
+        "Normal Distribution Z-Score & Sample Variance",
+        "Pearson correlation coefficient",
+        "Simple least-squares linear regression",
+        "Confidence interval for population mean (unknown variance)",
+        "One-sample t statistic",
+        "One-way ANOVA F statistic"
+      ],
+      "THEORY": [
+        "Conditional probability",
+        "Independent events",
+        "Standard deviation",
+        "Central limit theorem"
+      ]
+    },
+    "Numerical Methods and Analysis": {
+      "FORMULA": [
+        "Linear interpolation",
+        "Bisection root iteration",
+        "Newton-Raphson iteration",
+        "Secant method iteration",
+        "Composite trapezoidal quadrature",
+        "Composite Simpson one-third quadrature",
+        "Euler method for ordinary differential equations"
+      ],
+      "THEORY": [
+        "Newton method"
+      ]
+    }
+  }
+};
+    const VE_HANDBOOK_ITEM_ORDER=new Map();
+    for(const [cat,groups] of Object.entries(VE_HANDBOOK_LEARNING_ORDER)){
+      for(const [topic,kinds] of Object.entries(groups)){
+        for(const [type,titles] of Object.entries(kinds)){
+          titles.forEach((title,index)=>VE_HANDBOOK_ITEM_ORDER.set(JSON.stringify([cat,type,topic,title]),index));
+        }
+      }
+    }
     function veHandbookKey(item){return [item.cat,item.type||'',veVaultTopic(item),item.title].join('|');}
     function veHandbookGroup(item){return item.cat+' · '+veHandbookTopic(item);}
     function veHandbookSort(a,b){
       const order=['EE','ESAS','MATH','MY'],rank=(arr,v)=>{const x=arr.indexOf(v);return x<0?999:x;};
-      return rank(order,a.cat)-rank(order,b.cat)||rank((VE_HANDBOOK_GROUPS[a.cat]||[]).map(g=>g[0]),veHandbookTopic(a))-rank((VE_HANDBOOK_GROUPS[b.cat]||[]).map(g=>g[0]),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||rank(VE_HANDBOOK_STARTERS,String(a.title).toLowerCase())-rank(VE_HANDBOOK_STARTERS,String(b.title).toLowerCase())||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1));
+      const groups=cat=>Object.keys(VE_HANDBOOK_LEARNING_ORDER[cat]||{});
+      const entryRank=item=>VE_HANDBOOK_ITEM_ORDER.get(JSON.stringify([item.cat,item.type,veHandbookTopic(item),item.title]))??999;
+      return rank(order,a.cat)-rank(order,b.cat)||rank(groups(a.cat),veHandbookTopic(a))-rank(groups(b.cat),veHandbookTopic(b))||veHandbookTopic(a).localeCompare(veHandbookTopic(b))||((a.type==='FORMULA'?0:1)-(b.type==='FORMULA'?0:1))||entryRank(a)-entryRank(b);
     }
     function veHandbookResetSelection(){
       veHandbookSelected='';veHandbookContext='';
@@ -4570,6 +5124,96 @@ function veAnswersAgree(question,a,b) {
       'Series and parallel resistance':{formula:'$R_p=\\frac{R_1R_2}{R_1+R_2}$',note:'Two positive parallel resistors only; for more, use the reciprocal sum or combine pairs successively.',example:'For 6 Ω and 3 Ω: (6 × 3) ÷ (6 + 3) = 2 Ω.',derive:'$\\left(\\frac1{R_1}+\\frac1{R_2}\\right)^{-1}=\\frac{R_1R_2}{R_1+R_2}$',solve:'Given Rp = 4 Ω and R1 = 6 Ω, find R2. Enter (6×X)÷(6+X)−4 as a zero expression, activate SOLVE in COMP if supported, and start at X=10. Expected positive root: 12 Ω. Check by substitution; exclude X=−6.'},
       'Equal-distance average speed':{formula:'$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$',standard:'$v_{avg}=\\frac{d_{total}}{t_{total}}$',note:'Two equal-distance legs at positive speeds, without stops. Use total distance / total elapsed time otherwise.',example:'2 × 30 × 60 ÷ (30 + 60) = 40 km/h.',derive:'$\\frac{2d}{d/v_1+d/v_2}=\\frac{2v_1v_2}{v_1+v_2}$'}
     };
+    // Only reviewed equation shortcuts; not calculator key sequences or duplicate main formulas.
+    const VE_TOP_SHORTCUTS={
+  "EE|Ohm's law and basic DC power": {
+    "formula": "$$I=\\frac{V}{R},\\quad R=\\frac{V}{I}$$",
+    "note": "For the same ohmic resistor; use R > 0 and nonzero I when finding R."
+  },
+  "EE|Series and parallel resistance": {
+    "formula": "$$R_p=\\frac{R_1R_2}{R_1+R_2}$$",
+    "note": "Two positive resistors in parallel only."
+  },
+  "EE|Balanced Three-Phase Power (Line Values)": {
+    "formula": "$$P_{3\\phi}=3V_\\phi I_\\phi\\cos\\theta$$",
+    "note": "Use balanced RMS phase voltage and phase current, not line quantities."
+  },
+  "EE|Two-Wattmeter Method (Power & Angle)": {
+    "formula": "$$\\mathrm{pf}=\\frac{1}{\\sqrt{1+3\\left(\\frac{W_1-W_2}{W_1+W_2}\\right)^2}}$$",
+    "note": "Balanced three-phase sinusoidal load; signed wattmeter readings, positive total real power. Gives PF magnitude, not leading/lagging."
+  },
+  "EE|Power Factor Correction Capacitor kVAR": {
+    "formula": "$$Q_c=P\\left(\\frac{\\sqrt{1-\\mathrm{pf}_1^2}}{\\mathrm{pf}_1}-\\frac{\\sqrt{1-\\mathrm{pf}_2^2}}{\\mathrm{pf}_2}\\right)$$",
+    "note": "Initial and target lagging PF, both greater than zero; target PF at least initial PF. P in kW gives Qc in kVAR."
+  },
+  "EE|Series RLC Resonance & Quality Factor": {
+    "formula": "$$f_r\\approx\\frac{0.15915}{\\sqrt{LC}},\\quad Q_0=\\frac{1}{R}\\sqrt{\\frac{L}{C}}$$",
+    "note": "Series RLC; L in H, C in F, total series R in Ω; frequency in Hz."
+  },
+  "EE|Transformer EMF Equation & Turns Ratio": {
+    "formula": "$$\\frac{E}{N}\\approx4.44f\\Phi_{\\max}$$",
+    "note": "Sinusoidal common core flux, E is RMS induced EMF, flux in Wb; same volts per turn on both windings."
+  },
+  "EE|Synchronous Speed & Induction Motor Slip": {
+    "formula": "$$N_s=\\frac{7200}{P}\\ (60\\,\\mathrm{Hz}),\\quad N_s=\\frac{6000}{P}\\ (50\\,\\mathrm{Hz})$$",
+    "note": "P is the total number of poles; result in rpm."
+  },
+  "EE|Induction Motor Power Flow & Torque": {
+    "formula": "$$P_{ag}:P_{cu,rotor}:P_{dev}=1:s:(1-s)$$",
+    "note": "Motoring with slip between 0 and 1; developed power excludes mechanical losses."
+  },
+  "EE|Delta-Wye & Wye-Delta Impedance Transform": {
+    "formula": "$$Z_Y=\\frac{Z_\\Delta}{3},\\quad Z_\\Delta=3Z_Y$$",
+    "note": "Three equal impedances in each balanced network; not for unequal branches."
+  },
+  "ESAS|Straight-Line & Declining Balance Depreciation": {
+    "formula": "$$BV_k=FC-\\frac{k}{n}(FC-SV)$$",
+    "note": "Straight-line method only; k is elapsed years (0 ≤ k ≤ n)."
+  },
+  "ESAS|Compound Interest & Future/Present Worth": {
+    "formula": "$$F=P\\left(1+\\frac{r}{m}\\right)^{mt}$$",
+    "note": "Single deposit, nominal annual rate r as a decimal, m compounding periods per year, t years."
+  },
+  "ESAS|Ideal Gas Law & First Law of Thermodynamics": {
+    "formula": "$$P_2=P_1\\frac{T_2}{T_1}$$",
+    "note": "Fixed amount of ideal gas in a sealed rigid tank; absolute pressures and Kelvin temperatures."
+  },
+  "ESAS|Fluid Mechanics: Continuity & Bernoulli Equation": {
+    "formula": "$$Q=\\frac{\\pi D^2v}{4}$$",
+    "note": "Full circular pipe, mean flow speed v and internal diameter D; m and m/s give m³/s."
+  },
+  "ESAS|Carnot Heat Engine & Refrigerator COP": {
+    "formula": "$$\\mathrm{COP}_{HP}=\\mathrm{COP}_R+1$$",
+    "note": "For the same refrigerator/heat-pump cycle using heat and work magnitudes."
+  },
+  "MATH|Equal-distance average speed": {
+    "formula": "$$v_{avg}=\\frac{2v_1v_2}{v_1+v_2}$$",
+    "note": "Two equal-distance legs at positive speeds, without stops."
+  },
+  "MATH|Laplace Transform Table (Board Exam Essentials)": {
+    "formula": "$$\\mathcal{L}\\{e^{-at}\\sin\\omega t\\}=\\frac{\\omega}{(s+a)^2+\\omega^2}$$\n$$\\mathcal{L}\\{e^{-at}\\cos\\omega t\\}=\\frac{s+a}{(s+a)^2+\\omega^2}$$",
+    "note": "Unilateral Laplace transform; use the frequency-shift rule s → s+a in the region of convergence."
+  },
+  "MATH|Normal Distribution Z-Score & Sample Variance": {
+    "formula": "$$s^2=\\frac{\\sum x_i^2-(\\sum x_i)^2/n}{n-1}$$",
+    "note": "Sample variance for n > 1; keep full precision. Centered calculation is more numerically stable for large similar values."
+  }
+};
+    function veHandbookTopShortcut(item){
+      if(item.type!=='FORMULA'||veLabsFormulaItems.has(item))return null;
+      return Object.hasOwn(VE_TOP_SHORTCUTS,item.cat+'|'+item.title)?VE_TOP_SHORTCUTS[item.cat+'|'+item.title]:null;
+    }
+    function veHandbookTopShortcutHtml(shortcut){
+      return shortcut?'<section class="ve-top-shortcut"><h5>Shortcut formula</h5><div class="ve-top-shortcut-equation" tabindex="0" role="region" aria-label="Shortcut equation">'+veHandbookFormulaText(shortcut.formula)+'</div><p>'+escapeHtml(shortcut.note)+'</p></section>':'';
+    }
+    function veHandbookShortcutDetails(item,special){
+      if(special?.derive)return veHandbookSection('Shortcut example & derivation',(special.example?'<p>'+escapeHtml(special.example)+'</p>':'')+veVaultStudyText(special.derive),'ve-handbook-shortcut');
+      // Keep calculator-specific advice separate and do not promote the unqualified PEC approximation.
+      if(item.title==='Complex Number Polar & Rectangular Conversion')return veHandbookSection('Calculator conversion tip','<p>Use the rectangular-to-polar function if supported by your calculator; check the angle mode and exact model keys.</p>');
+      if(item.title==='PEC Voltage Drop (Single-Phase & Three-Phase)')return veHandbookSection('Approximation conditions','<p>Use the main resistance-only equations with consistent conductor units and a justified K value; they are not a substitute for an impedance-based AC voltage-drop calculation.</p>');
+      if(item.title==='Per-Unit Impedance Base Conversion')return veHandbookSection('Memory tip','<p>Old voltage base on top (squared); new apparent-power base on top.</p>');
+      return '';
+    }
     function veHandbookFormulaText(formula){
       // The existing comma + spacing is an explicit equation-list separator.
       // Split only complete top-level equalities; keep original TeX operands.
@@ -4658,7 +5302,7 @@ function veAnswersAgree(question,a,b) {
 
     // Original, static study diagrams and formula-selection cues. No network or AI calls.
     function veHandbookExtras(item){
-      const enh=getFormulaEnhancement(item),special=VE_HANDBOOK_SHORTCUTS[item.title],shortcut=special?.formula||item.shortcut||enh.shortcut||'',note=special?.note||item.shortcutNote||enh.shortcutNote||'',practice=item.practiceQ||enh.practiceQ||'',how=item.howToUse||enh.howToUse||'';
+      const special=VE_HANDBOOK_SHORTCUTS[item.title],topShortcut=veHandbookTopShortcut(item);
       const conditions=(item.cat==='EE'&&special?.condition)||veFormulaConditionText(item,item.condition||item.note||'');
       const sharedFormula=item.type==='FORMULA'&&['EE','ESAS','MATH'].includes(item.cat)&&!veLabsFormulaItems.has(item);
       const sg=item.solveGuide;
@@ -4671,10 +5315,11 @@ function veAnswersAgree(question,a,b) {
       const canon=String(guide?.canon||'COMP').replace(/\s*\(normal calculation\)/i,'');
       const casio=String(guide?.casio||'COMP').replace(/\s*\(general calculation\)/i,'');
       const calcText=guide||calc||special?.example?('<div class="ve-handbook-calc">'+(calc?'<div class="ve-computation-label">Calculator input</div><div class="ve-handbook-input">'+formatCalculatorText(calc)+'</div>':'')+(approach?'<p>'+escapeHtml(approach)+'</p>':'')+(!calc&&special?.example?'<p>'+escapeHtml(special.example)+'</p>':'')+'<div class="ve-handbook-models"><p><strong>Canon F-789SGA:</strong> '+escapeHtml(canon)+'</p><p><strong>Casio fx-570MS:</strong> '+escapeHtml(casio)+'</p></div><p class="ve-handbook-note">Exact keys require model verification.</p></div>'):'';
-      return (conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
+      return veHandbookTopShortcutHtml(topShortcut)+(conditions?'<div class="ve-vault-study-copy text-slate-300"><strong class="text-amber-300">'+(sharedFormula?'Where to use':'When to use')+'</strong><div>'+formatSolutionText(conditions)+'</div></div>':'')
       +veHandbookSection(sharedFormula?'Guide: Where and how to use':'How to choose and use each formula',veHandbookVisual(item),'ve-handbook-visual',sharedFormula)
       +(globalThis.veVaultPracticeHtml?.(item)||'')
-      +veHandbookSection('Shortcut Formula',shortcut?veHandbookShortcutLayout(shortcut,note,special):'','ve-handbook-shortcut')
+      +veHandbookShortcutDetails(item,special)
+      +(!topShortcut&&(!['EE','ESAS','MATH'].includes(item.cat)||veLabsFormulaItems.has(item))&&item.shortcut?veHandbookSection('Additional method',veHandbookShortcutLayout(item.shortcut,item.shortcutNote,null),'ve-handbook-shortcut'):'')
       +veHandbookSection('Calculator Technique',item.cat==='ESAS'&&item.title==='Projectile Motion (Range & Max Height)'?veProjectileCalculatorTechnique():calcText)
       +veHandbookSection('SOLVE Calculator Shortcut',solveHtml||(special?.solve?'<p>'+escapeHtml(special.solve)+'</p><p class="ve-guess-hint">Hint: The initial X is a starting estimate, not given data.</p><p class="ve-handbook-note">SOLVE workflow example; exact keys and mode on each model are not yet tested.</p>':''),'ve-handbook-solve')
       +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')

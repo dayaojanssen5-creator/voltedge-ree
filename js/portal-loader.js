@@ -27,7 +27,7 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
-    await loadScript('/js/app.js?v=student-workspace-1');
+    await loadScript('/js/app.js?v=student-workspace-2');
     loadScript('/js/study-dashboard.js?v=1').catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=2').catch(error=>console.warn('Vault links unavailable:',error.message));
     // Analytics assets are needed only after the Analytics tab is opened.

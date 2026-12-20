@@ -49,3 +49,11 @@
 #tab-home>.ve-goal{grid-area:goal}
 #tab-home>.ve-review{grid-area:review}
 #tab-home>.ve-ready{grid-area:ready}
+
+/* Reviewed quick equations: compact immediately below the main equation. */
+#tab-vault #vault-list .ve-top-shortcut{min-width:0;padding:.7rem .85rem;border:1px solid #746125;border-left:3px solid #f4c74b;border-radius:10px;background:#182638;color:#e2e8f0;}
+#tab-vault #vault-list .ve-top-shortcut h5{margin:0 0 .25rem;font-size:.85rem;font-weight:750;color:#fcd34d;}
+#tab-vault #vault-list .ve-top-shortcut-equation{min-width:0;max-width:100%;overflow-x:auto;text-align:center;color:#f8fafc;padding:.1rem 0;font-size:clamp(1rem,2.5vw,1.18rem);}
+#tab-vault #vault-list .ve-top-shortcut-equation mjx-container[display="true"]{margin:.35em 0!important;}
+#tab-vault #vault-list .ve-top-shortcut p{margin:.35rem 0 0;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere;color:#cbd5e1;}
+@media(max-width:480px){#tab-vault #vault-list .ve-top-shortcut{padding:.55rem .65rem;}}
