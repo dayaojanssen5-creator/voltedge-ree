@@ -60,6 +60,7 @@ const root=path.resolve(__dirname,'..');
  await page.locator('#test-card input').nth(0).fill('12');
  assert.match(await page.locator('#test-card details p').innerText(),/2 A · Power = 24 W/);
  await page.evaluate(()=>switchTab('vault'));
+ await page.locator('.ve-vault-personal-panel summary').click();
  await page.locator('#ve-vault-bookmarks button').waitFor();
  assert.equal(await page.locator('#ve-vault-recents button').count(),1);
  await page.evaluate(()=>{window.user={id:'user-two'};authListeners.forEach(fn=>fn('SIGNED_IN',{user:window.user}));});
@@ -96,7 +97,12 @@ const root=path.resolve(__dirname,'..');
   const cards=geometry.cards;
   assert(cards.every(c=>c.w>0&&c.h>0),'missing visible Home card at '+width);
   const near=(a,b)=>Math.abs(a-b)<=2;
-  if(width>=900){for(let i=0;i<8;i+=2){assert(near(cards[i].y,cards[i+1].y),'misaligned row at '+width);assert(near(cards[i].w,cards[i+1].w),'unequal tracks at '+width);assert(near(cards[i].h,cards[i+1].h),'unequal cards at '+width);assert(cards[i].x<cards[i+1].x);if(i>0)assert(cards[i].y>cards[i-2].y+cards[i-2].h);}}
+  if(width>=900){
+    assert(near(cards[0].y,cards[1].y)&&cards[0].w>cards[1].w,'hero layout');
+    assert(near(cards[2].y,cards[3].y)&&near(cards[3].y,cards[5].y),'metric and readiness row');
+    assert(cards[4].y>cards[2].y+cards[2].h&&near(cards[4].y+cards[4].h,cards[5].y+cards[5].h),'readiness spans recommendation');
+    assert(near(cards[6].y,cards[7].y)&&cards[6].y>cards[5].y+cards[5].h,'bottom row');
+  }
   else for(let i=1;i<8;i++){assert(near(cards[i].x,cards[i-1].x));assert(cards[i].y>cards[i-1].y+cards[i-1].h);}
 
  }

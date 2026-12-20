@@ -404,6 +404,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
         const card = document.getElementById(`gate-subj-${s}`);
         if (card) {
           card.className = s === selectedGateSubject ? colors[s].active : colors[s].idle;
+          card.setAttribute("aria-pressed",String(s === selectedGateSubject));
         }
       });
 
@@ -5656,7 +5657,7 @@ function veAnswersAgree(question,a,b) {
       }
       if(view==='LABS'&&veCanUsePrivateFormulas()&&!veLabsFormulaItems.size){veLoadLabsFormulas().catch(()=>{});}
 
-      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Smart Guides', SAVED:'Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & Unit Conversions', ENGINEERING:'Engineering Calculator'};
+      const labels = {LABS:'VoltLabs Formulas',FORMULA:'Foundation Formulas', THEORY:'Engineering Knowledge Bank', KNOWLEDGE:'Engineering Knowledge Bank', GUIDES:'Worked & Saved Problems', SAVED:'Worked & Saved Problems', MISTAKES:'Mistake Notebook', CONVERT:'Unit Conversions', NOTATION:'Scientific Notation & Unit Conversions', ENGINEERING:'Engineering Calculator'};
       if(view==='LABS'&&!veCanUsePrivateFormulas()){showToast('This formula collection is private.');return;}
       if(view==='ENGINEERING'&&!veCanUseEngineering()){showToast('Engineering Calculator is available to beta and owner accounts.');return;}
       if (!Object.prototype.hasOwnProperty.call(labels, view)) view = 'MENU';

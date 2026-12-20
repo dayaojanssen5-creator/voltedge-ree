@@ -37,8 +37,10 @@ layouts=re.findall(r'grid-template-areas:\s*((?:"[^"]+"\s*)+);',css)
 assert len(layouts)==2
 for idx,layout in enumerate(layouts):
  rows=re.findall(r'"([^"]+)"',layout)
- assert all(len(r.split())==idx+1 for r in rows)
- assert ' '.join(rows).split()==expected
+ assert all(len(r.split())==(1 if idx==0 else 12) for r in rows)
+ assert set(' '.join(rows).split())==set(expected)
+ if idx==0: assert ' '.join(rows).split()==expected
+ else: assert rows[0].split().count('review')==7 and rows[0].split().count('count')==5
 for file in [root/'css/main.css',root/'css/student-workspace.css',root/'css/study-refinement.css',root/'index.html']:
  assert not re.search(r'#tab-home[^{}]*\{[^{}]*grid-template-areas:',file.read_text()),file
 assert len([a for a in p.links if '/css/home.css?' in a])==1
