@@ -980,32 +980,38 @@
 
         <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
           <strong class="text-white block mb-1">Problem:</strong>
-          A balanced 3-phase, 400 V (line-to-line) system supplies a Y-connected load with impedance \( Z = 12 + j16\ \Omega \) per phase. Find the line current \( I_L \).
+          A balanced 3-phase, 400 V (line-to-line RMS) system supplies a Y-connected load with impedance \( Z_\phi = 12 + j16\ \Omega \) per phase. Find the phase-A line current, taking the phase-A line-to-neutral voltage as the angle reference.
         </div>
 
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-sky-400">Keypoints</div>
           <div class="text-xs text-slate-300 leading-relaxed">
-            In a balanced Wye load, \( V_\phi = \frac{V_L}{\sqrt{3}} \) and \( I_L = I_\phi = \frac{V_\phi}{|Z_\phi|} \).
+            In a balanced Wye load, the phase-voltage magnitude is \( V_\phi = V_L/\sqrt{3} \), and line current equals phase current. Divide the phase-voltage phasor by the complex impedance.
           </div>
         </div>
 
         <div class="space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-amber-400">Formula</div>
           <div class="math-sheet-box text-xs">
-            $$V_\phi = \frac{V_L}{\sqrt{3}}, \quad I_L = \frac{V_\phi}{Z_\phi}$$
+            \[ V_\phi = \frac{V_L}{\sqrt{3}}, \quad \underline{I}_A = \frac{\underline{V}_{AN}}{Z_\phi} \]
           </div>
         </div>
 
+        <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-1 text-xs text-slate-200 leading-relaxed">
+          <div class="text-[10px] font-heading font-bold uppercase text-emerald-400">Solution steps</div>
+          <p>1. Phase voltage: \(400/\sqrt{3}=230.94\ \mathrm{V}\).</p>
+          <p>2. Impedance: \( |Z_\phi|=20\ \Omega,\quad \angle Z_\phi=53.13^\circ\).</p>
+          <p>3. Divide magnitudes and subtract angles: \(230.94/20=11.55\ \mathrm{A}\), lagging by \(53.13^\circ\).</p>
+        </div>
         <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
-          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input (Casio fx-991EX)</div>
+          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator input</div>
           <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
-            MENU → 2 (Complex): ( 400 ÷ √(3) ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
+            In complex mode: (400 ÷ √(3)) ÷ (12 + 16i). Display the result in polar form, degrees.
           </div>
         </div>
 
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-          <span class="font-bold text-emerald-300">${draft.reviewRequired ? "Provisional answer — review required" : "Final Answer:"}</span>
+          <span class="font-bold text-emerald-300">Final answer:</span>
           <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
         </div>
 
