@@ -4,8 +4,9 @@
  globalThis.veResetVaultPractice=()=>{generation++;document.querySelectorAll('[data-ve-practice-panel]').forEach(p=>{p.hidden=true;p.replaceChildren();});};
  globalThis.veVaultPracticeHtml=item=>{
  if(!veCanUsePractice()||item.type!=='FORMULA'||!['EE','ESAS','MATH'].includes(item.cat)||!item.topic)return '';
+ const group=globalThis.veKnowledgeIndex?.byId(veHandbookKey(item))?.group||item.topic;
  const linked=globalThis.veTrainBank?.methodsForEntry(veHandbookKey(item))?.length;const primary=linked?'<button type="button" data-ve-practice-action="train" class="rounded-lg bg-sky-700 px-3 py-2 text-sm font-bold text-white">Train this formula</button>':'<button type="button" data-ve-practice-action="start" class="rounded-lg bg-sky-700 px-3 py-2 text-sm font-bold text-white">Practice Sample</button>';
- return '<div data-ve-practice-root data-subject="'+esc(item.cat)+'" data-topic="'+esc(item.topic)+'" data-title="'+esc(item.title)+'" class="mt-3 space-y-2"><div class="flex flex-wrap gap-2">'+primary+'<button type="button" data-ve-practice-action="sample" class="rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-200">Worked example</button></div><div data-ve-practice-panel hidden class="rounded-xl border border-slate-700 p-3 space-y-3"></div></div>';
+ return '<div data-ve-practice-root data-subject="'+esc(item.cat)+'" data-topic="'+esc(item.topic)+'" data-group="'+esc(group)+'" data-title="'+esc(item.title)+'" class="mt-3 space-y-2"><div class="flex flex-wrap gap-2">'+primary+'<button type="button" data-ve-practice-action="sample" class="rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-200">Worked example</button></div><div data-ve-practice-panel hidden class="rounded-xl border border-slate-700 p-3 space-y-3"></div></div>';
  };
  async function request(body,expectedUid){
  const {data}=await supabaseClient.auth.getSession();
@@ -252,7 +253,17 @@
  if(locked){add(p,'p',v.selected===v.correctIndex?'Correct':'Review the correct answer','text-sm font-bold text-emerald-300');practiceExplanation(p,v.explanation);btn(p,'Next practice',()=>open(trigger,'start'));}
  }
  p.hidden=false;header();add(p,'p','Loading practice…','text-sm text-slate-300');
- try{render(await request({action,...args},uid));}catch(e){error(e);}
+ try{
+ const canonical=root.dataset.group;
+ // Match the authoritative learning-order group first; only retry the legacy
+ // label when the server explicitly reports no approved calculation practice.
+ const chosen=action==='start'&&canonical?canonical:args.topic;
+ let result=await request({action,...args,topic:chosen},uid);
+ if(action==='start'&&alive()&&chosen!==args.topic&&!result?.attempt&&result?.reason==='No approved calculation practice is available for this topic.'){
+   result=await request({action,...args},uid);
+ }
+ render(result);
+ }catch(e){error(e);}
  }
  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ve-practice-action]');if(!b)return;if(b.dataset.vePracticeAction==='train'){const host=b.closest('[data-ve-practice-root]');const user=getActiveUser();const item=veVaultData.find(x=>x.cat===host?.dataset.subject&&x.title===host?.dataset.title&&x.type==='FORMULA'&&!veLabsFormulaItems.has(x));if(user&&item){globalThis.vePendingTrainTarget={uid:user.id,subject:item.cat,mode:'setup',entry:veHandbookKey(item)};switchTab('train');globalThis.veTrainApplyTarget?.();}return;}open(b,b.dataset.vePracticeAction);});
 })();
