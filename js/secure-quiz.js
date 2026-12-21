@@ -347,7 +347,7 @@
     for(const t of stats.data.topics||[]){if(!bySubjMode[t.subject]||!['FORMULA','THEORY'].includes(t.kind))continue;const k=t.subject+'|'+t.topic;if(!byTopic[k])byTopic[k]={topic:t.topic,subject:t.subject,FORMULA:empty(),THEORY:empty()};for(const p of [bySubjMode[t.subject][t.kind],byTopic[k][t.kind],t.kind==='FORMULA'?totalSolving:totalTheory]){p.attempts+=Number(t.attempts);p.correct+=Number(t.correct);}}
     return {bySubjMode,byTopic,totalSolving,totalTheory};
   }
-  async function coachPool(subject,topic){const u=uid();const data=await request({action:'coach',subject,topic},u);if(!ownerMatches(u))return [];return data.questions||[];}
+
   function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
-  globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset,paintProgress};
+  globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,reset,paintProgress};
 })();

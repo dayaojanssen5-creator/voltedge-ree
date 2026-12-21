@@ -179,55 +179,13 @@ function review(data){
       for(const t of priorities){
         const panel=add(body,'section','','border-t border-[#1E3A5F] py-2 space-y-2');
         add(panel,'p',subjectLabel[t.subject]+' · '+t.topic+' · '+t.missed+' of '+t.total+' missed','text-sm text-slate-200');
-        const b=add(panel,'button','Practice this topic','text-sm font-semibold text-sky-300');
+        const b=add(panel,'button','Practice in Train','text-sm font-semibold text-sky-300');
         b.type='button';
-        const practice=add(panel,'div','','space-y-2');practice.setAttribute('aria-live','polite');
-        b.onclick=async()=>{
-          if(!allowed()||currentAuthUser.id!==uid)return;
-          b.disabled=true;practice.textContent='Loading Quiz practice…';
-          try{
-            const {data:payload,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'practice',p_attempt:data.id,p_answers:{number:t.number}});
-            if(!panel.isConnected||!allowed()||currentAuthUser.id!==uid)return;
-            if(error)throw error;
-            practice.replaceChildren();
-            if(payload?.status!=='available'||!payload.question){
-              add(practice,'p','No separate Quiz question is available for this topic yet.','text-sm text-slate-300');return;
-            }
-            const q=payload.question;
-            add(practice,'p','Quiz practice · Does not count as an exam attempt','text-xs text-sky-300');
-            addPracticeMath(practice,q.prompt,'text-sm text-white');
-            const solution=add(practice,'details','','ve-study-block text-sm text-slate-200');
-            add(solution,'summary','Show practice solution','cursor-pointer text-sky-300');
-            const steps=add(solution,'div','','ve-study-card');
-            const lines=String(q.solution??'').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
-            const first=lines[0]?.replace(/^Formula:\s*/i,'')||'';
-            if(lines.length>1&&studyFormat('veStudyMathHtml',first)){
-              const formula=add(steps,'div','','ve-study-block');
-              add(formula,'h5','Formula','ve-study-label');
-              addPracticeMath(formula,first);
-              lines.shift();
-            }
-            const copy=add(steps,'div','','ve-study-block');
-            add(copy,'h5','Worked solution','ve-study-label');
-            for(const line of lines){
-              const finance=studyFormat('veStudyFinanceStep',line);
-              const sub=finance||studyFormat('veStudySubstitution',line);
-              if(sub){
-                const step=add(copy,'div','','ve-study-step ve-study-copy');
-                add(step,'span',sub.label||'Substitute the values','ve-study-step-caption');
-                if(sub.intro)add(step,'span',sub.intro,'ve-study-step-caption');
-                add(step,'div','','').innerHTML=sub.expression;
-                add(step,'span',finance?sub.result:sub.relation+' '+sub.result,'ve-study-step-caption');
-              }else addPracticeMath(copy,line);
-            }
-            const answer=add(steps,'div','','ve-study-answer');
-            add(answer,'h5','Answer','ve-study-label');
-            add(answer,'strong',studyFormat('veStudyAnswerText',q.answer)??q.answer,'font-semibold');
-          }catch{
-            if(panel.isConnected&&allowed()&&currentAuthUser.id===uid)practice.textContent='Unable to load Quiz practice. Try again.';
-          }finally{
-            if(panel.isConnected&&allowed()&&currentAuthUser.id===uid)b.disabled=false;
-          }
+        b.onclick=()=>{
+          if(!allowed()||currentAuthUser.id!==uid||!panel.isConnected)return;
+          if(typeof switchTab!=='function')return;
+          globalThis.vePendingTrainTarget={uid,subject:t.subject,mode:'adaptive',source:'mock',topic:t.topic};
+          switchTab('train');globalThis.veTrainApplyTarget?.();
         };
       }
     }

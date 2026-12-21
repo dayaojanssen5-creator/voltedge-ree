@@ -5,6 +5,7 @@ const shell=document.getElementById('tab-analytics');
 if(!root||!shell)return;
 const names={quiz:'Regular Quiz',mock:'Mock Exam'},subjects={EE:'EE Professional',ESAS:'ESAS',MATH:'Mathematics'};
 const kinds={solving:'Solving',theory:'Theory'};
+let priorityRequest=0;
 let mode='quiz',epoch=0,request=null,identity=null,result=null,message='Loading completed results…',failed=false;
 const prefs={quiz:{kind:'solving',expanded:new Set(),subject:'all',history:false,historyCount:10,period:'all'},mock:{kind:'solving',expanded:new Set(),subject:'all',history:false,historyCount:10,period:'all'}};
 const node=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!=null)el.textContent=value;return el;};
@@ -130,10 +131,22 @@ function topicStrengths(rows){
 }
 function openVault(topic,subject,kind,buttonEl,status){
  if(typeof window.veOpenAnalyticsVault!=='function'){status.textContent='Vault is unavailable right now.';return;}
+ const owner=identity,originMode=mode,ticket=String(++priorityRequest),active=()=>identity===owner&&mode===originMode&&isVisible()&&buttonEl.isConnected&&status.dataset.ticket===ticket;
+ status.dataset.ticket=ticket;
  buttonEl.disabled=true;status.textContent='';
  Promise.resolve().then(()=>window.veOpenAnalyticsVault(topic,subject,kind)).then(found=>{
-  if(found===false)status.textContent='No direct Vault entry yet for '+topic+'.';
- }).catch(()=>{status.textContent='Could not open Vault. Try again.';}).finally(()=>{buttonEl.disabled=false;});
+  if(found!==false||!active())return;
+  status.textContent='No direct Vault entry yet for '+topic+'.';
+  const bank=globalThis.veTrainBank;
+  if(bank&&[...bank.methods,...bank.concepts].some(m=>bank.match(m,{topic,subject,kind,source:originMode}))){
+   status.append(node('span','',' Related drills are available in Train. '));
+   status.append(button('Open related drills',()=>{
+    if(!active())return;
+    globalThis.vePendingTrainTarget={uid:owner,subject,kind,topic,mode:'adaptive',source:originMode};
+    switchTab('train');globalThis.veTrainApplyTarget?.();
+   },'vea-action'));
+  }else status.append(node('span','',' Review the completed questions in History.'));
+ }).catch(()=>{if(active())status.textContent='Could not open Vault. Try again.';}).finally(()=>{buttonEl.disabled=false;});
 }
 function priorities(rows){
  const box=card('Review Priorities','vea-priority-card'),pref=prefs[mode],grid=node('div','vea-priority-grid'),status=node('p','vea-sub');
@@ -203,7 +216,7 @@ function showResult(item,detail){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});root.append(dialog);dialog.showModal();
 }
 function encouragement(data){
- const box=card('Progress check','vea-encouragement'),a=data.attempts[0],b=data.attempts[1];
+ const box=card('Progress check','vea-encouragement'),a=data.attempts[0],b=a&&data.attempts.slice(1).find(x=>mode==='mock'||(x.subject===a.subject&&x.type===a.type));
  const current=a?accuracy(number(a.correct),number(a.total)):null;
  const previous=b?accuracy(number(b.correct),number(b.total)):null;
  const comparable=a&&b&&(mode==='mock'||(a.subject===b.subject&&a.type===b.type));

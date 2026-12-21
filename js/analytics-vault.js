@@ -19,13 +19,34 @@
       'power system analysis': ['power systems'],
       'transient circuits': ['transient continuity'],
       'engineering research methods': ['research methods'],
-      'transformer': ['transformers']
+      'transformer': ['transformers'],
+      'electronics': ['electronics and industrial electronics'],
+      'instrumentation': ['electric instruments'],
+      'electrical measurements': ['electric instruments'],
+      'power system faults': ['symmetrical three-phase fault current'],
+      'power system protection': ['differential protection','distance relay'],
+      'protection': ['differential protection','distance relay'],
+      'distribution systems': ['power systems and distribution'],
+      'magnetic circuits': ["Magnetic Circuit Ohm's Law & Reluctance","Magnetic material and energy"],
+      'electromagnetic induction': ['Faraday induction and motional EMF','Lenz law and magnetic polarity'],
+      'transmission lines': ['power systems and distribution'],
+      'power transmission': ['power systems and distribution'],
+      'magnetism': ['electromagnetics'],
+      'power generation': ['power plant and substation engineering'],
+      'ac networks': ['electric circuits 2'],
+      'control systems': ['feedback control systems'],
+      'capacitors': ['Capacitor combinations and pressure']
     },
     ESAS: {
       'thermal engineering': ['thermodynamics'],
       'fluid mechanics': ['fluids'],
       'engineering economy': ['engineering economics', 'economics'],
-      'mechanics of materials': ['fundamentals of deformable bodies']
+      'strength of materials': ['Strength of Materials: Axial Stress, Strain & Hooke\'s Law'],
+      'mechanics of materials': ['fundamentals of deformable bodies'],
+      'computer fundamentals': ['computer fundamentals and programming'],
+      'project management': ['technopreneurship and project management'],
+      'electronics and communications': ['electronic communication and electronics'],
+      'environmental engineering': ['chemistry and environmental science']
     },
     MATH: {
       'integral calculus': ['calculus 2 integral', 'definite integral'],
@@ -33,10 +54,21 @@
       'differential calculus': ['calculus 1 differential'],
       'calculus 1': ['calculus 1 differential'],
       'complex algebra': ['algebra and complex numbers'],
-      'analytic geometry': ['analytic geometry']
+      'analytic geometry': ['analytic geometry'],
+      'vector analysis': ['gradient and directional derivative','divergence and curl of a vector field'],
+      'numerical integration': ['composite trapezoidal quadrature','composite simpson one-third quadrature'],
+      'laplace transforms': ['transforms'],
+      'sequences and series': ['Series']
     }
   };
   const theoryOnly = { 'EE|transient circuits': true };
+  const kindAliases = {
+    'EE|transient circuits|solving':['RC & RL First-Order Transient Response'],
+    'EE|power system protection|solving':['Current transformer ratio (ideal)'],
+    'ESAS|digital logic|solving':['Unsigned binary positional value']
+  };
+  // The existing canonical op-amp formula covers EE and ESAS. No generic cross-subject fallback.
+  const sharedReference = {'EE|operational amplifiers|solving':{cat:'ESAS',title:'Operational Amplifier Gain (Inverting & Non-Inverting)'}};
   let request = 0, returnState = null;
   const byId = id => document.getElementById(id);
   const onAnalytics = () => !byId('tab-analytics')?.classList.contains('hidden') && !!byId('tab-analytics');
@@ -48,10 +80,18 @@
     const name = normal(topic);
     if (!name || name.length > 180) return null;
     const type = kind === 'theory' ? 'THEORY' : 'FORMULA';
+    const cross = sharedReference[subject+'|'+name+'|'+kind];
+    if(cross){
+      const row=veVaultData.find(item=>item.cat===cross.cat && !veLabsFormulaItems.has(item) && item.type===type && normal(item.title)===normal(cross.title));
+      if(row)return row;
+    }
     const allowed = veVaultData.filter(item => item.cat === subject && !veLabsFormulaItems.has(item) &&
       (item.type || (isApplicableField(item.formula) ? 'FORMULA' : 'THEORY')) === type);
     const same = (label, item) => normal(item.title) === label || normal(veVaultTopic(item)) === label || normal(veHandbookTopic(item)) === label;
-    const shared=globalThis.veKnowledgeIndex?.resolve(subject,type,[topic,...(Object.hasOwn(canonicalAliases[subject],name)&&(!theoryOnly[subject+'|'+name]||kind==='theory')?canonicalAliases[subject][name]:[])]);
+    const aliases=[...(kindAliases[subject+'|'+name+'|'+kind]||[]),...(Object.hasOwn(canonicalAliases[subject],name)&&(!theoryOnly[subject+'|'+name]||kind==='theory')?canonicalAliases[subject][name]:[])];
+    const specific=kindAliases[subject+'|'+name+'|'+kind]||[];
+    for(const label of specific){const item=allowed.find(x=>normal(x.title)===normal(label));if(item)return item;}
+    const shared=globalThis.veKnowledgeIndex?.resolve(subject,type,[topic,...aliases]);
     if(shared){const exact=allowed.find(item=>veHandbookKey(item)===shared.row.id);if(exact)return exact;}
     const directTitle = allowed.find(item => normal(item.title) === name);
     if (directTitle) return directTitle;
@@ -116,6 +156,7 @@
       view:kind==='theory'?'KNOWLEDGE':'FORMULA',cat:entry.cat,
       topic:veHandbookGroup(entry),key:veHandbookKey(entry),search:'',title:entry.title
     });
+    if(entry.cat!==subject)showToast('Shared ESAS formula: also applies to EE operational amplifiers.');
     const b=backButton();
     if(b){b.textContent='← Back to '+(origin==='home'?'Home':origin==='train'?'Train':'Analytics');b.hidden=false;}
     return true;

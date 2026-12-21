@@ -970,86 +970,9 @@ function calculatorSymbols(value = '') {
     }
 
 
-    let veCoachSession=null;
-    function veCoachLatest(user){
-      const latest=new Map();
-      for(const r of veReadHistory(user,'coach')){
-        if(!r?.itemId||typeof r.correct!=='boolean')continue;
-        const key=String(r.itemId),old=latest.get(key);
-        if(!old||String(r.at||'')>String(old.at||''))latest.set(key,r);
-      }
-      return latest;
-    }
-    function veCoachTopics(user) {
-      const key=(subject,topic)=>subject+'|'+veCoachTopicName({topic}).toLowerCase();
-      const topics=new Map();
-      for(const t of Object.values(computeAnalyticsBreakdown(user).byTopic)){
-        const n=t.FORMULA.attempts+t.THEORY.attempts,k=t.FORMULA.correct+t.THEORY.correct;
-        if(!n)continue;
-        topics.set(key(t.subject,t.topic),{topic:t.topic,subject:t.subject,n,k,theory:t.THEORY.attempts>=t.FORMULA.attempts,pN:0,pK:0});
-      }
-      const bank=new Map(Object.entries(EXERCISE_QUESTION_BANK).flatMap(([subject,items])=>items.map(q=>[String(q.id),{...q,subject:q.subject||subject}])));
-      for(const [id,r] of veCoachLatest(user)){
-        if(r.hints>0)continue;
-        const q=bank.get(id),subject=r.subject||q?.subject,topic=r.topic||q?.topic;
-        if(!topic||!['EE','ESAS','MATH'].includes(subject))continue;
-        const idKey=key(subject,topic);
-        if(!topics.has(idKey))topics.set(idKey,{topic,subject,n:0,k:0,theory:(r.itemType||q?.itemType)==='THEORY',pN:0,pK:0});
-        const t=topics.get(idKey);t.pN++;if(r.correct)t.pK++;
-      }
-      const score=t=>t.n?(t.pN>=3?0.7*t.k/t.n+0.3*t.pK/t.pN:t.k/t.n):t.pN?t.pK/t.pN:1;
-      return [...topics.values()].sort((a,b)=>Number(b.n>=10)-Number(a.n>=10)||score(a)-score(b)||b.n-a.n||b.pN-a.pN);
-    }
-    function veCoachTopicName(t){return String(t?.topic||'').replace(/^\[[^•]+•\s*/,'').replace(/\]$/,'').trim();}
-    function veCoachRender(user) {
-      const root=document.getElementById('ve-coach-topics'),plan=document.getElementById('ve-coach-plan');if(!root||!plan)return;
-      const certified=globalThis.veSecureQuiz?.subjectStats(user?.id);const unlocked=certified?Object.values(certified).reduce((sum,x)=>sum+x.attempts,0)>=50:Object.keys(veEvaluatedAnswers(user)).length>=50;document.getElementById('ve-coach').hidden=!unlocked;root.replaceChildren();if(!unlocked)return;const topics=veCoachTopics(user).filter(t=>t.n>0).slice(0,3);
-      plan.textContent=topics[0]?.n>=10?'Today: review your priority topic, then practice up to 10 questions.':topics.length?'Preliminary results: practice the suggested topic. At least 10 recorded quiz attempts are required before identifying a measured weakness.':'Start baseline practice. Answer at least 10 recorded quiz questions per topic to measure weak areas.';
-      for(const t of topics){
-        const row=document.createElement('div');row.className='rounded-lg border border-[#1E3A5F] p-2 space-y-1';
-        const p=document.createElement('p');p.className='text-xs text-slate-200 font-semibold';p.textContent=t.topic+(t.n?' · Quiz '+Math.round(t.k/t.n*100)+'% ('+t.n+' attempts)':' · Practice only');row.append(p);
-        const track=document.createElement('div');track.className='h-1.5 rounded-full bg-slate-700 overflow-hidden';const fill=document.createElement('div');fill.className='h-full rounded-full bg-amber-400';fill.style.width=Math.round((t.n?t.k/t.n:t.pN?t.pK/t.pN:0)*100)+'%';track.append(fill);row.append(track);
-        const note=document.createElement('p');note.className='text-[10px] text-slate-400';note.textContent=t.n<10?'Preliminary · '+t.n+' of 10 evaluated quiz attempts':'Measured topic · '+t.n+' evaluated quiz attempts';row.append(note);if(t.pN){const practice=document.createElement('p');practice.className='text-[10px] text-cyan-300';practice.textContent='Coach practice: '+t.pK+'/'+t.pN+' correct · latest unassisted answer per question';row.append(practice);}root.append(row);
-      }
-      if(veCoachSession?.owner!==user.id){veCoachSession=null;document.getElementById('ve-coach-practice').classList.add('hidden');}
-    }
-    async function veCoachFormula(){
-      const u=getActiveUser();if(!u)return;try{await globalThis.veEnsureVault();}catch{showToast('Vault guides unavailable. Retry when connected.');return;}if(getActiveUser()?.id!==u.id)return;const t=veCoachTopics(u)[0];const topic=veCoachTopicName(t);
-      const candidates=[topic,...topic.split(/\s*&\s*|\s*\/\s*/)].filter(Boolean);
-      const modes=t?.theory?['THEORY','FORMULA']:['FORMULA','THEORY'];let match=null;
-      for(const mode of modes){for(const query of candidates){const matches=veVaultData.filter(x=>x.cat===t?.subject&&(x.type||(isApplicableField(x.formula)?'FORMULA':'THEORY'))===mode&&veVaultSearchScore(x,query)>0);const item=matches.find(x=>!veLabsFormulaItems.has(x))||matches.find(x=>veCanUsePrivateFormulas());if(item){match={mode:veLabsFormulaItems.has(item)?'LABS':mode,query};break;}}if(match)break;}
-      switchTab('vault');veVaultView(match?.mode||modes[0]);setVaultCategory(t?.subject||'ALL');
-      document.getElementById('vault-topic').value='';document.getElementById('vault-search').value=match?.query||'';filterVault();
-      if(t&&!match)showToast('No exact topic guide found. Showing the subject library instead.');
-    }
-    async function veCoachStart(){
-      const u=getActiveUser();if(!u)return;
-      const t=veCoachTopics(u)[0],misses=new Set([...Object.values(u.dailyAnswers||{}).filter(a=>a?.pickedCorrect===false),...veReadHistory(u,'mistake')].map(a=>a.originalItemId).filter(Boolean));
-      for(const [id,r] of veCoachLatest(u)){if(r.correct&&!(r.hints>0))misses.delete(id);else if(!r.correct)misses.add(id);}
-      let pool=[];try{if(t)pool=await globalThis.veSecureQuiz.coachPool(t.subject,t.topic);}catch{showToast('Coach questions are temporarily unavailable.');return;}if(getActiveUser()?.id!==u.id)return;pool=pool.filter(x=>x.id&&x.question&&x.answer&&Array.isArray(x.distractors)&&new Set([x.answer,...x.distractors].map(z=>String(z).trim().toLowerCase()).filter(Boolean)).size>=4);
-      const unique=[...new Map(pool.map(x=>[x.id,x])).values()];
-      const targeted=t?unique.filter(x=>x.subject===t.subject&&veCoachTopicName(x).toLowerCase()===veCoachTopicName(t).toLowerCase()):unique;
-      if(t&&!targeted.length){showToast('No built-in questions match this topic yet.');return;}
-      const items=pickRandomItems(targeted,targeted.length).sort((a,b)=>Number(misses.has(b.id))-Number(misses.has(a.id))).slice(0,10);
-      if(t&&items.length<10)showToast('Only '+items.length+' matching questions are currently available.');
-      veCoachSession={owner:u.id,items,index:0,correct:0,answered:false,hints:0};veCoachQuestion();document.getElementById('ve-coach-practice').scrollIntoView({block:'nearest',behavior:'smooth'});
-    }
-    function veCoachQuestion(){
-      const u=getActiveUser(),s=veCoachSession,root=document.getElementById('ve-coach-practice');if(!u||!s||s.owner!==u.id)return;
-      root.classList.remove('hidden');root.replaceChildren();
-      const add=(tag,txt,cls)=>{const el=document.createElement(tag);el.textContent=txt;el.className=cls;root.append(el);return el;};
-      if(s.index>=s.items.length){add('p',s.items.length?'Session complete: '+s.correct+' / '+s.items.length:'No eligible built-in questions found.','text-sm font-bold text-emerald-300');return;}
-      const q=s.items[s.index];add('p','Question '+(s.index+1)+' / '+s.items.length+' · '+(q.topic||q.subject),'text-xs text-amber-300');add('p',q.question,'text-sm text-white');
-      const feedback=add('p','','text-xs text-slate-300');const choices=document.createElement('div');choices.className='grid gap-2';root.append(choices);
-      const vals=[...new Map([q.answer,...q.distractors].map(x=>[String(x).trim().toLowerCase(),String(x).trim()])).values()].filter(Boolean).slice(0,4);
-      for(const val of pickRandomItems(vals,vals.length)){const btn=document.createElement('button');btn.className='text-left border border-[#1E3A5F] rounded-lg p-2 text-xs text-slate-200';btn.textContent=val;choices.append(btn);btn.onclick=()=>{if(s.answered||getActiveUser()?.id!==s.owner)return;s.answered=true;const ok=val.trim().toLowerCase()===String(q.answer).trim().toLowerCase();if(ok)s.correct++;feedback.textContent=(ok?'Correct.':'Not quite.')+' Recorded answer: '+q.answer;for(const b of choices.children)b.disabled=true;hint.disabled=true;const explanation=add('div','','math-sheet-box text-xs');explanation.innerHTML=formatSolutionText(q.solution||q.steps||q.formula||q.answer);typesetMath(root);const next=add('button','Next question','text-xs font-bold text-amber-300 p-2');next.onclick=()=>{s.index++;s.answered=false;s.hints=0;veCoachQuestion();};veSaveVaultRecord('coach',{id:crypto.randomUUID(),at:new Date().toISOString(),itemId:q.id,topic:q.topic,subject:q.subject,itemType:q.itemType,correct:ok,hints:s.hints,question:q.question,chosenText:val,correctAnswer:q.answer}).then(()=>{if(getActiveUser()?.id===s.owner)veCoachRender(getActiveUser());}).catch(()=>{});};}
-      const hint=add('button','Show concept hint','text-xs text-sky-300 underline p-2');hint.onclick=()=>{if(s.answered)return;s.hints++;feedback.textContent=s.hints===1?'Identify the principle for '+(q.topic||q.subject)+'. Write down known values and required quantity.': 'Check applicable formulas, units and assumptions before selecting your answer.';if(s.hints>=2)hint.disabled=true;};typesetMath(root);
-    }
-
     function renderAnalyticsBreakdown(user) {
       if (!user) return;
       veHybridRenderStats();
-      veCoachRender(user);
       const { bySubjMode, byTopic, totalSolving, totalTheory } = computeAnalyticsBreakdown(user);
 
       const topics = Object.values(byTopic).map(t => ({topic:t.topic, subject:t.subject, attempts:t.FORMULA.attempts+t.THEORY.attempts, correct:t.FORMULA.correct+t.THEORY.correct})).filter(t=>t.attempts>=3).sort((a,b)=>a.correct/a.attempts-b.correct/b.attempts);
@@ -2490,25 +2413,77 @@ function calculatorSymbols(value = '') {
         nodes.push(current);
       }
       for (const textNode of nodes) {
-        textNode.nodeValue = normalizeEngineeringMath(textNode.nodeValue);
+        const normalized = normalizeEngineeringMath(textNode.nodeValue);
+        if (normalized !== textNode.nodeValue) textNode.nodeValue = normalized;
       }
     }
 
-    let mathRenderQueue = Promise.resolve();
-    function typesetMath(element) {
-      const root = element || document.body;
-      cleanTheoryFormatting(root);
-      const render = () => {
-        if (!root.isConnected || typeof window.MathJax?.typesetPromise !== 'function') return;
-        mathRenderQueue = mathRenderQueue.catch(() => {}).then(() => root.isConnected ? window.MathJax.typesetPromise([root]) : undefined).catch(err => console.warn('Math rendering:', err?.message || err));
-      };
-      if (typeof window.MathJax?.typesetPromise === 'function') render();
-      else {
-        const script = document.getElementById('MathJax-script');
-        const ready = () => Promise.resolve(window.MathJax?.startup?.promise).then(render).catch(() => {});
-        if (window.MathJax?.startup?.promise) ready();
-        else script?.addEventListener('load', ready, { once: true });
+    // Coalesce duplicate/overlapping render requests, and serialize MathJax work.
+    function createMathRenderScheduler({schedule, ready, normalize, render, warn}) {
+      const pending = new Set();
+      let scheduled = false, running = false;
+      function enqueue(root) {
+        if (!root?.isConnected) return;
+        pending.add(root);
+        kick();
       }
+      function kick() {
+        if (scheduled || running || !pending.size) return;
+        scheduled = true;
+        schedule(flush);
+      }
+      async function flush() {
+        scheduled = false;
+        running = true;
+        try {
+          const candidates = [...pending].filter(root => root.isConnected);
+          pending.clear();
+          const roots = candidates.filter(root => !candidates.some(other => other !== root && other.contains(root)));
+          for (const root of roots) normalize(root);
+          if (!roots.length || !await ready()) return;
+          const connected = roots.filter(root => root.isConnected);
+          if (connected.length) await render(connected);
+        } catch (err) {
+          warn(err);
+        } finally {
+          running = false;
+          kick();
+        }
+      }
+      return enqueue;
+    }
+
+    function veMathReady() {
+      const startup = window.MathJax?.startup?.promise;
+      if (startup) return Promise.resolve(startup).then(() => typeof window.MathJax?.typesetPromise === 'function');
+      if (typeof window.MathJax?.typesetPromise === 'function') return Promise.resolve(true);
+      const script = document.getElementById('MathJax-script');
+      if (!script) return Promise.resolve(false);
+      return new Promise((resolve, reject) => {
+        let timer;
+        const finish = (loaded) => {
+          clearTimeout(timer);
+          script.removeEventListener('load', onLoad);
+          script.removeEventListener('error', onError);
+          if (!loaded) { resolve(false); return; }
+          Promise.resolve(window.MathJax?.startup?.promise).then(
+            () => resolve(typeof window.MathJax?.typesetPromise === 'function'), reject);
+        };
+        const onLoad = () => finish(true), onError = () => finish(false);
+        script.addEventListener('load', onLoad, {once:true});
+        script.addEventListener('error', onError, {once:true});
+        timer = setTimeout(() => finish(false), 15000);
+      });
+    }
+    const veQueueMath = createMathRenderScheduler({
+      schedule: callback => setTimeout(callback, 0),
+      ready: veMathReady,
+      normalize: cleanTheoryFormatting,
+      render: roots => window.MathJax.typesetPromise(roots),
+      warn: err => console.warn('Math rendering:', err?.message || err)
+    });
+    function typesetMath(element) {
+      veQueueMath(element || document.body);
     }
 
     function openScannerDirectly() {
@@ -2539,6 +2514,9 @@ function calculatorSymbols(value = '') {
     }
 
     function refreshPrcCountdown() {
+      const home = document.getElementById('tab-home');
+      const shell = document.getElementById('main-app-shell');
+      if (document.hidden || !home || home.classList.contains('hidden') || shell?.classList.contains('hidden')) return;
       const sel = document.getElementById('exam-schedule-select');
       if (!sel) return;
       const targetMs = new Date(sel.value).getTime();
@@ -2550,12 +2528,13 @@ function calculatorSymbols(value = '') {
       const m = Math.floor((totalSecs % 3600) / 60);
       const s = totalSecs % 60;
 
-      document.getElementById('cd-days').textContent = String(d);
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+      for (const [id, value] of [['cd-days', String(d)], ['cd-hours', String(h).padStart(2, '0')], ['cd-mins', String(m).padStart(2, '0')], ['cd-secs', String(s).padStart(2, '0')]]) {
+        const node = document.getElementById(id);
+        if (node && node.textContent !== value) node.textContent = value;
+      }
     }
     setInterval(refreshPrcCountdown, 1000);
+    document.addEventListener('visibilitychange', refreshPrcCountdown);
 
     function fileToBase64(file, maxWidth = 1500, quality = 0.82) {
       return new Promise((resolve, reject) => {
@@ -4269,10 +4248,14 @@ function veAnswersAgree(question,a,b) {
         return false;
       }
     }
+    // Preview-only navigation guard. Platform deployment protection remains mandatory.
+    function vePreviewOwnerAllowed(expectedUid) {
+      return Boolean(expectedUid && currentAuthUser?.id === expectedUid && veAccountRole === 'owner');
+    }
     async function loadUserIntoPortal(user) {
+      const expectedPreviewUid=currentAuthUser?.id;
       await veLoadRole();
-      // This preview is restricted to the confirmed VoltEdge owner.
-      if (!currentAuthUser?.id || veAccountRole !== 'owner') {
+      if (!vePreviewOwnerAllowed(expectedPreviewUid)) {
         window.location.replace('https://voltedge-ree.vercel.app/?stable=1');
         return;
       }
@@ -4309,7 +4292,7 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
       document.getElementById('calculator-model').value = normalizeCalculatorModel(currentAuthUser?.user_metadata?.calculator_model);
-      document.getElementById('calculator-pref-status').textContent = 'Optional: tailors calculator instructions for new AI solutions. Quiz scores and saved solutions are unchanged.';
+      document.getElementById('calculator-pref-status').textContent = 'Optional: save your calculator model for supported calculator guidance. Quiz scores and saved solutions are unchanged.';
 
       document.getElementById('exam-schedule-select').value =
         String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
@@ -4381,6 +4364,7 @@ function veAnswersAgree(question,a,b) {
       });
       const activeSection = document.getElementById(`tab-${tabName}`);
       activeSection.classList.remove('hidden');
+      if(tabName === 'home') refreshPrcCountdown();
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === (tabName==='mock'?'quiz':tabName));
       });
@@ -4397,13 +4381,13 @@ function veAnswersAgree(question,a,b) {
       if (tabName === 'mock') {const panel=document.getElementById('ve-board-pilot');if(panel&&!panel.hidden){panel.open=true;window.veShowBoardPilot?.();}}
       if (tabName === 'vault') {veVaultView('MENU');}
       else veVaultViewTicket++;
-      if(tabName==='guide'||tabName==='analytics'){globalThis.veEnsureVault().then(()=>{if(tabName==='analytics'&&getActiveUser()&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});}
+      if(tabName==='guide')globalThis.veEnsureVault().catch(()=>{});
       if (tabName === 'home'||tabName === 'analytics'){window.veRefreshMockMonitor?.();globalThis.veSecureQuiz?.refreshStats();}
       if (tabName === 'analytics') {
         renderAnalyticsBreakdown(getActiveUser());
-        const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
+
       }
-      window.scrollTo({ top: 0, behavior: tabName==='vault'?'auto':'smooth' });
+      window.scrollTo({ top: 0, behavior: tabName==='vault'||window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth' });
       if(tabName!=='vault'&&tabName!=='train')typesetMath(activeSection);
     }
 
