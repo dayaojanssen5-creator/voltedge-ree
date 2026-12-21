@@ -4255,8 +4255,23 @@ function veAnswersAgree(question,a,b) {
         return false;
       }
     }
+    // Owner-only preview navigation; the preview still verifies its own role.
+    function veOpenOwnerPreview(uid) {
+      if (!uid || currentAuthUser?.id !== uid || veAccountRole !== 'owner') return false;
+      const stable = new URLSearchParams(window.location.search).get('stable') === '1';
+      const key = 've.ownerStable:' + uid;
+      if (stable) {
+        try { sessionStorage.setItem(key, '1'); } catch {}
+        return false;
+      }
+      try { if (sessionStorage.getItem(key) === '1') return false; } catch {}
+      window.location.replace('https://voltedge-bakn1ev3n-voltedge-ree.vercel.app/');
+      return true;
+    }
     async function loadUserIntoPortal(user) {
+      const ownerRouteUid = currentAuthUser?.id;
       await veLoadRole();
+      if (veOpenOwnerPreview(ownerRouteUid)) return;
       if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
