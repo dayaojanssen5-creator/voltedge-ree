@@ -1,25 +1,19 @@
+// Qualification branch only. No production credentials or environment variable fallback.
+const base="https://ezwirhcqcfkslyorvewj.supabase.co/functions/v1/qualification-api/vault-practice";
+const publishable="sb_publishable_3HYCmz22fJfvJmKNhAsRXA_FXGBokPI";
 export default async function handler(req,res){
- res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
- if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
- const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
- if(!token)return res.status(401).json({error:'Sign in required'});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
- if(!key)return res.status(503).json({error:'Practice unavailable'});
- const base=(process.env.SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').replace(/\/$/,'');
+ res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Vary','Authorization');
+ const method="POST";
+ if(req.method!==method){res.setHeader('Allow',method);return res.status(405).json({error:'Method not allowed'});}
+ const auth=req.headers?.authorization;
+ if(typeof auth!=='string'||auth.length>8192||!/^Bearer [^\s]+$/.test(auth))return res.status(401).json({error:'Sign in required'});
  try{
- let b;try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid request'});}
- const a=b?.action;if(!['sample','start','resume','answer'].includes(a))return res.status(400).json({error:'Invalid action'});
- if(a!=='answer'&&!['EE','ESAS','MATH'].includes(b.subject))return res.status(400).json({error:'Invalid subject'});
- if(a==='sample'&&(typeof b.title!=='string'||!b.title.trim()||b.title.length>300))return res.status(400).json({error:'Invalid title'});
- if(['start','resume'].includes(a)&&(typeof b.topic!=='string'||!b.topic.trim()||b.topic.length>200))return res.status(400).json({error:'Invalid topic'});
- if(a==='answer'&&(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.attempt||'')||!Number.isInteger(b.choice)||b.choice<0||b.choice>3))return res.status(400).json({error:'Invalid answer'});
- const ident=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
- if(!ident.ok)return res.status(401).json({error:'Sign in again'});
- const user=await ident.json();if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
- const rpc=a==='sample'?'ve_protected_vault_sample_phase2':'ve_vault_practice_run';
- const args=a==='sample'?{p_user:user.id,p_subject:b.subject,p_title:b.title}:{p_user:user.id,p_action:a,p_subject:a==='answer'?null:b.subject,p_topic:a==='answer'?null:b.topic,p_attempt:a==='answer'?b.attempt:null,p_choice:a==='answer'?b.choice:null};
- const r=await fetch(base+'/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify(args)});
- if(!r.ok){const e=await r.json().catch(()=>({}));return res.status(e.code==='42501'?403:e.code==='22023'?400:e.code==='23514'?409:503).json({error:e.code==='42501'?'Beta or Owner access required':e.code==='23514'?'Answer locked. Resume your attempt.':'Practice could not be loaded. Retry.'});}
- return res.status(200).json(await r.json());
- }catch{return res.status(503).json({error:'Practice temporarily unavailable'});}
+   const u=new URL(base);
+   for(const [k,v] of Object.entries(req.query||{})){if(typeof v!=='string')return res.status(400).json({error:'Invalid query'});u.searchParams.set(k,v);}
+   const body=method==='POST'?(typeof req.body==='string'?req.body:JSON.stringify(req.body??{})):undefined;
+   if(body&&body.length>32768)return res.status(413).json({error:'Request too large'});
+   const r=await fetch(u,{method,body,headers:{apikey:publishable,Authorization:auth,'Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(15000)});
+   const out=await r.json().catch(()=>null);
+   return res.status(out?r.status:503).json(out??{error:'Qualification service unavailable'});
+ }catch{return res.status(503).json({error:'Qualification service unavailable'});}
 }

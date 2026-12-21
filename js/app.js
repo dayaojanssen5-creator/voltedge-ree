@@ -2,8 +2,8 @@ const veVaultData=[];
 let veVaultDataReady=false,veVaultViewTicket=0;
 globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray(items)){veVaultData.push(...items);veVaultDataReady=true;}};
 
-    const SUPABASE_URL = 'https://lfiujwlvkwmydpvusvxa.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_jzE5PeuwXQhXcAJrBsEgoQ_rc3nLqNY';
+    const SUPABASE_URL = 'https://ezwirhcqcfkslyorvewj.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_3HYCmz22fJfvJmKNhAsRXA_FXGBokPI';
     const veRecoveryCallbackError=(()=>{const hash=new URLSearchParams(location.hash.slice(1)),query=new URLSearchParams(location.search);return hash.get('error_code')||query.get('error_code')||'';})();
     let veRecoverySessionUser=null,veRecoverySaveBusy=false,veResetRequestBusy=false,veResetNextAllowed=0;
     function veRecoveryMessage(error,fallback){
@@ -4250,13 +4250,13 @@ function veAnswersAgree(question,a,b) {
     }
     // Preview-only navigation guard. Platform deployment protection remains mandatory.
     function vePreviewOwnerAllowed(expectedUid) {
-      return Boolean(expectedUid && currentAuthUser?.id === expectedUid && veAccountRole === 'owner');
+      return Boolean(expectedUid && currentAuthUser?.id === expectedUid && currentAuthUser?.app_metadata?.ve_qa_account === true && ['owner','beta','regular'].includes(veAccountRole));
     }
     async function loadUserIntoPortal(user) {
       const expectedPreviewUid=currentAuthUser?.id;
       await veLoadRole();
       if (!vePreviewOwnerAllowed(expectedPreviewUid)) {
-        window.location.replace('https://voltedge-ree.vercel.app/?stable=1');
+        await supabaseClient.auth.signOut(); window.location.replace(window.location.origin);
         return;
       }
       if(veExpireDeck(user))await persistUserProfile(user);
