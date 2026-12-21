@@ -17,7 +17,7 @@
     vaultPromise=Promise.all([
       loadScript('/data/vault.js?v=phase2-preview-4'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
-      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/volt-train-bank.js?v=4'),loadScript('/js/vault-practice.js?v=phase2-worked-6')
+      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/volt-train-bank.js?v=phase3-1'),loadScript('/js/vault-practice.js?v=phase2-worked-6')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
     return vaultPromise;
   };
@@ -28,7 +28,7 @@
     ]);
     await loadScript('/js/secure-quiz.js?v=student-complete-1');
     await loadScript('/js/knowledge-index.js?v=2');
-    await loadScript('/js/app.js?v=phase2-preview-4');
+    await loadScript('/js/app.js?v=phase34-owner-1');
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=3').catch(error=>console.warn('Vault links unavailable:',error.message));
     loadScript('/js/study-plan.js?v=2').catch(error=>{const panel=document.getElementById('ve-study-plan');if(panel)panel.textContent='Study Plan unavailable. Reload to retry.';});
@@ -37,7 +37,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/js/volt-train-bank.js?v=4');await loadScript('/js/volt-train.js?v=6');loaded=true;observer.disconnect();}
+        try{await loadScript('/js/volt-train-bank.js?v=phase3-1');await loadScript('/js/volt-train.js?v=phase3-1');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };
@@ -63,7 +63,7 @@
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
       ['/js/owner-users.js',()=>{}],
-      ['/js/board-pilot.js?v=analytics-review-2',()=>globalThis.veShowBoardPilot?.()],
+      ['/js/board-pilot.js?v=phase4-1',()=>globalThis.veShowBoardPilot?.()],
       ['/js/mock-monitor.js?v=owner-mock-1',()=>globalThis.veRefreshMockMonitor?.()]
     ])loadScript(src).then(ready).catch(error=>console.warn('Optional section unavailable:',error.message));
     setInterval(()=>{const u=getActiveUser();if(u&&veExpireDeck(u)){persistUserProfile(u).catch(()=>{});updateExerciseProgressUI(u);if(!document.getElementById('tab-quiz')?.classList.contains('hidden'))renderExerciseQuestions(u);}},30000);

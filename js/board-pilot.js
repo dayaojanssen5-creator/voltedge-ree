@@ -68,10 +68,14 @@ window.veOpenAnalyticsMockReview=async function(attemptId){
     const title=add(header,'h3','Mock Exam review','font-heading text-lg font-bold text-white');
     title.id='ve-analytics-mock-review-title';
     const close=add(header,'button','Close','ve-analytics-action');
-    close.type='button';close.onclick=()=>dlg.close();
+    close.type='button';close.onclick=()=>clearAnalyticsMockReview();
     add(dlg,'p',score+' of '+total+' correct · Read only','text-sm text-slate-200');
     const outcomes=Array.isArray(data.review)?data.review.filter(x=>Number.isInteger(x?.number)&&['correct','incorrect','blank'].includes(x.outcome)):[];
-    if(outcomes.length){
+    if(outcomes.length===total&&outcomes.every(validReviewDetail)){
+      const group=add(dlg,'section','','space-y-2');
+      add(group,'h4','Finished questions','text-sm font-semibold text-sky-300');
+      renderCompletedItems(group,outcomes,uid,valid);
+    }else if(outcomes.length){
       const group=add(dlg,'section','','vea-mock-history-pages');
       add(group,'h4','Finished questions','text-sm font-semibold text-sky-300');
       add(group,'p','Recorded outcome by question. Mock question text and choices are not returned by the current review service.','vea-sub');
@@ -108,6 +112,41 @@ function addPracticeMath(parent, text, extraClass=''){
   }catch{/* Keep the safely inserted text when the optional formatter is unavailable. */}
   return line;
 }
+// Completed exam snapshots are read-only; older server responses retain the outcome-only view.
+const MOCK_PAGE_SIZE=5;
+function validReviewDetail(q){
+ return typeof q.question==='string'&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(o=>typeof o==='string')&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4&&(q.selectedIndex===null||Number.isInteger(q.selectedIndex)&&q.selectedIndex>=0&&q.selectedIndex<4)&&typeof q.solution==='string';
+}
+function renderCompletedItems(host,items,uid,isCurrent=()=>true){
+ let page=0;const total=Math.ceil(items.length/MOCK_PAGE_SIZE);
+ const list=add(host,'div','','space-y-3');
+ const nav=add(host,'div','','flex flex-wrap items-center justify-between gap-2 py-2');nav.setAttribute('role','navigation');nav.setAttribute('aria-label','Completed exam pages');
+ const prev=add(nav,'button','Previous','rounded-lg border border-slate-500 px-3 py-2 text-sm');prev.type='button';
+ const indicator=add(nav,'span','','text-sm text-slate-300');
+ const next=add(nav,'button','Next','rounded-lg border border-slate-500 px-3 py-2 text-sm');next.type='button';
+ const paint=()=>{
+  if(!allowed()||currentAuthUser.id!==uid||!isCurrent())return;
+  list.replaceChildren();indicator.textContent='Page '+(page+1)+' / '+total;
+  prev.disabled=page===0;next.disabled=page===total-1;
+  for(const q of items.slice(page*MOCK_PAGE_SIZE,(page+1)*MOCK_PAGE_SIZE)){
+   const card=add(list,'article','','rounded-lg border border-[#1E3A5F] p-3 space-y-2 min-w-0');
+   add(card,'p','Question '+q.number+' · '+(subjectLabel[q.subject]||q.subject)+' · '+(q.topic||''),'text-xs text-sky-300');
+   addPracticeMath(card,q.question,'text-base text-white break-words');
+   for(const [i,o] of q.options.entries()){
+    const label=String.fromCharCode(65+i)+'. '+o+(i===q.correctIndex?' · Correct answer':i===q.selectedIndex?' · Your answer':'');
+    add(card,'p',label,'rounded-lg border p-2 text-sm break-words '+(i===q.correctIndex?'border-emerald-500 text-emerald-200':i===q.selectedIndex?'border-rose-500 text-rose-200':'border-[#1E3A5F] text-slate-300'));
+   }
+   add(card,'p',q.outcome==='blank'?'Not answered':q.outcome==='correct'?'Correct':'Incorrect','text-sm font-semibold text-slate-200');
+   const detail=add(card,'details','','border-t border-[#1E3A5F] pt-2');add(detail,'summary','View solution','cursor-pointer text-sm font-semibold text-amber-300');
+   const copy=add(detail,'div','','ve-study-card space-y-2');
+   for(const line of q.solution.split(/\r?\n/).filter(Boolean))addPracticeMath(copy,line,'break-words');
+  }
+ };
+ prev.onclick=()=>{if(page>0){page--;paint();}};
+ next.onclick=()=>{if(page<total-1){page++;paint();}};
+ paint();
+}
+
 function review(data){
   setBoardStatus(data);
   const body=$('ve-board-body');body.replaceChildren();
@@ -194,9 +233,14 @@ function review(data){
     }
     const itemList=add(body,'details','','border-t border-[#1E3A5F] py-2');
     add(itemList,'summary','Question-by-question status','cursor-pointer text-sm font-semibold text-sky-300');
-    const list=add(itemList,'ol','','space-y-1');
-    const status={correct:'Correct',incorrect:'Incorrect',blank:'Blank'};
-    for(const q of items)add(list,'li',q.number+'. '+(subjectLabel[q.subject]||'')+(q.topic?' · '+q.topic:'')+' · '+status[q.outcome],'text-xs text-slate-300');
+    if(items.every(validReviewDetail)){
+      itemList.querySelector('summary').textContent='Review questions and solutions';
+      renderCompletedItems(itemList,items,uid);
+    }else{
+      const list=add(itemList,'ol','','space-y-1');
+      const status={correct:'Correct',incorrect:'Incorrect',blank:'Blank'};
+      for(const q of items)add(list,'li',q.number+'. '+(subjectLabel[q.subject]||'')+(q.topic?' · '+q.topic:'')+' · '+status[q.outcome],'text-xs text-slate-300');
+    }
   }else if(items.length){
     add(body,'p','Detailed review is unavailable. Your score is saved.','text-sm text-slate-300');
   }
@@ -204,7 +248,7 @@ function review(data){
 }
 async function start(){if(!allowed())return;stopTimer();statusSeq++;$('ve-board-start').disabled=true;const n=++seq,uid=currentAuthUser.id,body=$('ve-board-body');body.textContent='Loading protected practice…';try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'start_timed'});if(n!==seq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);if(data.status==='completed'){run=null;review(data);return;}if(data.status==='weekly_locked'){run=null;body.replaceChildren();add(body,'p','Weekly Mock Exam limit reached.','text-sm font-bold text-amber-300');add(body,'p','Next attempt: '+nextDate(data),'text-xs text-slate-300');return;}run={...data,uid,answers:{...(data.answers||{})},pending:{},saving:false,finishing:false,localDeadline:Date.now()+Math.max(0,Date.parse(data.expires_at)-Date.parse(data.server_now))};try{const prior=JSON.parse(localStorage.getItem(key())||'{}')||{};const pending=JSON.parse(localStorage.getItem(pendingKey(run))||'{}')||{};if(!data.timed){for(const [id,v] of Object.entries(prior))if(!(id in run.answers))run.pending[id]=v;}for(const [id,v] of Object.entries(pending))if(data.questions.some(q=>String(q.id)===id)&&Number.isInteger(v)&&v>=0&&v<=3)run.pending[id]=v;Object.assign(run.answers,run.pending);}catch{}render();const active=run;timer=setInterval(()=>{tick(active);if(!active.finishing&&Date.now()-(active.lastRetry||0)>10000){active.lastRetry=Date.now();flush(active);}},1000);tick(active);flush(active);window.veRefreshMockMonitor?.();}catch{if(n===seq){body.textContent='Unable to open exam. Please try again.';window.veRefreshBoardStatus?.();}}}
 let mockPage=0,mockPageKey='';
-function render(){if(!run||!allowed()||run.uid!==currentAuthUser.id)return;const body=$('ve-board-body');body.replaceChildren();const r=run;if(mockPageKey!==r.id){mockPageKey=r.id;mockPage=0;}const pages=Math.max(1,Math.ceil(r.questions.length/10));mockPage=Math.max(0,Math.min(mockPage,pages-1));const clock=add(body,'p','','text-lg font-bold font-mono text-amber-300');clock.id='ve-board-timer';add(body,'p',r.timed?'Four-hour server deadline · unanswered items score zero':'Original 24-hour deadline retained','text-xs text-slate-400');const saveInfo=add(body,'p','Answers saved on server','text-xs text-slate-400');saveInfo.id='ve-board-save-status';const p=add(body,'p','','text-xs text-amber-300');const update=()=>{const count=run.questions.filter(q=>Number.isInteger(run.answers[q.id])&&run.answers[q.id]>=0&&run.answers[q.id]<=3).length;p.textContent=count+' / '+run.questions.length+' answered · Complete to evaluate';submit.disabled=count!==run.questions.length;};for(const [offset,q] of run.questions.slice(mockPage*10,mockPage*10+10).entries()){const i=mockPage*10+offset;const section=add(body,'fieldset','','border-t border-[#1E3A5F] pt-3 space-y-2');add(section,'legend',(i+1)+'. '+q.subject+' — '+q.question,'text-sm text-white font-semibold');q.options.forEach((o,j)=>{const label=add(section,'label','','flex items-center gap-2 text-xs text-slate-200');const radio=document.createElement('input');radio.type='radio';radio.name='ve-board-'+q.id;radio.checked=run.answers[q.id]===j;radio.onchange=()=>{if(!validRun(r)||r.finishing||Date.now()>=r.localDeadline)return;r.answers[q.id]=j;r.pending[q.id]=j;save();cachePending(r);update();flush(r);};label.append(radio,document.createTextNode(o));});}
+function render(){if(!run||!allowed()||run.uid!==currentAuthUser.id)return;const body=$('ve-board-body');body.replaceChildren();const r=run;if(mockPageKey!==r.id){mockPageKey=r.id;mockPage=0;}const pages=Math.max(1,Math.ceil(r.questions.length/MOCK_PAGE_SIZE));mockPage=Math.max(0,Math.min(mockPage,pages-1));const clock=add(body,'p','','text-lg font-bold font-mono text-amber-300');clock.id='ve-board-timer';add(body,'p',r.timed?'Four-hour server deadline · unanswered items score zero':'Original 24-hour deadline retained','text-xs text-slate-400');const saveInfo=add(body,'p',Object.keys(r.pending).length?'Answers pending server save':'Answers saved on server','text-xs text-slate-400');saveInfo.id='ve-board-save-status';const p=add(body,'p','','text-xs text-amber-300');const update=()=>{const count=run.questions.filter(q=>Number.isInteger(run.answers[q.id])&&run.answers[q.id]>=0&&run.answers[q.id]<=3).length;p.textContent=count+' / '+run.questions.length+' answered · Complete to evaluate';submit.disabled=count!==run.questions.length;};for(const [offset,q] of run.questions.slice(mockPage*MOCK_PAGE_SIZE,(mockPage+1)*MOCK_PAGE_SIZE).entries()){const i=mockPage*MOCK_PAGE_SIZE+offset;const section=add(body,'fieldset','','border-t border-[#1E3A5F] pt-3 space-y-2');add(section,'legend',(i+1)+'. '+q.subject+' — '+q.question,'text-base text-white font-semibold break-words');q.options.forEach((o,j)=>{const label=add(section,'label','','flex items-center gap-2 text-sm text-slate-200 rounded-lg border border-[#1E3A5F] p-2 min-w-0 break-words');const radio=document.createElement('input');radio.type='radio';radio.name='ve-board-'+q.id;radio.checked=run.answers[q.id]===j;radio.onchange=()=>{if(!validRun(r)||r.finishing||Date.now()>=r.localDeadline)return;r.answers[q.id]=j;r.pending[q.id]=j;save();cachePending(r);update();flush(r);};label.append(radio,document.createTextNode(o));});}
 const nav=add(body,'div','','flex items-center justify-between gap-2');for(const [label,delta,disabled] of [['Previous',-1,mockPage===0],['Next',1,mockPage===pages-1]]){const btn=add(nav,'button',label,'rounded-lg border border-slate-500 px-3 py-2 text-sm');btn.type='button';btn.disabled=disabled;btn.onclick=()=>{if(!validRun(r)||r.finishing)return;mockPage+=delta;render();tick(r);body.scrollIntoView({block:'start',behavior:'auto'});};if(delta===-1)add(nav,'span','Page '+(mockPage+1)+' / '+pages,'text-sm text-slate-300');}
 const submit=add(body,'button','Submit completed exam','bg-amber-400 rounded-lg p-2 text-xs font-bold text-slate-950 w-full');submit.type='button';submit.onclick=async()=>{if(!validRun(r)||r.finishing)return;if(Date.now()>=r.localDeadline){finishExpired(r);return;}const n=++seq,id=r.id,uid=r.uid;submit.disabled=true;r.finishing=true;try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'submit',p_attempt:id,p_answers:run.answers});if(n!==seq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error(error?.message||'Unable to submit');stopTimer();try{localStorage.removeItem(key());localStorage.removeItem(pendingKey(r));}catch{}run=null;review(data);}catch(e){if(n===seq){r.finishing=false;p.textContent=e.message||'Could not submit. Try again.';submit.disabled=false;tick(r);}}};update();}
 $('ve-board-start').onclick=start;

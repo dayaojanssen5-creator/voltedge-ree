@@ -2,7 +2,7 @@
 'use strict';
 const root=document.getElementById('ve-train-root'),shell=document.getElementById('tab-train');if(!root||!shell)return;
 const bank=globalThis.veTrainBank;
-const modes={adaptive:['Adaptive Recovery','Practice new variants for review priorities from completed assessments.','◎'],recall:['Formula Recall','Retrieve the right equation without notes.','ƒ'],setup:['Problem Setup','Choose the first step before calculating.','☷'],retention:['Memory Retention','Revisit formulas on a spaced schedule.','↻'],speed:['Speed Training','Measure speed and accuracy in a drill of up to five questions.','ϟ']};
+const modes={adaptive:['Adaptive Recovery','Practice missed skills from Quiz, Mock Exam or Train.','◎'],recall:['Formula Recall','Retrieve the right equation without notes.','ƒ'],setup:['Problem Setup','Choose the first step before calculating.','☷'],retention:['Memory Retention','Revisit formulas on a spaced schedule.','↻'],speed:['Speed Training','Measure speed and accuracy in a drill of up to five questions.','ϟ']};
 const subjects={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
 let owner=null,screen='menu',mode='recall',subject='EE',source='quiz',topic='all',length=5,retentionQueue='due',ticket=0,priorities=[],loading=false,error='',session=null,wasVisible=false,panel=null,focusPriority=null,focusEntry=null;
 const uid=()=>getActiveUser()?.id||null;
@@ -10,7 +10,23 @@ const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.class
 const add=(parent,tag,cls,txt)=>{const e=element(tag,cls,txt);parent.append(e);return e;};
 function button(parent,label,action,cls='vet-btn'){const b=add(parent,'button',cls,label);b.type='button';b.onclick=action;return b;}
 const key=()=> 've-train-v1:'+owner;
-function read(){try{return JSON.parse(localStorage.getItem(key())||'{}')||{};}catch{return {};}}
+const validObj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const safeCount=x=>Number.isSafeInteger(x)&&x>0?x:0;
+const skills=['recall','setup','calc','concept'];
+const skillLabel=k=>({recall:'Formula Recall',setup:'Problem Setup',calc:'Solving',concept:'Theory'}[k]||'Solving');
+const allMethods=[...bank.methods,...bank.concepts];
+function read(){
+ let parsed;try{parsed=JSON.parse(localStorage.getItem(key())||'{}');}catch{}
+ const data=validObj(parsed)?parsed:{},cards={},missedSkills={};
+ for(const m of bank.methods){const c=data.cards?.[m.id];if(bank.cardStatus(c)!=='new')cards[m.id]=c;}
+ for(const m of allMethods){const previous=data.missedSkills?.[m.id];const found={};
+  if(validObj(data.missedSkills)){for(const k of skills){const count=safeCount(previous?.[k]);if(count&&(m.kind==='theory'?k==='concept':k!=='concept'))found[k]=count;}}
+  else {const count=safeCount(data.missed?.[m.id]);if(count)found[m.kind==='theory'?'concept':'calc']=count;}
+  if(Object.keys(found).length)missedSkills[m.id]=found;
+ }
+ const modules={};for(const k of Object.keys(modes)){modules[k]=safeCount(data.modules?.[k]);}
+ return {...data,cards,missedSkills,modules,completed:safeCount(data.completed),today:safeCount(data.today)};
+}
 function write(data){try{localStorage.setItem(key(),JSON.stringify(data));return true;}catch{return false;}}
 function state(){return read().cards||{};}
 function status(m,cards=state()){return bank.cardStatus(cards[m.id]);}
@@ -22,8 +38,14 @@ function elapsed(){return session.elapsed+(session.clock===null?0:now()-session.
 let timer=null;
 function syncClock(){if(visible())resume();else pause();const t=root.querySelector('.vet-timer');if(t&&session)t.textContent=(elapsed()/1000).toFixed(1)+' s';}
 document.addEventListener('visibilitychange',syncClock);
-function choicesSelect(parent,items,value,handler){const el=add(parent,'select','vet-select');for(const [k,label] of items){const o=add(el,'option','',label);o.value=k;}el.value=value;el.onchange=()=>handler(el.value);return el;}
-function openVault(q){const id=owner;globalThis.veEnsureVault().then(()=>{if(uid()!==id||shell.classList.contains('hidden'))return;const method=[...bank.methods,...bank.concepts].find(m=>m.id===q.id);const ref=method&&bank.reference(method);const item=ref&&veVaultData.find(x=>!veLabsFormulaItems.has(x)&&veHandbookKey(x)===ref.row.id);switchTab('vault');if(item){veRestoreVaultEntry({view:item.type==='THEORY'?'KNOWLEDGE':'FORMULA',cat:item.cat,topic:veHandbookGroup(item),key:veHandbookKey(item),search:'',title:item.title});if(ref.level==='topic')showToast('Related Vault topic — not an exact formula match.');}else showToast('No matching Vault reference yet. Browse the study library.');}).catch(()=>showToast('Vault could not load. Try again.'));}
+function choicesSelect(parent,items,value,handler){const el=add(parent,'select','vet-select');for(const [k,label] of items){const o=add(el,'option','',label);o.value=k;}el.setAttribute('aria-label','Choose topic');el.value=value;el.onchange=()=>handler(el.value);return el;}
+function vaultReference(q){const method=allMethods.find(m=>m.id===q.id);return {method,ref:method&&bank.reference(method)};}
+function vaultLabel(q){const {ref}=vaultReference(q);return !ref?'Browse Vault':ref.level==='entry'?'Open Vault':ref.level==='topic'?'Related Vault topic':'Related formula';}
+async function openVault(q){const id=owner,current=session;const {method,ref}=vaultReference(q);
+ if(!ref){if(uid()===id&&session===current&&!shell.classList.contains('hidden')){switchTab('vault');showToast('No matching Vault reference yet. Browse the study library.');}return;}
+ const ok=await globalThis.veOpenAnalyticsVault?.(ref.row.title,method.subject,ref.row.type==='THEORY'?'theory':'solving','train');
+ if(ok&&ref.level!=='entry')showToast('Related Vault reference — not an exact match.');
+}
 
 
 function selectGroup(parent,items,selected,handler){const grid=add(parent,'div','vet-segment');for(const [k,label] of Object.entries(items)){const b=button(grid,label,()=>handler(k));b.setAttribute('aria-pressed',String(k===selected));}}
@@ -31,40 +53,53 @@ function back(){pause();ticket++;loading=false;session=null;focusPriority=null;f
 async function fetchPriorities(){
  const id=owner,run=++ticket;loading=true;error='';priorities=[];render();
  try{
- if(source==='train'){const entries=Object.entries(read().missed||{});const grouped=new Map();for(const [id,wrong] of entries){const m=[...bank.methods,...bank.concepts].find(x=>x.id===id);if(!m||!Number.isFinite(wrong)||wrong<=0)continue;const kind=m.kind||'solving',k=JSON.stringify([m.subject,m.topic,kind]);const r=grouped.get(k)||{subject:m.subject,topic:m.topic,kind,wrong:0,methodIds:[]};r.wrong+=wrong;r.methodIds.push(m.id);grouped.set(k,r);}priorities=[...grouped.values()].sort((a,b)=>b.wrong-a.wrong);return;}
+ if(source==='train'){const grouped=new Map();for(const [id,record] of Object.entries(read().missedSkills)){const m=allMethods.find(x=>x.id===id);if(!m)continue;const kind=m.kind||'solving',k=JSON.stringify([m.subject,m.topic,kind]);const r=grouped.get(k)||{subject:m.subject,topic:m.topic,kind,wrong:0,methodIds:[],skillItems:[]};for(const [skill,wrong] of Object.entries(record)){r.wrong+=wrong;r.skillItems.push({id,skill,wrong});}r.methodIds.push(m.id);grouped.set(k,r);}priorities=[...grouped.values()].sort((a,b)=>b.wrong-a.wrong);return;}
  const auth=(await supabaseClient.auth.getSession())?.data?.session;if(!auth?.access_token||auth.user?.id!==id)throw Error();
  const r=await fetch('/api/analytics?mode='+source,{headers:{Authorization:'Bearer '+auth.access_token},cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const d=await r.json();
  if(d.mode!==source)throw Error();if(run!==ticket||uid()!==id)return;
- priorities=(d.priorities||[]).filter(x=>x&&subjects[x.subject]&&typeof x.topic==='string'&&x.wrong>0);
+ priorities=(Array.isArray(d.priorities)?d.priorities:[]).filter(x=>x&&subjects[x.subject]&&typeof x.topic==='string'&&['theory','solving'].includes(x.kind)&&safeCount(x.wrong)>0);
  }catch{if(run===ticket)error='Review priorities could not load. Try again.';}
  finally{if(run===ticket){loading=false;render();}}
 }
-function open(k){pause();mode=k;focusPriority=null;focusEntry=null;topic='all';length=5;retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
+function open(k){pause();mode=k;focusPriority=null;focusEntry=null;topic='all';length=5;const cards=state();retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m,cards)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
 const matches=(m,r)=>bank.match(m,r)&&(!r.methodIds||r.methodIds.includes(m.id));
 function togglePanel(k){ticket++;loading=false;error='';panel=panel===k?null:k;if(panel==='missed'){fetchPriorities();}else render();}
 function openScheduled(sub,t,queue){subject=sub;open('retention');retentionQueue=queue;topic=t;render();}
 function openPriority(r){subject=r.subject;mode='adaptive';focusPriority=r;topic='all';length=5;session=null;screen='setup';render();}
 function pool(ignoreTopic=false){let a=(mode==='adaptive'?[...bank.methods,...bank.concepts]:bank.methods).filter(m=>m.subject===subject);
- if(mode==='adaptive')a=a.filter(m=>focusPriority?matches(m,focusPriority):priorities.some(r=>matches(m,r)));
+ if(mode==='adaptive'){
+ const selected=focusPriority?[focusPriority]:priorities;
+ a=a.filter(m=>selected.some(r=>matches(m,r)));
+ if(source==='train')a=a.flatMap(m=>selected.flatMap(r=>matches(m,r)?(r.skillItems||[]).filter(x=>x.id===m.id).map(x=>({...m,drillKind:x.skill,priorityWrong:x.wrong})):[]));
+ }
  if(mode==='retention'){const cards=state();a=a.filter(m=>status(m,cards)===retentionQueue);}
  if(focusEntry)a=a.filter(m=>bank.methodsForEntry(focusEntry).some(x=>x.id===m.id));
  return ignoreTopic||topic==='all'?a:a.filter(m=>m.topic===topic);}
+const drillIdentity=(id,skill)=>id+':'+skill;
+const defaultKind=()=>mode==='recall'||mode==='retention'?'recall':mode==='setup'?'setup':'calc';
+const methodSkill=m=>m.kind==='theory'?'concept':m.drillKind||defaultKind();
+const isRecall=q=>q?.drillKind==='recall';
 function start(retryIds=null){
- let available=pool();if(retryIds)available=available.filter(m=>retryIds.includes(m.id));if(!available.length)return;
- const kind=mode==='recall'||mode==='retention'?'recall':mode==='setup'?'setup':'calc';
+ if(!['setup','done'].includes(screen)||uid()!==owner)return;
+ let available=pool();if(retryIds)available=available.filter(m=>retryIds.includes(drillIdentity(m.id,methodSkill(m))));if(!available.length)return;
  const count=Math.min(mode==='speed'?5:length,available.length);
  const previous=session?.questions||[],variant=Math.floor(Math.random()*9);
  available=bank.shuffle(available);
- if(mode==='adaptive')available.sort((a,b)=>Math.max(...priorities.filter(r=>matches(b,r)).map(x=>x.wrong))-Math.max(...priorities.filter(r=>matches(a,r)).map(x=>x.wrong)));
- const questions=available.slice(0,count).map((m,i)=>{let v=(variant+i)%9;const old=previous.find(q=>q.id===m.id);if(old?.variant===v)v=(v+1)%9;return {...bank.make(m,kind,v),kind:m.kind||'solving',variant:v};});
- session={questions,index:0,correct:0,answer:null,revealed:mode!=='recall'&&mode!=='retention',clock:null,elapsed:0,responses:[],saved:true};screen='session';resume();render();
+ if(mode==='adaptive'){const rank=m=>m.priorityWrong??Math.max(0,...priorities.filter(r=>matches(m,r)).map(x=>x.wrong));available.sort((a,b)=>rank(b)-rank(a));}
+ const questions=available.slice(0,count).map((m,i)=>{let v=(variant+i)%9;const skill=methodSkill(m),old=previous.find(q=>q.id===m.id&&q.drillKind===skill);if(old?.variant===v)v=(v+1)%9;let q=bank.make(m,skill,v);
+ // Prefer a genuinely different prompt when a method has an alternate scenario.
+ if(old&&q.prompt===old.prompt&&skill!=='recall'){for(let step=1;step<9;step++){const next=(v+step)%9;const candidate=bank.make(m,skill,next);if(candidate.prompt!==old.prompt){q=candidate;v=next;break;}}}
+ return {...q,kind:m.kind||'solving',variant:v};});
+ session={questions,index:0,correct:0,answer:null,revealed:!isRecall(questions[0]),clock:null,elapsed:0,responses:[],saved:true};screen='session';resume();render();
 }
 function record(q,correct){if(q.kind==='theory')return true;const s=read(),cards=s.cards||{};cards[q.id]=bank.schedule(cards[q.id],correct);s.cards=cards;return write(s);}
-function recordMiss(q,correct){const s=read();s.missed=s.missed||{};if(correct){if(['recall','retention','setup'].includes(mode))return true;if(!Object.hasOwn(s.missed,q.id))return true;delete s.missed[q.id];}else s.missed[q.id]=(Number(s.missed[q.id])||0)+1;return write(s);}
-function answer(choice){if(!session||session.answer!==null||uid()!==owner)return;const q=session.questions[session.index],correct=choice===q.answer;
+function recordMiss(q,correct){const s=read(),record=s.missedSkills[q.id]||{},skill=q.drillKind;if(!skills.includes(skill))return false;
+ if(correct){if(!record[skill])return true;delete record[skill];}else record[skill]=Math.min(Number.MAX_SAFE_INTEGER,safeCount(record[skill])+1);
+ if(Object.keys(record).length)s.missedSkills[q.id]=record;else delete s.missedSkills[q.id];return write(s);}
+function answer(choice,expected,index){if(screen!=='session'||!session||session!==expected||session.index!==index||session.answer!==null||!session.revealed||uid()!==owner)return;const q=session.questions[session.index];if(!q.choices.includes(choice))return;const correct=choice===q.answer;
  pause();session.answer=choice;session.correct+=Number(correct);session.responses.push({q,correct,seconds:session.elapsed/1000});
- if(mode==='recall'||mode==='retention')session.saved=record(q,correct)&&session.saved;session.saved=recordMiss(q,correct)&&session.saved;render();}
-function advance(){if(!session||session.answer===null)return;if(session.index+1>=session.questions.length){screen='done';const s=read();s.completed=(s.completed||0)+1;const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now());s.today=s.day===day?(s.today||0)+1:1;s.day=day;s.modules=s.modules||{};s.modules[mode]=(s.modules[mode]||0)+1;session.saved=write(s)&&session.saved;}else{session.index++;session.answer=null;session.revealed=mode!=='recall'&&mode!=='retention';session.elapsed=0;resume();}render();}
+ if(isRecall(q))session.saved=record(q,correct)&&session.saved;session.saved=recordMiss(q,correct)&&session.saved;render();}
+function advance(expected,index){if(screen!=='session'||!session||session!==expected||session.index!==index||session.answer===null||uid()!==owner)return;if(session.index+1>=session.questions.length){screen='done';const s=read();s.completed=(s.completed||0)+1;const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now());s.today=s.day===day?(s.today||0)+1:1;s.day=day;s.modules=s.modules||{};s.modules[mode]=(s.modules[mode]||0)+1;session.saved=write(s)&&session.saved;}else{session.index++;session.answer=null;session.revealed=!isRecall(session.questions[session.index]);session.elapsed=0;resume();}render();}
 function render(){
  clearInterval(timer);timer=null;root.replaceChildren();if(!owner)return;
  if(screen==='menu'){
@@ -85,7 +120,7 @@ function render(){
  else if(!priorities.length)add(section,'p','vet-note',source==='train'?'No outstanding Train misses on this device.':'Complete an assessment to identify topics to improve.');
  else for(const [sub,label] of Object.entries(subjects)){const rows=priorities.filter(r=>r.subject===sub);if(!rows.length)continue;add(section,'h4','',label);
  for(const kind of ['theory','solving']){const group=rows.filter(r=>r.kind===kind);if(!group.length)continue;add(section,'h5','vet-kind-heading',kind==='theory'?'Theory':'Solving');
- for(const r of group){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);const actions=add(row,'div','vet-missed-actions');if(supported)button(actions,'Practice ›',()=>openPriority(r));button(actions,'Review in Vault ›',async()=>{const id=owner;const ok=await globalThis.veOpenAnalyticsVault?.(r.topic,r.subject,r.kind,'train');if(!ok&&uid()===id&&!shell.classList.contains('hidden'))switchTab('vault');});}}}
+ for(const r of group){const supported=[...bank.methods,...bank.concepts].some(m=>matches(m,r));const row=add(section,'div','vet-missed-row');const detail=add(row,'div','');add(detail,'strong','',r.topic);if(r.skillItems?.length)add(detail,'small','vet-note',[...new Set(r.skillItems.map(x=>skillLabel(x.skill)))].join(' · '));const actions=add(row,'div','vet-missed-actions');if(supported)button(actions,'Practice ›',()=>openPriority(r));button(actions,'Review in Vault ›',async()=>{const id=owner;const ok=await globalThis.veOpenAnalyticsVault?.(r.topic,r.subject,r.kind,'train');if(!ok&&uid()===id&&!shell.classList.contains('hidden'))switchTab('vault');});}}}
 
  }}
  const paths={adaptive:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12ZM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',recall:'M5 4h14v16H5zM8 8h8M8 12h8M8 16h5',setup:'M4 6l2 2 3-4M11 6h9M4 12l2 2 3-4M11 12h9M4 18l2 2 3-4M11 18h9',retention:'M20 7a9 9 0 1 0 1 9M20 3v5h-5',speed:'M9 2h6M12 2v3M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 10v5l3 2'};
@@ -102,7 +137,7 @@ function render(){
  }
  add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;focusEntry=null;render();});
  if(mode==='retention'){const cards=state(),all=bank.methods.filter(m=>m.subject===subject);selectGroup(card,{due:'Due ('+all.filter(m=>status(m,cards)==='due').length+')',new:'Not yet scheduled ('+all.filter(m=>status(m,cards)==='new').length+')'},retentionQueue,k=>{retentionQueue=k;topic='all';render();});
- add(card,'p','vet-note','Methods enter your review schedule after recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards retry after 10 minutes.');
+ add(card,'p','vet-note','Start with Formula Recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards wait 10 minutes.');
  }
  const all=pool(true);const topics=bank.orderedTopics(subject,all);if(topic!=='all'&&!topics.includes(topic))topic='all';
  if(topics.length){add(card,'h4','','Choose topic');choicesSelect(card,[['all','All available topics'],...topics.map(x=>[x,x])],topic,k=>{topic=k;render();});}
@@ -118,19 +153,19 @@ function render(){
  const hits=session.responses.filter(r=>r.correct),missed=session.responses.filter(r=>!r.correct);
  if(mode==='speed'){add(card,'p','','Average active response time: '+(session.responses.reduce((a,r)=>a+r.seconds,0)/session.questions.length).toFixed(1)+' s');add(card,'p','',hits.length?'Correct-answer average: '+(hits.reduce((a,r)=>a+r.seconds,0)/hits.length).toFixed(1)+' s':'No correct answers yet. Focus on accuracy first.');}
  add(card,'p','vet-note',session.correct===session.questions.length?'Excellent work. Keep building consistency.':'Every mistake gives you a specific topic to work on.');
- if(missed.length){add(card,'h4','','Review next');for(const r of missed){const row=add(card,'div','vet-result-row');add(row,'span','',r.q.topic+' · '+(r.q.kind==='theory'?'Concept':'Solving'));button(row,'Open Vault',()=>openVault(r.q));}if(mode!=='retention')button(card,'Retry missed methods',()=>start(missed.map(r=>r.q.id)));}
+ if(missed.length){add(card,'h4','','Review next');for(const r of missed){const row=add(card,'div','vet-result-row');add(row,'span','',r.q.topic+' · '+skillLabel(r.q.drillKind));button(row,vaultLabel(r.q),()=>openVault(r.q));}if(mode!=='retention')button(card,'Retry missed methods',()=>start(missed.map(r=>drillIdentity(r.q.id,r.q.drillKind))));}
  add(card,'p','vet-note',session.saved?'Your training progress is saved on this device.':'Device storage unavailable; this session may not be saved.');
  button(card,'Back to Train',back,'vet-primary');button(card,'New drill',()=>open(mode));return;}
- const q=session.questions[session.index];add(card,'p','vet-note',q.topic+' · '+(session.index+1)+' of '+session.questions.length);
- const progress=add(card,'progress','vet-progress');progress.max=session.questions.length;progress.value=session.index+Number(session.answer!==null);
+ const current=session,index=session.index,q=session.questions[index];add(card,'p','vet-note',q.topic+' · '+skillLabel(q.drillKind)+' · '+(index+1)+' of '+session.questions.length);
+ const progress=add(card,'progress','vet-progress');progress.setAttribute('aria-label','Drill progress');progress.max=session.questions.length;progress.value=session.index+Number(session.answer!==null);
  if(mode==='speed'){add(card,'p','vet-timer',(elapsed()/1000).toFixed(1)+' s');if(session.answer===null)timer=setInterval(syncClock,200);}
  add(card,'h4','vet-question',q.prompt);
- if(!session.revealed){add(card,'p','vet-note','Recall the equation before viewing the options.');button(card,'Show choices',()=>{session.revealed=true;render();},'vet-primary');return;}
+ if(!session.revealed){add(card,'p','vet-note','Recall the equation before viewing the options.');button(card,'Show choices',()=>{if(screen==='session'&&session===current&&session.index===index&&uid()===owner){session.revealed=true;render();}},'vet-primary');return;}
  const choices=add(card,'div','vet-choices');
- q.choices.forEach((c,i)=>{const b=button(choices,String.fromCharCode(65+i)+'. '+c,()=>answer(c));b.disabled=session.answer!==null;if(session.answer!==null){if(c===q.answer)b.classList.add('vet-correct');else if(c===session.answer)b.classList.add('vet-wrong');}});
- if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);if(mode==='recall'||mode==='retention'){const c=state()[q.id];if(c)add(feedback,'p','vet-note','Next review: '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}).format(c.due));}button(card,session.index+1===session.questions.length?'Finish drill':'Next question',advance,'vet-primary');}
+ q.choices.forEach((c,i)=>{const b=button(choices,String.fromCharCode(65+i)+'. '+c,()=>answer(c,current,index));b.disabled=session.answer!==null;if(session.answer!==null){if(c===q.answer)b.classList.add('vet-correct');else if(c===session.answer)b.classList.add('vet-wrong');}});
+ if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);if(isRecall(q)){const c=state()[q.id];if(c)add(feedback,'p','vet-note','Next review: '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}).format(c.due));}button(card,session.index+1===session.questions.length?'Finish drill':'Next question',()=>advance(current,index),'vet-primary');}
 }
-function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible){if(screen==='menu'&&panel==='missed')fetchPriorities();else render();}if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
+function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';subject='EE';topic='all';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible){if(screen==='menu'&&panel==='missed')fetchPriorities();else render();}if(!vis){clearInterval(timer);timer=null;}wasVisible=vis;}
 globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;open(task.mode);if(task.entry&&bank.methodsForEntry(task.entry).some(x=>x.subject===subject)){focusEntry=task.entry;render();}};
 new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();globalThis.veTrainApplyTarget();
 })();

@@ -4271,6 +4271,11 @@ function veAnswersAgree(question,a,b) {
     }
     async function loadUserIntoPortal(user) {
       await veLoadRole();
+      // This preview is restricted to the confirmed VoltEdge owner.
+      if (!currentAuthUser?.id || veAccountRole !== 'owner') {
+        window.location.replace('https://voltedge-ree.vercel.app/');
+        return;
+      }
       if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
