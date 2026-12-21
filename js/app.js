@@ -4273,7 +4273,7 @@ function veAnswersAgree(question,a,b) {
       await veLoadRole();
       // This preview is restricted to the confirmed VoltEdge owner.
       if (!currentAuthUser?.id || veAccountRole !== 'owner') {
-        window.location.replace('https://voltedge-ree.vercel.app/');
+        window.location.replace('https://voltedge-ree.vercel.app/?stable=1');
         return;
       }
       if(veExpireDeck(user))await persistUserProfile(user);

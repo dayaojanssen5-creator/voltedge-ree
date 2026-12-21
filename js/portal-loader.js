@@ -28,7 +28,7 @@
     ]);
     await loadScript('/js/secure-quiz.js?v=student-complete-1');
     await loadScript('/js/knowledge-index.js?v=2');
-    await loadScript('/js/app.js?v=phase34-owner-1');
+    await loadScript('/js/app.js?v=phase34-owner-2');
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=3').catch(error=>console.warn('Vault links unavailable:',error.message));
     loadScript('/js/study-plan.js?v=2').catch(error=>{const panel=document.getElementById('ve-study-plan');if(panel)panel.textContent='Study Plan unavailable. Reload to retry.';});
