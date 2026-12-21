@@ -4177,7 +4177,7 @@ function veAnswersAgree(question,a,b) {
           if(error)throw error;
           if(!valid())return;
           for(const row of data||[]){
-            const item=row.entry;
+            const item=row.entry?.phase1_preview||row.entry;
             if(!item||item.type!=='FORMULA'||!item.title||veVaultData.some(x=>x.title===item.title))continue;
             veVaultData.push(item);veLabsFormulaItems.add(item);
           }

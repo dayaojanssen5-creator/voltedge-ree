@@ -15,7 +15,7 @@
   globalThis.veEnsureVault=()=>{
     if(vaultPromise)return vaultPromise;
     vaultPromise=Promise.all([
-      loadScript('/data/vault.js?v=phase2-workflow-3'),
+      loadScript('/data/vault.js?v=phase2-preview-4'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
       loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/volt-train-bank.js?v=4'),loadScript('/js/vault-practice.js?v=phase2-worked-6')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
@@ -28,7 +28,7 @@
     ]);
     await loadScript('/js/secure-quiz.js?v=student-complete-1');
     await loadScript('/js/knowledge-index.js?v=2');
-    await loadScript('/js/app.js?v=phase2-workflow-3');
+    await loadScript('/js/app.js?v=phase2-preview-4');
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=3').catch(error=>console.warn('Vault links unavailable:',error.message));
     loadScript('/js/study-plan.js?v=2').catch(error=>{const panel=document.getElementById('ve-study-plan');if(panel)panel.textContent='Study Plan unavailable. Reload to retry.';});

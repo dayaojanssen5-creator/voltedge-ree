@@ -16,7 +16,7 @@ export default async function handler(req,res){
  const ident=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
  if(!ident.ok)return res.status(401).json({error:'Sign in again'});
  const user=await ident.json();if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
- const rpc=a==='sample'?'ve_protected_vault_sample':'ve_vault_practice_run';
+ const rpc=a==='sample'?'ve_protected_vault_sample_phase2':'ve_vault_practice_run';
  const args=a==='sample'?{p_user:user.id,p_subject:b.subject,p_title:b.title}:{p_user:user.id,p_action:a,p_subject:a==='answer'?null:b.subject,p_topic:a==='answer'?null:b.topic,p_attempt:a==='answer'?b.attempt:null,p_choice:a==='answer'?b.choice:null};
  const r=await fetch(base+'/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify(args)});
  if(!r.ok){const e=await r.json().catch(()=>({}));return res.status(e.code==='42501'?403:e.code==='22023'?400:e.code==='23514'?409:503).json({error:e.code==='42501'?'Beta or Owner access required':e.code==='23514'?'Answer locked. Resume your attempt.':'Practice could not be loaded. Retry.'});}
