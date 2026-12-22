@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="VoltEdge REE"><rect width="512" height="512" fill="#101A30"/><g color="#FFFFFF" transform="translate(43 92) scale(2.13)"><g id="mark" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74 48 C55 35 40 30 24 29 V109 C43 111 56 116 72 128"/>
+    <path d="M126 48 C145 35 160 30 176 29 V109 C157 111 144 116 128 128"/>
+    <path d="M8 47 V128 H43 Q52 128 63 135"/>
+    <path d="M192 47 V128 H157 Q148 128 137 135"/>
+    <path fill="#FFB31B" stroke="none" d="M122 14 L82 77 H105 L81 139 L135 65 H110 Z"/>
+  </g></g></svg>

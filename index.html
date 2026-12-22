@@ -12,8 +12,9 @@
   <meta property="og:description" content="Powering Future REEs. Practice engineering problems, explore formulas and review AI-assisted solutions. Free public beta." />
   <meta property="og:url" content="https://voltedge-ree.vercel.app/" />
   <meta name="twitter:card" content="summary" />
-  <link rel="icon" type="image/webp" href="/logo.png.webp" />
-  <link rel="apple-touch-icon" href="/logo.png.webp" />
+  <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/logo-v2-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo-v2-180.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <script>
@@ -79,15 +80,15 @@
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
 
-    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img src="/logo.png.webp" alt="" width="48" height="48"><strong>VOLT<span>EDGE</span> REE</strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
+    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img src="/logo-v2.svg" alt="" width="48" height="48"><strong>VoltEdge <span style="color:#FFB31B">REE</span></strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
     <!-- AUTH SCREEN -->
     <div id="auth-screen" class="hidden flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden flex items-center justify-center mb-2.5" style="background:#0B2035">
-            <img src="/logo.png.webp" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
+            <img src="/logo-v2.svg" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
           </div>
-          <h1 class="text-2xl font-black tracking-tight text-white">VOLT<span class="text-amber-400">EDGE</span> REE</h1>
+          <h1 class="text-2xl font-black tracking-tight text-white">VoltEdge <span style="color:#FFB31B">REE</span></h1>
           <p class="text-xs text-slate-400 mt-1">Upload one problem photo to see formulas, shortcuts, calculator keys &amp; steps</p>
         </div>
 
@@ -216,12 +217,11 @@
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0" style="background:#0B2035">
-              <img src="/logo.png.webp" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
+              <img src="/logo-v2.svg" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="font-heading font-extrabold text-sm tracking-wider text-white">VOLT<span class="text-amber-400">EDGE</span></span>
-                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">REE</span>
+                <span class="font-heading font-extrabold text-sm tracking-tight text-white whitespace-nowrap">VoltEdge <span style="color:#FFB31B">REE</span></span>
               </div>
               <p id="header-welcome" class="text-[11px] text-slate-400 truncate">Welcome back, <span class="text-slate-200 font-medium">Future Engr.</span></p><p class="ve-home-date" id="ve-home-date"></p>
             </div>
