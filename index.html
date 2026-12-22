@@ -13,8 +13,8 @@
   <meta property="og:url" content="https://voltedge-ree.vercel.app/" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" type="image/svg+xml" href="/favicon-v2.svg" />
-  <link rel="icon" type="image/png" sizes="512x512" href="/logo-v2-512.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/logo-v2-180.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/logo-v3-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo-v3-180.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 
   <script>
@@ -75,20 +75,34 @@
 <link rel="stylesheet" href="/css/student-redesign.css?v=2">
 <link rel="stylesheet" href="/css/volt-responsive.css?v=1">
 <link rel="stylesheet" href="/css/study-plan.css?v=5">
+<style id="ve-brand-sizing-v3">
+.ve-brand-header{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.ve-brand-header-mark{display:block;width:56px;height:44px;object-fit:contain;flex:none}
+.ve-brand-copy{flex:1 1 auto;min-width:0}
+.ve-brand-title{display:block;white-space:nowrap;font-size:17px;line-height:1.15;letter-spacing:-.025em}
+.ve-brand-copy #header-welcome{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ve-brand-auth-mark{display:block;width:136px;height:101px;object-fit:contain;margin:0 auto 8px}
+.ve-brand-auth-title{font-size:28px;line-height:1.15}
+#ve-session-loading .ve-session-inner .ve-brand-session-mark{width:72px;height:54px;object-fit:contain}
+@media(max-width:479px){.ve-brand-title{font-size:clamp(14px,4.25vw,17px)}}
+@media(max-width:359px){.ve-brand-header{gap:8px}.ve-brand-header-mark{width:48px;height:40px}.ve-brand-title{font-size:14px}.ve-brand-auth-title{font-size:26px}}
+#main-app-shell>header .ve-brand-header{gap:10px}
+#main-app-shell .ve-brand-copy #header-welcome,#main-app-shell:has(#tab-home:not(.hidden)) .ve-brand-copy #header-welcome{font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:#94a3b8}
+#main-app-shell .ve-brand-copy .ve-home-date{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:359px){#main-app-shell>header .ve-brand-header{gap:8px}}
+</style>
 </head>
 <body class="pcb-pattern">
 
   <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
 
-    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img src="/logo-v2.svg" alt="" width="48" height="48"><strong>VoltEdge <span style="color:#FFB31B">REE</span></strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
+    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img class="ve-brand-session-mark" src="/logo-v3-mark.svg" alt="" width="72" height="54"><strong>VoltEdge <span style="color:#FFB31B">REE</span></strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
     <!-- AUTH SCREEN -->
     <div id="auth-screen" class="hidden flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
       <div class="w-full max-w-md space-y-5">
         <div class="text-center">
-          <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden flex items-center justify-center mb-2.5" style="background:#0B2035">
-            <img src="/logo-v2.svg" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
-          </div>
-          <h1 class="text-2xl font-black tracking-tight text-white">VoltEdge <span style="color:#FFB31B">REE</span></h1>
+          <img src="/logo-v3-mark.svg" alt="" class="ve-brand-auth-mark" width="136" height="101" />
+          <h1 class="ve-brand-auth-title font-black tracking-tight text-white">VoltEdge <span style="color:#FFB31B">REE</span></h1>
           <p class="text-xs text-slate-400 mt-1">Upload one problem photo to see formulas, shortcuts, calculator keys &amp; steps</p>
         </div>
 
@@ -215,13 +229,11 @@
       <!-- Clean Header -->
       <header class="px-3 sm:px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
         <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center shrink-0" style="background:#0B2035">
-              <img src="/logo-v2.svg" alt="VoltEdge REE logo" class="w-full h-full object-contain" />
-            </div>
-            <div class="min-w-0">
+          <div class="ve-brand-header">
+            <img src="/logo-v3-mark.svg" alt="" class="ve-brand-header-mark" width="56" height="44" />
+            <div class="ve-brand-copy">
               <div class="flex items-center gap-1.5">
-                <span class="font-heading font-extrabold text-sm tracking-tight text-white whitespace-nowrap">VoltEdge <span style="color:#FFB31B">REE</span></span>
+                <span class="ve-brand-title font-heading font-extrabold text-white">VoltEdge <span style="color:#FFB31B">REE</span></span>
               </div>
               <p id="header-welcome" class="text-[11px] text-slate-400 truncate">Welcome back, <span class="text-slate-200 font-medium">Future Engr.</span></p><p class="ve-home-date" id="ve-home-date"></p>
             </div>
