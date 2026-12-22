@@ -4265,7 +4265,7 @@ function veAnswersAgree(question,a,b) {
         return false;
       }
       try { if (sessionStorage.getItem(key) === '1') return false; } catch {}
-      window.location.replace('https://voltedge-ahyfrlhtm-voltedge-ree.vercel.app/');
+      window.location.replace('https://voltedge-8q4q9bzxx-voltedge-ree.vercel.app/');
       return true;
     }
     async function loadUserIntoPortal(user) {
