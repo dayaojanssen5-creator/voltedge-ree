@@ -173,3 +173,69 @@
 #tab-vault #vault-list .ve-vault-equation-card .ve-standalone-equation{overflow-x:auto;max-width:100%;min-width:0}
 #tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"][display="true"]{display:block;max-width:100%;overflow-x:auto!important;text-align:left!important}
 #tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"]>svg{display:block;max-width:none;margin-inline:auto!important}
+
+/* Standalone calculator examples: compact disclosure rows, legible study copy. */
+#main-app-shell #tab-vault #ve-hub-caltech{
+  margin-top:6px;padding:10px 12px;border-radius:11px;min-width:0;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>summary{
+  min-height:44px;display:list-item;box-sizing:border-box;padding:7px 0;
+  font-size:clamp(18px,1.7vw,21px);line-height:1.3;font-weight:750;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>p{
+  margin:5px 0 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>p:nth-of-type(2){
+  font-size:14px;line-height:1.5;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>div{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:9px;align-items:start;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>div>details{
+  padding:0;margin:0;min-width:0;border-radius:8px;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>div>details>summary{
+  font-size:16px;line-height:1.35;font-weight:700;min-height:44px;
+  box-sizing:border-box;padding:9px 10px;overflow-wrap:anywhere;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>div>details>p{
+  margin:0;padding:0 10px 8px;font-size:15px;line-height:1.5;overflow-wrap:anywhere;
+}
+#main-app-shell #tab-vault #ve-hub-caltech>div>details>p:first-of-type{
+  padding-top:5px;font-size:16px;
+}
+@media(min-width:740px){
+  #main-app-shell #tab-vault #ve-hub-caltech>div{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  #main-app-shell #tab-vault #ve-hub-caltech>div>details>summary{font-size:17px}
+  #main-app-shell #tab-vault #ve-hub-caltech>div>details[open]{grid-column:1/-1}
+  #main-app-shell #tab-vault #ve-hub-caltech>p{font-size:16px}
+  #main-app-shell #tab-vault #ve-hub-caltech>p:nth-of-type(2){font-size:15px}
+  #main-app-shell #tab-vault #ve-hub-caltech>div>details>p{font-size:16px}
+}
+
+/* The navigator must reserve space for its topics in the normal flow.
+   An absolutely positioned list collapses when the reader is short. */
+#tab-vault .ve-handbook-nav{
+  display:block;align-self:start;position:relative;top:auto;max-height:none;
+  overflow:visible;min-width:0;min-height:0;
+}
+#tab-vault .ve-handbook-nav>summary{
+  display:list-item;list-style:revert;cursor:pointer;min-height:44px;
+  padding:6px;line-height:1.35;overflow-wrap:anywhere;
+}
+#tab-vault .ve-handbook-nav>summary span{line-height:1.35;overflow-wrap:anywhere}
+#tab-vault .ve-handbook-nav[open] #ve-handbook-topics{
+  position:static;inset:auto;max-height:min(52vh,440px);
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  scrollbar-width:thin;min-width:0;
+}
+#tab-vault .ve-handbook-group>summary{min-height:44px;overflow-wrap:anywhere}
+#tab-vault .ve-handbook-entry{font-size:14px;line-height:1.4;min-height:44px;padding:8px}
+@media(min-width:1024px){
+  #tab-vault .ve-handbook-nav[open] #ve-handbook-topics{max-height:min(64vh,640px)}
+}
+@media(max-width:767px){
+  #tab-vault .ve-handbook-nav[open] #ve-handbook-topics{max-height:min(44vh,360px)}
+}
