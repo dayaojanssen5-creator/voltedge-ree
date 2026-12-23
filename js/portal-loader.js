@@ -50,7 +50,7 @@
       const ensureAnalytics=()=>{
         if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
         loadingAnalytics=true;
-        Promise.all([loadScript('/js/analytics-panel.js?v=3'),loadScript('/js/analytics-vault.js?v=3')])
+        Promise.all([loadScript('/js/analytics-panel.js?v=compact-layout-1'),loadScript('/js/analytics-vault.js?v=3')])
           .then(()=>{analyticsLoaded=true;observer.disconnect();})
           .catch(error=>console.warn('Analytics module unavailable:',error.message))
           .finally(()=>{loadingAnalytics=false;});

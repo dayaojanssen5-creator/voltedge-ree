@@ -1,0 +1,175 @@
+/* Content-first student layout; loaded after phase6-polish.
+   Existing IDs, hidden states, actions and accessible focus rules remain intact. */
+#main-app-shell{--ve-compact-surface:#142438;--ve-compact-inner:#0f1e31;--ve-compact-line:#2a4059;--ve-compact-muted:#b5c3d4}
+#main-app-shell #screen-container{padding-top:12px}
+#main-app-shell #screen-container>div:first-child{max-width:1120px}
+#main-app-shell :is(#tab-home,#tab-vault,#tab-train,#tab-quiz,#tab-mock,#tab-analytics){min-width:0}
+#main-app-shell :is(.ve-page-heading,.vet-heading,.ve-analytics-heading,.ve-quiz-title){margin-block:0 8px!important;width:100%;padding:0}
+#main-app-shell :is(.ve-page-heading,.vet-heading,.ve-analytics-heading,.ve-quiz-title) h2{color:#f1f5f9;font-size:clamp(25px,2.4vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.025em}
+#main-app-shell :is(.ve-page-heading,.vet-heading,.ve-analytics-heading,.ve-quiz-title)>p{font-size:14px;line-height:1.4;color:var(--ve-compact-muted);margin-top:3px}
+#main-app-shell :is(.ve-home-card,.vet-card,.vet-overview,.vea-box,#exercise-level-gate,#ve-board-pilot,.ve-vault-discovery){background:var(--ve-compact-surface);border-color:var(--ve-compact-line);border-radius:11px;box-shadow:none}
+#main-app-shell :is(.vea-rating,.ve-review){background:linear-gradient(125deg,#142438,#182e43)}
+#main-app-shell .vea-priority-card{border-left:3px solid #deb44a}
+#main-app-shell :is(.ve-home-select,.ve-profile-menu>summary,.ve-inline-info>summary,.ve-vault-personal-panel>summary,.vea-history>summary,.vea-priority-button){min-height:44px}
+#main-app-shell .ve-profile-menu>summary{min-width:44px}
+#main-app-shell .vea-history>summary,#tab-vault .ve-vault-personal-panel>summary{display:flex;align-items:center}
+#tab-home .ve-home-streak-date{display:block;font-size:11.5px;color:#a4b8ce;margin-top:2px}
+#tab-home .ve-home-streak-info{min-width:0;display:flex;flex-direction:column}
+#main-app-shell #tab-home:not(.hidden){gap:8px;align-items:start}
+#main-app-shell #tab-home>.ve-home-card,#main-app-shell #tab-home .ve-home-column>.ve-home-card{padding:12px;min-width:0;height:auto;min-height:0;box-sizing:border-box}
+#main-app-shell #tab-home>.ve-countdown{gap:5px}
+#tab-home .ve-home-clock>div{padding:3px 2px}
+#tab-home .ve-home-clock .ve-home-muted{font-size:12px;line-height:1.25}
+#tab-home .ve-countdown #ve-home-streak-card{padding:6px 9px}
+#tab-home .ve-exam-meta{gap:4px;padding-top:6px}
+#tab-home .ve-exam-meta-row{gap:6px;align-items:flex-start}
+#tab-home .ve-exam-meta-row svg{margin-top:3px}
+#tab-home .ve-exam-meta :is(span,p){font-size:12px;line-height:1.35}
+#main-app-shell #tab-home .ve-review{position:relative;overflow:hidden;isolation:isolate;justify-content:flex-start;gap:4px}
+#tab-home .ve-review .ve-review-content{gap:5px}
+#tab-home .ve-review .ve-review-content h3{font-size:clamp(21px,2.3vw,26px);line-height:1.2}
+#tab-home .ve-review .ve-review-content .ve-home-track{margin:4px 0!important}
+#tab-home .ve-review .ve-resume{min-height:44px;margin-top:5px;padding-block:8px}
+#main-app-shell #tab-home :is(.ve-goal,.ve-ready,.ve-recommended,.ve-weekly,.ve-announcements){gap:4px;justify-content:flex-start}
+#tab-home .ve-ready>.ve-readiness-ring{width:78px;height:78px;margin:4px auto}
+#tab-home .ve-ready>.ve-readiness-ring>div{width:66px;height:66px}
+#tab-home .ve-ready .ve-home-action{margin-top:0}
+#ve-study-plan{gap:7px}
+#ve-study-plan .vep-note{line-height:1.35;margin-block:0}
+
+/* Vault hub; keep expanded details usable at 320px and below. */
+#main-app-shell #tab-vault>.compact-vault-header{position:relative;display:flex!important;align-items:center;justify-content:space-between;flex-wrap:nowrap;text-align:left;gap:8px;margin:0}
+#tab-vault .compact-vault-title{min-width:0}
+#tab-vault .compact-vault-header #ve-vault-role{font-size:13px;margin-top:3px}
+#tab-vault .compact-vault-header .ve-inline-heading{margin:0;flex:none}
+#tab-vault .compact-vault-header .ve-inline-info>summary{display:flex;align-items:center;white-space:normal;max-width:130px;font-size:13px}
+#tab-vault .compact-vault-header .ve-inline-info p{width:min(260px,calc(100vw - 40px));max-width:260px}
+#main-app-shell #tab-vault #ve-vault-menu:not(.hidden){gap:8px!important}
+#tab-vault #ve-vault-menu .ve-hub-group{margin:0}
+#tab-vault #ve-vault-menu .ve-hub-grid{gap:6px}
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid>button{min-height:58px!important;row-gap:1px!important;padding:8px 26px 8px 10px!important;background:var(--ve-compact-inner);border-radius:10px}
+#tab-vault #ve-vault-menu .ve-hub-grid>button p{font-size:13px;line-height:1.3}
+#tab-vault #ve-vault-menu .ve-hub-grid>button strong{line-height:1.25}
+#tab-vault .ve-hub-group>h3{margin:4px 0 5px!important}
+#tab-vault .ve-vault-subject-picker{margin:4px 0 6px!important}
+#tab-vault .ve-vault-discovery{padding:10px}
+#tab-vault .ve-vault-personal-panel{padding-block:0!important}
+
+/* Training tiles retain their existing actions and all labels. */
+#ve-train-root{gap:8px}
+#tab-train .vet-overview{padding:10px}
+#tab-train .vet-stat{min-width:0}
+#tab-train .vet-stat small{font-size:12px;line-height:1.3}
+#tab-train .vet-stat strong{font-size:25px;line-height:1.1}
+#tab-train .vet-grid{gap:6px}
+#tab-train .vet-tile{min-height:59px;padding:8px;gap:8px;border-radius:10px;box-shadow:none}
+#tab-train .vet-icon{width:34px;height:34px}
+#tab-train .vet-copy{gap:2px}
+#tab-train .vet-copy small{font-size:13px;line-height:1.3;color:var(--ve-compact-muted)}
+
+/* Quiz setup and Mock. Do not override subject or type selection states. */
+#main-app-shell :is(#tab-quiz,#tab-mock)>.ve-quiz-title{width:100%;max-width:1000px;text-align:left;margin-inline:auto}
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch{min-height:48px;padding:8px 10px;box-shadow:none}
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch.is-active{background:#352e20;border-color:#d7a840}
+#main-app-shell #tab-quiz #exercise-level-gate{padding:12px}
+#tab-quiz #exercise-level-gate .ve-quiz-subject-grid{gap:6px!important}
+#tab-quiz #exercise-level-gate .ve-quiz-step{margin:8px 0 4px!important}
+#main-app-shell #tab-quiz #exercise-level-gate .ve-regular-modes>button{min-height:44px}
+#tab-quiz #exercise-level-gate> :not([hidden])~:not([hidden]){margin-top:7px!important}
+#tab-quiz #ve-quiz-eval-note{margin-top:6px;font-size:12px}
+#tab-quiz aside{margin-top:3px;font-size:12px;padding-inline:0}
+#tab-quiz .gate-subj-card p{font-size:13px;line-height:1.3}
+#tab-quiz .gate-subj-card>div>span:last-child{font-size:12px}
+#tab-mock #ve-board-pilot{padding:12px}
+#tab-mock #ve-board-pilot>summary{min-height:44px;font-size:16px;display:list-item}
+#tab-mock #ve-board-pilot> :not([hidden])~:not([hidden]){margin-top:7px}
+#tab-mock #ve-board-pilot p{font-size:13px;line-height:1.4}
+#tab-mock #ve-board-body:empty,#tab-mock #ve-board-reset:empty{display:none}
+#tab-mock #ve-board-start{min-height:44px;font-size:14px}
+
+/* Analytics: score then review action. Counts come only from the existing API. */
+#tab-analytics .ve-analytics-kicker{display:none}
+#ve-analytics-panel{gap:8px}
+#main-app-shell #ve-analytics-panel .vea-box{padding:12px}
+#ve-analytics-panel :is(.vea-grid,.vea-summary-layout,.vea-priority-grid){gap:8px}
+#ve-analytics-panel .vea-summary-layout{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;align-items:start}
+#ve-analytics-panel .vea-hero{gap:10px;min-height:0}
+#ve-analytics-panel .vea-hero-dial{width:82px}
+#ve-analytics-panel .vea-rating-text{font-size:15px}
+#ve-analytics-panel .vea-stat-strip{margin-top:8px;padding-top:8px}
+#ve-analytics-panel .vea-stat-strip>div{padding-block:0}
+#ve-analytics-panel :is(.vea-strength-pair,.vea-subject-grid){margin-top:6px}
+#ve-analytics-panel :is(.vea-strength-pair,.vea-subject-grid) .vea-dial{width:65px;margin-bottom:3px}
+#ve-analytics-panel .vea-priority-grid{margin-top:6px}
+#ve-analytics-panel .vea-priority-grid section{padding:5px;align-self:start}
+#ve-analytics-panel .vea-priority-grid h4{font-size:13px;line-height:1.3;margin:3px 0}
+#ve-analytics-panel .vea-priority-button{min-height:44px;margin-top:4px;padding:6px 8px;background:var(--ve-compact-inner);border-color:var(--ve-compact-line);border-radius:10px}
+#ve-analytics-panel .vea-priority-subject{display:block;color:#b0bfd0;font-size:12px;line-height:1.25;font-weight:400}
+#ve-analytics-panel .vea-priority-wrong{color:#b8c9df;font-size:12px}
+#ve-analytics-panel .vea-priority-topic{min-width:0}
+#ve-analytics-panel .vea-history>summary{cursor:pointer}
+
+@media(max-width:767px){
+ #main-app-shell>header .ve-brand-header{gap:6px}
+ #main-app-shell>header .ve-brand-actions{gap:4px}
+ #main-app-shell>header #ve-header-streak-badge{padding-inline:6px}
+ #tab-quiz #exercise-level-gate .space-y-1{margin-block:0!important}
+ #main-app-shell #tab-home>.ve-goal{padding:10px}
+ #tab-vault .ve-vault-role{font-size:13px}
+ #tab-quiz .ve-quiz-title p,#tab-mock .ve-quiz-title p{font-size:13px}
+ #main-app-shell #tab-quiz #exercise-level-gate .gate-subj-card{min-height:60px!important;padding:7px 10px 7px 49px!important;gap:2px!important}
+ #tab-quiz #exercise-level-gate .ve-quiz-subject-icon{width:32px!important;height:32px!important;left:10px!important;font-size:15px}
+ #tab-quiz #exercise-level-gate .gate-subj-card p{font-size:12px!important}
+ #tab-quiz #exercise-level-gate>div:first-child>div>span{display:none} /* desktop keyboard tips only */
+ #ve-analytics-panel .vea-priority-grid section h4{display:none}
+ #ve-analytics-panel .vea-priority-grid section{border:0;background:transparent;padding:0}
+ #ve-analytics-panel .vea-hero-dial{width:72px!important}
+}
+@media(min-width:768px){
+ #ve-analytics-panel .vea-summary-layout{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ve-analytics-panel .vea-summary-strength{grid-column:2;grid-row:1}
+ #ve-analytics-panel .vea-summary-layout>.vea-priority-card{grid-column:1/-1;grid-row:2}
+}
+@media(min-width:900px){
+ #main-app-shell #tab-home.ve-compact-columns:not(.hidden){display:block}
+ #main-app-shell #tab-home.ve-compact-columns>.ve-countdown{margin-bottom:10px}
+ #tab-home .ve-home-columns{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:10px;align-items:start}
+ #tab-home .ve-home-column{display:flex;flex-direction:column;gap:10px;min-width:0}
+ #main-app-shell #tab-home .ve-home-column>.ve-home-card{padding:14px;margin:0;background:var(--ve-compact-surface);border:1px solid var(--ve-compact-line);border-radius:11px;box-shadow:none}
+ #main-app-shell #tab-home .ve-home-column>.ve-review{background:linear-gradient(125deg,#142438,#182e43)}
+ #tab-home .ve-home-column>.ve-home-card{display:flex;flex-direction:column;gap:4px}
+ #main-app-shell #tab-home .ve-home-column>.ve-ready{display:grid;grid-template-columns:minmax(0,1fr) 90px;grid-template-areas:"heading ring" "note ring" "action ring";gap:2px 8px;align-items:center;text-align:left}
+ #tab-home .ve-home-column .ve-ready .ve-home-top{grid-area:heading;align-items:start;justify-content:flex-start;text-align:left}
+ #tab-home .ve-home-column .ve-ready>p{grid-area:note}
+ #tab-home .ve-home-column .ve-ready>.ve-readiness-ring{grid-area:ring;margin:0}
+ #tab-home .ve-home-column .ve-ready .ve-home-action{grid-area:action;justify-self:start}
+ #tab-home .ve-home-column .ve-weekly .ve-resume{margin-top:8px;width:auto}
+ #tab-home .ve-countdown #ve-home-streak-card{flex-direction:row;align-items:center;justify-content:space-between;padding:10px}
+ #tab-quiz #exercise-level-gate .gate-subj-card{min-height:90px!important;padding:10px!important}
+ #tab-quiz #exercise-level-gate .ve-quiz-subject-icon{width:32px;height:32px}
+ #main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid>button{min-height:64px!important}
+ #tab-train .vet-tile{min-height:64px}
+ #ve-analytics-panel .vea-hero-dial{width:96px}
+ #ve-analytics-panel .vea-hero-dial strong{font-size:30px}
+ #ve-analytics-panel .vea-strength-pair .vea-dial{width:75px}
+ #ve-analytics-panel .vea-subject-grid .vea-dial{width:70px}
+}
+@media(min-width:1024px){
+ #tab-train .vet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Long equations remain horizontally scrollable inside their own card. */
+#tab-vault .ve-handbook-layout{align-items:start}
+#tab-vault #vault-list .ve-formula-pair{align-items:start}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback,.ve-vault-equation-card){min-width:0;max-width:100%}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback,.ve-vault-equation-card) mjx-container[jax="SVG"][display="true"]{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;text-align:left!important}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback,.ve-vault-equation-card) mjx-container[jax="SVG"][display="true"]>svg{display:block;max-width:none;margin-inline:auto}
+#tab-vault #vault-list .ve-vault-equation-card{overflow-x:auto}
+#main-app-shell :is(button,select,input,summary,[tabindex="0"]):focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+@media(max-width:767px){
+ #main-app-shell :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea){font-size:16px}
+ #tab-vault .ve-vault-subjects>.vault-cat-btn,#tab-vault #vault-list .ve-entry-bookmark{min-height:44px}
+ #tab-vault #vault-list .ve-vault-equation-card{padding:9px 11px;font-size:clamp(18px,4.5vw,22px)}
+}
+#tab-vault #vault-list .ve-vault-equation-card .ve-standalone-equation{overflow-x:auto;max-width:100%;min-width:0}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"][display="true"]{display:block;max-width:100%;overflow-x:auto!important;text-align:left!important}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"]>svg{display:block;max-width:none;margin-inline:auto!important}
