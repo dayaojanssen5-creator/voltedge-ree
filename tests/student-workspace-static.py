@@ -20,7 +20,7 @@ review=panel[panel.index('async function openQuizReview'):panel.index('function 
 assert "action:'page'" in review and "action:'answer'" not in review
 assert 'deck.completed!==true' in review and 'deck.attempt!==item.id' in review
 assert 'session.user.id!==identity' in review
-assert "node('small','',number(r.wrong)+' wrong')" not in panel
+assert "const count=number(r.wrong)" in panel and "count+' wrong ›'" in panel
 assert 'lower.append(subjectCard(rows),chart(result))' in panel
 assert "root.append(top,encouragement(result)" in panel
 dashboard=(root/'js/study-dashboard.js').read_text()

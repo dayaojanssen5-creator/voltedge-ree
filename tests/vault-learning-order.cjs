@@ -28,7 +28,7 @@ const labOrder=labs.slice().sort(context.veHandbookSort).map(x=>x.title);
 assert.deepEqual(labOrder,['Linearity and superposition','Differential equation','Free and forced response','Force analogy','Transfer function','Signal flow graph']);
 for(const item of labs)context.veLabsFormulaItems.delete(item);
 const promoted=cards.filter(i=>context.veHandbookTopShortcut(i));
-assert.equal(promoted.length,30);assert.equal(Object.keys(shortcuts).length,30);
+assert.equal(promoted.length,36);assert.equal(Object.keys(shortcuts).length,36);
 for(const i of promoted){const shortcut=context.veHandbookTopShortcut(i);assert(shortcut.note.length>20);assert(shortcut.formula.startsWith('$$'));assert.notEqual(shortcut.formula,i.formula);assert.equal((context.veHandbookTopShortcutHtml(shortcut).match(/Shortcut formula/g)||[]).length,1);}
 assert.equal(context.veHandbookTopShortcut({cat:'EE',type:'THEORY',title:"Ohm's law and basic DC power"}),null);
 context.veLabsFormulaItems.add(promoted[0]);assert.equal(context.veHandbookTopShortcut(promoted[0]),null);
@@ -64,4 +64,4 @@ approx(2000/(50-30),100);
 approx(13/2*(2*6+12*4),390);
 approx(6*Math.exp(-.3*2),3.2928698165641586);
 approx(Math.hypot(3,4),5);
-console.log('PASS: 348 exact entries, 35 groups, 200 formulas, 148 theory; 30 conditioned shortcuts; numerical equivalence spot checks.');
+console.log('PASS: 348 exact entries, 35 groups, 200 formulas, 148 theory; 36 conditioned shortcuts; numerical equivalence spot checks.');

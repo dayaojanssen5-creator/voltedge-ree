@@ -59,9 +59,9 @@ function scoreCard(data){
  const latestScore=latest?accuracy(number(latest.correct),number(latest.total)):null;
  const value=mode==='quiz'?(typeof data.estimatedPercent==='number'?data.estimatedPercent:null):latestScore;
  const top=node('div','vea-hero'),labels=node('div');
- const title=mode==='quiz'?'Projected REE Rating':'Mock Exam Rating';
+ const title=mode==='quiz'?'Regular Quiz Practice Estimate':'Mock Exam Score';
  labels.append(node('h3','vea-title',title),node('p','vea-rating-text',value==null&&latest&&mode==='quiz'?'Complete all three subjects':rating(value)));
- const note=mode==='quiz'?'Unofficial · Based on completed Regular Quiz results':latest?(latest.correct+' of '+latest.total+' correct'+(stamp(latest.date,'medium')?' · '+stamp(latest.date,'medium'):'')):names[mode]+' results appear after a completed attempt.';
+ const note=mode==='quiz'?'Based on completed Regular Quizzes. Not an official REE rating.':latest?(latest.correct+' of '+latest.total+' correct'+(stamp(latest.date,'medium')?' · '+stamp(latest.date,'medium'):'')):names[mode]+' results appear after a completed attempt.';
  labels.append(node('p','vea-sub',note));
  if(mode==='mock'&&elapsed(latest?.durationSeconds))labels.append(node('p','vea-sub',elapsed(latest.durationSeconds)));
  top.append(dial([[value,mint]],pct(value),'vea-hero-dial'),labels);box.append(top);
@@ -76,6 +76,7 @@ function strengths(rows){
  for(const kind of modes){
   const r=rollup(rows.filter(x=>x.kind===kind)),value=accuracy(r.correct,r.answered),item=node('div');
   item.append(dial([[value,kind==='theory'?blue:mint]],pct(value)),node('h4','',kinds[kind]),node('small','vea-sub',r.answered?r.correct+' / '+r.answered+' correct':'No graded answers'));
+  if(r.answered>0&&r.answered<3)item.append(node('small','vea-sub vea-block','Needs more evidence'));
   if(r.blank)item.append(node('small','vea-sub vea-block',r.blank+' blank'));
   pair.append(item);
  }
@@ -84,13 +85,14 @@ function strengths(rows){
 function subjectCard(rows){
  const box=card('Subject Performance'),grid=node('div','vea-subject-grid');
  for(const [key,label] of Object.entries(subjects)){
-  const sub=rows.filter(r=>r.subject===key),all=rollup(sub),values=modes.map(kind=>{
-   const r=rollup(sub.filter(x=>x.kind===kind));return accuracy(r.correct,r.answered);
-  });
+  const sub=rows.filter(r=>r.subject===key),all=rollup(sub),kindTotals=modes.map(kind=>rollup(sub.filter(x=>x.kind===kind))),values=kindTotals.map(r=>accuracy(r.correct,r.answered));
   const item=node('div');
   const ring=dial([[values[0],mint],[values[1],blue]],pct(accuracy(all.correct,all.answered)));ring.setAttribute('role','img');
   ring.setAttribute('aria-label',label+': Solving '+pct(values[0])+', Theory '+pct(values[1]));
-  item.append(ring,node('h4','',label));grid.append(item);
+  item.append(ring,node('h4','',label));
+  if(all.answered>0&&all.answered<3)item.append(node('small','vea-sub vea-block','Needs more evidence'));
+  else for(const [i,r] of kindTotals.entries())if(r.answered>0&&r.answered<3)item.append(node('small','vea-sub vea-block',kinds[modes[i]]+': Needs more evidence'));
+  grid.append(item);
  }
  const legend=node('div','vea-legend');legend.append(node('span','solving','Solving · outer'),node('span','theory','Theory · inner'));
  box.append(grid,legend);return box;
@@ -164,7 +166,8 @@ function priorities(rows){
   const ul=node('ul'),showAll=pref.expanded.has(kind);
   for(const r of showAll?selected:selected.slice(0,5)){
    const li=node('li'),b=button(null,()=>openVault(r.topic,r.subject,r.kind,b,status),'vea-priority-button');
-   b.append(node('span','',r.topic),node('small','',(subjects[r.subject]||r.subject)+' ›'));li.append(b);ul.append(li);
+   const label=node('span','vea-priority-topic',r.topic);label.append(node('span','vea-priority-subject',subjects[r.subject]||r.subject));
+   const count=number(r.wrong);b.append(label,node('small','vea-priority-wrong',count+' wrong ›'));li.append(b);ul.append(li);
   }
   if(!selected.length)pane.append(node('p','vea-sub','No topics to review.'));
   else pane.append(ul);
@@ -269,9 +272,10 @@ function render(){
   return;
  }
  const rows=mode==='mock'&&Array.isArray(result.latestGroups)?result.latestGroups:result.groups;
- const top=node('div','vea-grid'),lower=node('div','vea-grid'),left=node('div','vea-left');
- top.append(scoreCard(result),strengths(rows));lower.append(subjectCard(rows),chart(result));
- root.append(top,encouragement(result),lower,priorities(result.priorities),historyCard(result));
+ const top=node('div','vea-summary-layout'),lower=node('div','vea-grid');
+ const score=scoreCard(result),priority=priorities(result.priorities),strength=strengths(rows);strength.classList.add('vea-summary-strength');
+ top.append(score,priority,strength);lower.append(subjectCard(rows),chart(result));
+ root.append(top,encouragement(result),lower,historyCard(result));
 }
 const getAuth=()=>typeof supabaseClient!=='undefined'?supabaseClient?.auth:null;
 async function refresh(){

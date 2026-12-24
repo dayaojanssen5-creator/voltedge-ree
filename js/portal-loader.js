@@ -17,7 +17,7 @@
     vaultPromise=Promise.all([
       loadScript('/data/vault.js?v=phase2-preview-4'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
-      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/volt-train-bank.js?v=phase5-3'),loadScript('/js/vault-practice.js?v=phase2-worked-6')
+      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/volt-train-bank.js?v=qa7-2'),loadScript('/js/vault-practice.js?v=phase2-worked-6')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
     return vaultPromise;
   };
@@ -26,9 +26,9 @@
       loadScript('/js/scan-access.js?v=retired-1'),
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
-    await loadScript('/js/secure-quiz.js?v=phase6-1');
+    await loadScript('/js/secure-quiz.js?v=qa7-2');
     await loadScript('/js/knowledge-index.js?v=2');
-    await loadScript('/js/app.js?v=release-owner-qualification-1');
+    await loadScript('/js/app.js?v=qa7-2');
     await loadScript('/js/progress-sync.js?v=phase5-sync-1').catch(()=>{});
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/js/analytics-vault.js?v=phase5-3').catch(error=>console.warn('Vault links unavailable:',error.message));
@@ -38,7 +38,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/js/volt-train-bank.js?v=phase5-3');await loadScript('/js/volt-train.js?v=phase5-sync-1');loaded=true;observer.disconnect();}
+        try{await loadScript('/js/volt-train-bank.js?v=qa7-2');await loadScript('/js/volt-train.js?v=phase5-sync-1');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };
@@ -51,7 +51,7 @@
       const ensureAnalytics=()=>{
         if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
         loadingAnalytics=true;
-        Promise.all([loadScript('/js/analytics-panel.js?v=4'),loadScript('/js/analytics-vault.js?v=phase5-3')])
+        Promise.all([loadScript('/js/analytics-panel.js?v=qa7-2'),loadScript('/js/analytics-vault.js?v=phase5-3')])
           .then(()=>{analyticsLoaded=true;observer.disconnect();})
           .catch(error=>console.warn('Analytics module unavailable:',error.message))
           .finally(()=>{loadingAnalytics=false;});

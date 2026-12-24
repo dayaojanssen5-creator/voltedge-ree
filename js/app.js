@@ -4286,7 +4286,7 @@ function veAnswersAgree(question,a,b) {
 
       document.getElementById('header-welcome').innerHTML = `Welcome back, <span class="text-slate-200 font-medium">Future Engr. ${firstName}</span>`;
       veRenderStreak(user);
-      const homeDate=document.getElementById('ve-home-date');if(homeDate)homeDate.textContent=new Intl.DateTimeFormat('en-PH',{weekday:'long',month:'long',day:'numeric',timeZone:'Asia/Manila'}).format(new Date());
+      const homeDate=document.getElementById('ve-home-date');if(homeDate)homeDate.textContent=new Intl.DateTimeFormat('en-PH',{weekday:'short',month:'short',day:'numeric',timeZone:'Asia/Manila'}).format(new Date());
 
       document.getElementById('profile-initials').textContent = initials;
       document.getElementById('profile-name').textContent = user.name;
