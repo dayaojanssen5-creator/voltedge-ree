@@ -74,7 +74,7 @@ function pool(ignoreTopic=false){let a=(mode==='adaptive'?[...bank.methods,...ba
  if(source==='train')a=a.flatMap(m=>selected.flatMap(r=>matches(m,r)?(r.skillItems||[]).filter(x=>x.id===m.id).map(x=>({...m,drillKind:x.skill,priorityWrong:x.wrong})):[]));
  }
  if(mode==='retention'){const cards=state();a=a.filter(m=>status(m,cards)===retentionQueue);}
- if(focusEntry)a=a.filter(m=>bank.methodsForEntry(focusEntry).some(x=>x.id===m.id));
+ if(focusEntry){const ids=new Set(bank.methodsForEntry(focusEntry).map(x=>x.id));a=a.filter(m=>ids.has(m.id));}
  return ignoreTopic||topic==='all'?a:a.filter(m=>m.topic===topic);}
 const drillIdentity=(id,skill)=>id+':'+skill;
 const defaultKind=()=>mode==='recall'||mode==='retention'?'recall':mode==='setup'?'setup':'calc';
@@ -144,7 +144,7 @@ function render(){
  const all=pool(true);const topics=bank.orderedTopics(subject,all);if(topic!=='all'&&!topics.includes(topic))topic='all';
  if(topics.length){add(card,'h4','','Choose topic');choicesSelect(card,[['all','All available topics'],...topics.map(x=>[x,x])],topic,k=>{topic=k;render();});}
  if(focusEntry){const ref=globalThis.veKnowledgeIndex?.byId(focusEntry);if(ref)add(card,'p','vet-note','Formula: '+ref.title);button(card,'Show all formulas in subject',()=>{focusEntry=null;render();});}
- const p=pool();
+ const p=topic==='all'?all:all.filter(m=>m.topic===topic);
  if(mode==='adaptive'&&!p.length)add(card,'p','vet-note',priorities.length?'No matching drills for this selection. Select another subject or review in Vault.':'No review priorities yet. Complete an assessment first.');
  if(mode==='retention'&&!p.length)add(card,'p','vet-note',retentionQueue==='due'?'No scheduled reviews due now. Introduce unscheduled methods or come back later.':'All formulas in this selection have been introduced.');
  if(mode!=='speed'&&p.length){add(card,'h4','','Session length');selectGroup(card,{'5':'Up to 5','10':'Up to 10','15':'Up to 15'},String(length),k=>{length=Number(k);render();});}

@@ -24,10 +24,12 @@
   try{
     await Promise.all([
       loadScript('/js/scan-access.js?v=retired-1'),
-      loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
+      loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{}),
+      // These modules only register functions and static metadata at load time.
+      // They can download together, but app.js must execute after all required modules.
+      loadScript('/js/secure-quiz.js?v=qa7-2'),
+      loadScript('/js/knowledge-index.js?v=2')
     ]);
-    await loadScript('/js/secure-quiz.js?v=qa7-2');
-    await loadScript('/js/knowledge-index.js?v=2');
     await loadScript('/js/app.js?v=qa7-2');
     await loadScript('/js/progress-sync.js?v=phase5-sync-1').catch(()=>{});
     loadScript('/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
@@ -38,7 +40,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/js/volt-train-bank.js?v=qa7-2');await loadScript('/js/volt-train.js?v=phase5-sync-1');loaded=true;observer.disconnect();}
+        try{await loadScript('/js/volt-train-bank.js?v=qa7-2');await loadScript('/js/volt-train.js?v=qa7-perf-1');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };
