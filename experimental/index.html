@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>VoltEdge REE — Experimental</title>
+  <meta name="description" content="VoltEdge REE is an independent review and study guide for aspiring Registered Electrical Engineers in the Philippines, with practice quizzes, engineering formulas, solutions, analytics and optional AI-assisted tools. Free beta access." />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VoltEdge REE" />
+  <meta property="og:title" content="VoltEdge REE | Free Electrical Engineering Board Exam Reviewer" />
+  <meta property="og:description" content="Powering Future REEs. Practice engineering problems, explore formulas and review AI-assisted solutions. Free public beta." />
+  
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="/experimental/favicon-v2.svg" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/experimental/logo-v3-512.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/experimental/logo-v3-180.png" />
+  <!-- Fetch the application early; portal-loader still controls execution order. -->
+  <link rel="preload" as="script" href="/experimental/js/app.js?v=exp-release-1">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' },
+      options: { ignoreHtmlClass: 'tex2jax_ignore' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/experimental/css/main.css?v=study-contrast-1-phase2-notation-3">
+  <link rel="stylesheet" href="/experimental/css/study-refinement.css?v=2">
+
+
+
+
+
+
+
+
+<style>
+@media (max-width: 767px) {
+#tab-vault > :not([hidden]) ~ :not([hidden]), #tab-analytics > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
+#ve-vault-menu { gap: 6px; }
+#ve-vault-menu > button { align-content: start; vertical-align: top; padding: 8px 10px; min-height: 48px; }
+#ve-vault-menu > button > strong { display: block; }
+#ve-vault-menu > button > p { margin-top: 3px; }
+#ve-vault-library > :not([hidden]) ~ :not([hidden]) { margin-top: 6px; }
+#ve-vault-library > p { padding: 6px 8px; }
+#ve-vault-back h3 { margin-top: 4px; }
+#vault-search { padding-top: 8px; padding-bottom: 8px; min-height: 44px; }
+#tab-analytics > div.rounded-2xl { padding: 10px; }
+}
+</style>
+<style>
+#tab-vault > div:first-child { position: relative; justify-content: center; text-align: center; }
+#tab-vault > div:first-child > #vault-count-badge { position: absolute; right: 0; top: 0; }
+#tab-vault > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
+#ve-vault-back #ve-vault-ethics { margin-top: 6px; }
+#ve-vault-back h3 { margin-top: 6px; }
+@media(max-width: 767px) { #tab-vault > div:first-child { flex-wrap: wrap; gap: 4px; } #tab-vault > div:first-child > #vault-count-badge { position: static; } }
+</style>
+<style>
+.ve-page-heading{text-align:center;display:block!important;margin-block:12px 16px}.ve-page-heading h2{font-size:clamp(20px,2vw,24px);line-height:1.3}.ve-page-heading p{font-size:13px;margin-top:4px}.ve-inline-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:12px}.ve-inline-heading h3{font-size:16px}.ve-inline-heading.hidden{display:none}.ve-inline-info{position:relative;font-size:13px;color:#cbd5e1;text-align:right}.ve-inline-info summary{cursor:pointer;list-style:none}.ve-inline-info p{position:absolute;z-index:20;right:0;width:min(260px,80vw);margin-top:6px;padding:12px;background:#112240;border:1px solid #475569;border-radius:10px;text-align:left;line-height:1.55}.ve-dashboard-stats{align-items:stretch}.ve-dashboard-stats>*{min-width:0;height:100%}
+
+
+</style>  <link rel="stylesheet" href="/experimental/css/analytics-panel.css?v=study-refinement-2">
+<link rel="stylesheet" href="/experimental/css/student-workspace.css?v=4">
+<link rel="stylesheet" href="/experimental/css/home.css?v=shared-countdown-2">
+<link rel="stylesheet" href="/experimental/css/student-redesign.css?v=2">
+<link rel="stylesheet" href="/experimental/css/volt-responsive.css?v=1">
+<link rel="stylesheet" href="/experimental/css/study-plan.css?v=5">
+<link rel="stylesheet" href="/experimental/css/phase6-polish.css?v=1">
+<style id="ve-brand-sizing-v3">
+.ve-brand-header{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-width:0}
+.ve-brand-header-mark{display:block;width:56px;height:44px;object-fit:contain;flex:none}
+.ve-brand-copy{flex:1 1 auto;min-width:0}
+.ve-brand-title{display:block;white-space:nowrap;font-size:17px;line-height:1.15;letter-spacing:-.025em}
+.ve-brand-copy #header-welcome{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ve-brand-auth-mark{display:block;width:136px;height:101px;object-fit:contain;margin:0 auto 8px}
+.ve-brand-auth-title{font-size:28px;line-height:1.15}
+#ve-session-loading .ve-session-inner .ve-brand-session-mark{width:72px;height:54px;object-fit:contain}
+@media(max-width:479px){.ve-brand-title{font-size:clamp(14px,4.25vw,17px)}}
+@media(max-width:359px){.ve-brand-header{gap:8px}.ve-brand-header-mark{width:48px;height:40px}.ve-brand-title{font-size:14px}.ve-brand-auth-title{font-size:26px}}
+#main-app-shell>header .ve-brand-header{gap:10px}
+#main-app-shell .ve-brand-copy #header-welcome,#main-app-shell:has(#tab-home:not(.hidden)) .ve-brand-copy #header-welcome{font-size:11px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;color:#94a3b8}
+#main-app-shell .ve-brand-copy .ve-home-date{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:359px){#main-app-shell>header .ve-brand-header{gap:8px}}
+</style>
+<style id="ve-brand-greeting-v5">
+#main-app-shell .ve-brand-copy #header-welcome>span{display:inline;font-size:inherit;line-height:inherit;font-weight:650;color:#E2E8F0}
+#main-app-shell>header .ve-brand-actions{align-items:center}
+#tab-home #ve-home-streak-card .ve-home-streak-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+#tab-home #ve-home-streak-card .ve-home-streak-date{display:block;font-size:11.5px;font-weight:400;line-height:1.2;letter-spacing:0;color:#a5b4c7;white-space:nowrap;text-transform:none}
+</style>
+<link rel="stylesheet" href="/experimental/css/compact-layout.css?v=qa7-2">
+<style>#auth-tab-register,#auth-screen button[onclick*="Recovery"],#auth-screen button[onclick*="Reset"],#auth-screen button[onclick*="reset"]{display:none!important}</style>
+</head>
+<body class="pcb-pattern">
+
+  <div class="w-full min-h-screen bg-[#0A192F]/95 flex flex-col relative overflow-x-hidden">
+
+    <div id="ve-session-loading" role="status" aria-live="polite"><div class="ve-session-inner"><img class="ve-brand-session-mark" src="/experimental/logo-v3-mark.svg" alt="" width="72" height="54"><strong>VoltEdge <span style="color:#FFB31B">REE</span></strong><span class="ve-session-spinner" aria-hidden="true"></span><p id="ve-session-message">Restoring your session…</p><div id="ve-session-actions" hidden><button type="button" onclick="location.reload()">Retry</button><button type="button" onclick="veShowLoginAfterRestore()">Go to sign in</button></div></div></div>
+    <!-- AUTH SCREEN -->
+    <div id="auth-screen" class="hidden flex-1 px-4 sm:px-5 py-6 sm:py-8 flex flex-col items-center justify-center">
+      <div class="w-full max-w-md space-y-5">
+        <div class="text-center">
+          <img src="/experimental/logo-v3-mark.svg" alt="" class="ve-brand-auth-mark" width="136" height="101" />
+          <h1 class="ve-brand-auth-title font-black tracking-tight text-white">VoltEdge <span style="color:#FFB31B">REE</span></h1>
+          <p class="text-xs text-slate-400 mt-1">Experimental workspace for Owner and Beta accounts.</p>
+        </div>
+
+        <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 shadow-2xl">
+          <div class="grid grid-cols-2 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F] mb-3.5">
+            <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 transition cursor-pointer">Sign In</button>
+            <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition cursor-pointer">New Account</button>
+          </div>
+
+          <div id="auth-error" class="hidden mb-3 px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-[11px] font-medium"></div>
+
+          <!-- LOG IN -->
+          <form id="login-form" onsubmit="handlePasswordLogin(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+              <input id="login-email" type="email" autocomplete="email" required placeholder="Email"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Password</label>
+              <input id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+              <div class="flex justify-end -mt-1.5 mb-1">
+                <button type="button" onclick="openResetPasswordModal()"
+                  class="text-[11px] font-semibold text-amber-400 hover:text-amber-300 transition cursor-pointer">
+                  Forgot password?
+                </button>
+              </div>
+            </div>
+            <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
+              Sign In →
+            </button>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="register-form" onsubmit="handleRegisterFormSubmit(event)" class="space-y-2.5 hidden">
+            <div id="reg-details-step" class="space-y-2.5">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Full Name</label>
+                <input id="reg-name" type="text" autocomplete="name" required placeholder="e.g., Juan Dela Cruz"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+                <input id="reg-email" type="email" autocomplete="email" required placeholder="Email"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Create Password (at least 6 characters)</label>
+                <input id="reg-password" type="password" autocomplete="new-password" minlength="6" required placeholder="Create a password"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Target Exam</label>
+                <select id="reg-batch" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-2 py-2 text-xs text-white">
+                  <option value="April 2027 REE">Apr 26–27, 2027 REE</option>
+                  <option value="September 2027 REE">Sep 3–4, 2027 REE</option>
+                </select>
+              </div>
+              <div class="rounded-xl border border-[#1E3A5F] bg-[#0A192F] p-3 space-y-2">
+                <div class="ve-reg-agreement-row">
+                  <input id="reg-terms-agree" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 accent-amber-400" aria-describedby="reg-terms-note">
+                  <label for="reg-terms-agree" class="text-xs text-slate-200">I have read and agree to the Terms of Use and acknowledge the Privacy Notice.</label>
+                </div>
+                <div class="flex flex-wrap gap-x-3 gap-y-2 pl-6 text-xs"><button type="button" onclick="openLegalModal('terms')" class="text-amber-300 underline">Terms of Use</button><button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></div>
+                <p id="reg-terms-note" class="text-[10px] text-slate-400 pl-6">Required to create an account. Your statutory privacy rights remain unaffected.</p>
+              </div>
+              <button id="reg-send-pin-btn" type="button" onclick="triggerRegisterPinSend(event)" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs tracking-wide uppercase shadow-lg transition disabled:opacity-60">
+                Create Account →
+              </button>
+            </div>
+
+            <div id="reg-otp-step" class="space-y-2.5 hidden">
+              <p class="text-[11px] text-slate-300">One-time PIN sent to <span id="reg-otp-target" class="font-mono-code text-amber-400"></span></p>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">One-Time PIN</label>
+                <input id="reg-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" placeholder="123456"
+                  class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code tracking-widest text-white" />
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span id="reg-resend-status">Didn't get a code?</span>
+                <button id="reg-resend-pin-btn" type="button" onclick="triggerRegisterPinSend(event)"
+                  class="text-amber-400 hover:text-amber-300 font-bold transition cursor-pointer disabled:opacity-50">
+                  Resend PIN
+                </button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="setRegStep(false)"
+                  class="py-2 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-300 font-bold text-xs">
+                  Back
+                </button>
+                <button id="reg-verify-pin-btn" type="button" onclick="handleVerifyRegisterPin(event)"
+                  class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase disabled:opacity-60">
+                  Verify &amp; Create
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Sample Preview Trigger -->
+          <div class="mt-4 pt-3.5 border-t border-[#1E3A5F]/80 text-center">
+            <button type="button" onclick="toggleSamplePreview(true)"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-xs font-semibold text-amber-400 transition cursor-pointer">
+              ⚡ Try a sample REE problem
+            </button>
+            <p class="text-[11px] text-slate-400 mt-1.5">
+              See calculator keystrokes &amp; step-by-step output before signing up
+            </p>
+          </div>
+
+          <!-- Tiny Trust Footer -->
+          <div class="mt-4 pt-3 border-t border-[#1E3A5F]/60 flex items-center justify-center gap-2 text-[11px] text-slate-400">
+            <button type="button" onclick="openLegalModal('terms')" class="hover:text-slate-200 transition cursor-pointer">Terms</button>
+            <span>&bull;</span>
+            <button type="button" onclick="openLegalModal('privacy')" class="hover:text-slate-200 transition cursor-pointer">Privacy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APP SHELL -->
+    <div id="main-app-shell" class="hidden flex-1 flex flex-col">
+
+      <!-- Clean Header -->
+      <header class="px-3 sm:px-5 py-3 border-b border-[#1E3A5F]/60 bg-[#0A192F]">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+          <div class="ve-brand-header">
+            <img src="/experimental/logo-v3-mark.svg" alt="" class="ve-brand-header-mark" width="56" height="44" />
+            <div class="ve-brand-copy">
+              <div class="flex items-center gap-1.5">
+                <span class="ve-brand-title font-heading font-extrabold text-white">VoltEdge <span style="color:#FFB31B">REE</span></span>
+              </div>
+              <p id="header-welcome" class="text-[11px] text-slate-400 truncate">Welcome back, <span class="text-slate-200 font-medium">Future Engr.</span></p>
+            </div>
+          </div>
+          <div class="ve-brand-actions flex items-center gap-1.5 shrink-0">
+            <div id="ve-header-streak-badge" data-streak-tier="0" class="ve-streak-meter flex items-center gap-1 bg-[#112240] border border-[#1E3A5F] px-2.5 py-1 rounded-full" title="Daily login streak">
+              <svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-1" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-1)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg>
+              <span id="header-streak" class="text-xs font-bold">0d</span>
+            </div>
+            <details class="ve-profile-menu" id="ve-profile-menu"><summary aria-label="Account menu" title="Account menu"><svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg></summary><div class="ve-profile-options"><button type="button" onclick="document.getElementById('ve-profile-menu').open=false;requestLogout()">Log out</button></div></details>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sticky Top Navigation Bar -->
+      <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
+        <div class="max-w-3xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
+          <button onclick="switchTab('home')" data-tab="home" class="nav-btn active flex-1 min-w-[72px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+            <span>Home</span>
+          </button>
+
+          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <span>Vault</span>
+          </button>
+
+          <button onclick="switchTab('train')" data-tab="train" class="nav-btn flex-1 flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-xs font-bold"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 10-12h-8z"/></svg><span>Train</span></button>
+          <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex-1 min-w-[64px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><span>Quiz</span>
+          </button>
+
+          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <span>Analytics</span>
+          </button>
+        </div>
+      </nav>
+
+
+      <!-- Main Content -->
+      <main id="screen-container" class="flex-1 px-3 sm:px-5 py-4 pb-8">
+        <div class="max-w-3xl mx-auto space-y-4">
+
+          <!-- TAB 1: HOME -->
+          <section id="tab-home" class="animate-view">
+<div class="ve-home-card ve-countdown">
+              <div class="ve-home-top ve-countdown-heading"><span class="ve-home-kicker">ROAD TO REE 2027</span><select id="exam-schedule-select" onchange="updateTargetExam()" class="ve-home-select">
+                  <option value="2027-04-26T08:00:00+08:00">Apr 26, 2027</option>
+                  <option value="2027-09-03T08:00:00+08:00">Sep 3, 2027</option>
+                </select></div>
+<div class="ve-home-clock"><div><div id="cd-days" class="ve-home-number">--</div><span class="ve-home-muted">Days</span></div><div><div id="cd-hours" class="ve-home-number">--</div><span class="ve-home-muted">Hours</span></div><div><div id="cd-mins" class="ve-home-number">--</div><span class="ve-home-muted">Mins</span></div><div><div id="cd-secs" class="ve-home-number">--</div><span class="ve-home-muted">Secs</span></div></div>
+<div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-2" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-2)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg><span class="ve-home-streak-info"><span>Login streak</span><span id="ve-home-date" class="ve-home-streak-date"></span></span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat ve-home-legacy-progress" hidden inert>✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
+              <div class="ve-home-muted ve-exam-meta" style="margin-top:6px"><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="ve-exam-meta-label">Board examination</span><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span></div></div><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><div><span class="ve-exam-meta-label">Filing period &amp; start time</span><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div></div></div>
+            </div>
+<div class="ve-home-card ve-review"><div class="ve-review-content"><h3>Continue your review</h3><p class="ve-home-muted" id="ve-review-subject">Choose your subject and question type</p><div class="ve-home-track" style="margin:12px 0 5px"><div id="ve-home-review-bar" style="width:0%;background:#ffbd19"></div></div><div class="ve-home-top ve-home-muted"><span>Quiz progress</span><span id="ve-home-review-pct">0%</span></div><button type="button" id="home-exercise-cta" class="ve-resume" onclick="switchTab('quiz')">Start Quiz →</button><span id="home-guide-status" class="sr-only"></span></div></div>
+<div class="ve-home-card ve-goal"><div id="ve-study-plan"><h3>My Study Plan</h3><p class="ve-home-muted">Loading study targets…</p></div><div hidden inert aria-hidden="true"><strong id="ve-home-goal-count">0 / 10</strong><div id="ve-home-goal-bar"></div><p id="ve-home-goal-note"></p></div></div>
+<div class="ve-home-card ve-recommended"><h3>Recommended review</h3><p class="ve-home-muted">Based on your completed Regular Quizzes.</p><div id="ve-home-priorities" aria-live="polite"><p class="ve-home-muted">Complete a quiz to get personalized recommendations.</p></div></div>
+<div class="ve-home-card ve-ready">
+              <div class="ve-home-top"><h3>Board exam readiness</h3><span id="home-avg-badge" class="ve-home-kicker">Answer 10+ questions</span></div>
+              <p class="ve-home-muted" style="margin-top:4px">Quiz-based estimate</p><div class="ve-readiness-ring" id="ve-home-ring"><div><strong id="ve-home-ring-value">—</strong><span class="ve-home-muted" style="font-size:11px">Estimate</span></div></div>
+              <div class="ve-home-score" hidden inert><div class="ve-home-top"><span>Mathematics <span class="ve-home-muted">(25%)</span></span><strong id="math-pct-label">—</strong></div><div class="ve-home-track"><div id="math-pct-bar" style="width:0%;background:#FBBF24"></div></div></div><div class="ve-home-score" hidden inert><div class="ve-home-top"><span>ESAS <span class="ve-home-muted">(30%)</span></span><strong id="esas-pct-label">—</strong></div><div class="ve-home-track"><div id="esas-pct-bar" style="width:0%;background:#38BDF8"></div></div></div><div class="ve-home-score" hidden inert><div class="ve-home-top"><span>EE Professional <span class="ve-home-muted">(45%)</span></span><strong id="ee-pct-label">—</strong></div><div class="ve-home-track"><div id="ee-pct-bar" style="width:0%;background:#34D399"></div></div></div>
+              <button type="button" onclick="switchTab('analytics')" class="ve-home-action">View analytics →</button>
+            </div>
+<div class="ve-home-card ve-weekly"><h3>Weekly Mock Exam</h3><p class="ve-home-muted">100-item exam simulation</p><button type="button" class="ve-resume" onclick="switchTab('mock')">Open Mock Exam →</button></div>
+<div class="ve-home-card ve-announcements"><h3>Announcements</h3><p class="ve-home-muted">No new announcements.</p></div>
+<div class="ve-workspace" hidden inert aria-hidden="true"><h3 class="ve-home-laptop-only">Study workspace</h3><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#c4b5fd" onclick="switchTab('mock')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 12h6m-6 4h6"/></svg><strong>Mock Exam</strong><span class="ve-home-muted">Exam simulation</span></button><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#7dd3fc" onclick="switchTab('vault')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 8h8M8 12h6"/></svg><strong>Smart Vault</strong><span class="ve-home-muted">Study resources</span></button><button id="ve-home-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button><button type="button" class="ve-home-laptop-only" style="--workspace-accent:#6ee7b7" onclick="switchTab('analytics')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15l4-4 3 3 5-6"/></svg><strong>Analytics</strong><span class="ve-home-muted">Track improvement</span></button></div>
+<div class="ve-home-card ve-journey ve-home-laptop-only" hidden inert><div class="ve-home-top"><h3>Your review journey</h3><span class="ve-home-kicker">STUDY PLAN</span></div><button type="button" class="ve-journey-step" onclick="switchTab('quiz')"><span>1</span>Establish your baseline</button><button type="button" class="ve-journey-step" onclick="switchTab('analytics')"><span>2</span>Identify weak topics</button><button type="button" class="ve-journey-step" onclick="switchTab('vault')"><span>3</span>Strengthen your foundations</button><button type="button" class="ve-journey-step" onclick="switchTab('mock')"><span>4</span>Practice exam simulation</button><p class="ve-home-muted">Use these steps to guide your review.</p></div>
+</section>
+
+          <!-- TAB 2: UPLOAD, EXERCISE QUIZ & WORKED GUIDES -->
+          <section id="tab-guide" inert aria-hidden="true" class="hidden space-y-3.5 animate-view">
+            <div class="ve-scan-heading bg-[#112240] border border-[#1E3A5F] rounded-xl flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <h2 class="font-heading font-extrabold text-sm text-white">Scan &amp; Solve</h2>
+                
+              </div>
+              <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-1.5 text-center shrink-0">
+                <div id="guide-count-label" class="font-mono-code text-sm font-bold text-amber-400">10</div>
+                <div class="text-[10px] text-slate-400">Saved</div>
+              </div>
+            </div>
+
+            <!-- SUB-VIEW A: UPLOAD + AUTOMATIC BREAKDOWN -->
+            <div id="guide-scan-panel" class="space-y-3.5">
+              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-start justify-between gap-2.5 flex-wrap">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </span>
+                    <div>
+                      <h3 class="font-heading font-bold text-sm text-white">Scan Questions</h3>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-mono-code font-bold px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+                    1 photo · Up to 20 questions
+                  </span>
+                </div>
+
+                <div class="ve-scan-mode-grid grid grid-cols-2 gap-2" role="group" aria-label="Scan and solve mode">
+                  <button type="button" id="ve-mode-quick" aria-pressed="true" onclick="veSetMode('quick')" class="text-left rounded-xl p-3 bg-[#112240] border border-amber-400 space-y-2">
+                    <span class="block text-amber-400 text-xl">⚡</span><span class="block text-white font-bold text-xs">Quick Answer</span><span class="block text-slate-300 text-[11px]">Answers first</span>
+                  </button>
+                  <button type="button" id="ve-mode-detail" aria-pressed="false" onclick="veSetMode('detail')" class="text-left rounded-xl p-3 bg-[#112240] border border-[#1E3A5F] space-y-2">
+                    <span class="block text-sky-400 text-xl">▤</span><span class="block text-white font-bold text-xs">Detailed Solution</span><span class="block text-slate-300 text-[11px]">Steps &amp; formulas</span>
+                  </button>
+                </div>
+                <p class="text-[10px] text-slate-400">AI can make mistakes. Review full solutions to save quick answers.</p>
+                <input id="ocr-gallery-input" type="file" accept="image/*" onchange="handleImageScanAndSolve(event)" class="hidden" />
+
+                <div>
+                  <button type="button" onclick="document.getElementById('ocr-gallery-input').click()"
+                    class="w-full py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition flex items-center justify-center gap-1.5 shadow">
+                    <span>Upload Photo</span>
+                    <kbd class="kbd-badge ve-desktop-shortcut">Alt+I</kbd>
+                  </button>
+                </div>
+
+                <p class="text-[11px] text-slate-300 leading-relaxed">Use authorized questions only. Remove personal and confidential data. Uploads may be sent to AI providers. <button type="button" onclick="openLegalModal('privacy')" class="text-sky-300 underline">Privacy Notice</button></p>
+                <div id="ocr-status-box" class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-2">
+                  <img id="ocr-preview-img" src="" alt="Uploaded problem preview" role="button" tabindex="0" aria-label="View uploaded photo" aria-haspopup="dialog" class="hidden w-full h-auto object-contain rounded-lg border border-[#1E3A5F] cursor-zoom-in" />
+                  <div id="ocr-multi-thumbs" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+                  <div id="ocr-placeholder-note" aria-hidden="true"></div>
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span id="ocr-status-text" class="text-amber-400 font-semibold">Ready to upload &amp; solve</span>
+                    <span id="ocr-pct-text" class="font-mono-code text-slate-300">0%</span>
+                  </div>
+                  <button type="button" id="scan-retry-btn" onclick="retryPendingScan()" class="hidden w-full rounded-lg border border-amber-400/40 text-amber-300 py-2 text-xs font-bold">Retry remaining questions / photos</button>
+                  <div id="scan-error-detail" class="hidden text-xs text-amber-200 break-words whitespace-pre-line"></div>
+                  <div class="w-full h-1.5 bg-[#112240] rounded-full overflow-hidden">
+                    <div id="ocr-progress-bar" class="h-full bg-amber-400 transition-all duration-200" style="width: 0%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 class="font-heading font-bold text-xs uppercase tracking-wider text-amber-400">Text Solver</h3>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="resetScanWorkspace()"
+                      class="px-2.5 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+                      ↺ Clear
+                    </button>
+                    <button id="solve-text-btn" type="button" onclick="solveCurrentText()"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition disabled:opacity-60 flex items-center gap-1.5">
+                      <span>Solve</span>
+                      <kbd class="kbd-badge ve-desktop-shortcut">Ctrl+Enter</kbd>
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="new-item-prompt" class="sr-only">Questions</label>
+                  
+                  <textarea id="new-item-prompt" rows="4" placeholder="Type or paste questions here…"
+                    class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3.5 py-2.5 sm:text-sm leading-relaxed text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+
+                <div id="auto-result-wrapper" class="hidden space-y-3 pt-2 border-t border-[#1E3A5F]">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span id="batch-solve-summary" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">1 Problem Solved</span>
+                  </div>
+                  <div id="auto-results-container" class="space-y-4"></div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <section id="tab-quiz" class="hidden space-y-3.5 animate-view">
+<div class="ve-quiz-title"><h2>Quiz</h2><p>Choose a practice set or simulate exam day.</p></div>
+<div class="ve-quiz-switcher" role="group" aria-label="Choose practice mode">
+  <button type="button" class="ve-quiz-switch is-active" aria-current="page"><span>Regular Quiz</span><small>50 items / subject</small></button>
+  <button type="button" id="ve-owner-mock-switch" hidden class="ve-quiz-switch" onclick="switchTab('mock')"><span>Mock Exam</span><small>100 items · Weekly</small></button>
+</div>
+<p id="ve-quiz-eval-note" class="text-[11px] text-slate-400">Results after 50 answers · Unfinished sets expire 24 hours after starting</p>
+
+            <aside aria-label="Practice question disclaimer" class="text-[11px] text-slate-400 px-2 py-1">Independent practice, not official PRC questions. <button type="button" onclick="openLegalModal('terms')" class="text-sky-300 underline">Terms of Use</button></aside>
+            <!-- SUB-VIEW B: RANDOM 50-ITEM EXERCISE QUIZ -->
+            <div id="guide-exercise-panel" class="space-y-3">
+              <!-- SUBJECT PICKER SCREEN -->
+              <div id="ve-quiz-restore" class="hidden rounded-xl border border-[#1E3A5F] bg-[#112240] p-4" role="status" aria-live="polite"><p id="ve-quiz-restore-message">Restoring your Quiz…</p><button id="ve-quiz-restore-retry" type="button" class="hidden mt-3 rounded-lg border border-sky-400 px-4 py-2 text-sky-200" onclick="veSecureQuiz.enter()">Retry</button></div>
+              <div id="exercise-level-gate" class="hidden bg-[#112240] border border-amber-400/35 rounded-2xl p-4 sm:p-5 space-y-4">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 class="ve-quiz-setup-title">Set up your quiz</h3>
+                    <span class="text-[10px] text-slate-400">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Answer • <kbd class="kbd-badge">R</kbd> Breakdown</span>
+                  </div>
+                  
+
+                </div>
+
+                <h4 class="ve-quiz-step">Choose subject</h4>
+                <div class="ve-quiz-subject-grid">
+                  <button type="button" id="gate-subj-EE" aria-pressed="false" onclick="previewGateSubject('EE')"
+                    class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-emerald-400/60 transition space-y-1">
+                    <span class="ve-quiz-subject-icon" aria-hidden="true">EE</span><div class="flex items-center justify-between">
+                      <span class="text-xs font-heading font-extrabold text-emerald-400">EE PROF</span>
+                      <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-snug">Circuits, Machines, Transformers, Power Systems</p>
+                  </button>
+<button type="button" id="gate-subj-ESAS" aria-pressed="false" onclick="previewGateSubject('ESAS')"
+                    class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-sky-400/60 transition space-y-1">
+                    <span class="ve-quiz-subject-icon" aria-hidden="true">ES</span><div class="flex items-center justify-between">
+                      <span class="text-xs font-heading font-extrabold text-sky-400">ESAS &amp; PEC</span>
+                      <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-snug">PEC, Thermodynamics, Economics, Mechanics</p>
+                  </button>
+<button type="button" id="gate-subj-MATH" aria-pressed="false" onclick="previewGateSubject('MATH')"
+                    class="gate-subj-card text-left p-3.5 rounded-xl border border-[#1E3A5F] bg-[#0A192F] hover:border-amber-400/60 transition space-y-1">
+                    <span class="ve-quiz-subject-icon" aria-hidden="true">∑</span><div class="flex items-center justify-between">
+                      <span class="text-xs font-heading font-extrabold text-amber-400">MATHEMATICS</span>
+                      <span class="text-[10px] font-mono-code text-slate-400">50 Items</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 leading-snug">Algebra, Calculus, ODE, Probability</p>
+                  </button>
+</div>
+
+                <h4 class="ve-quiz-step">Question type</h4>
+                  <div class="ve-regular-modes" role="group" aria-label="Quiz question type">
+                    <button type="button" data-quiz-mode="THEORY" aria-pressed="false" onclick="vePickQuizMode('THEORY')"><strong>Theory</strong><small>50 theory</small></button>
+                    <button type="button" data-quiz-mode="SOLVING" aria-pressed="false" onclick="vePickQuizMode('SOLVING')"><strong>Solving</strong><small>50 solving</small></button>
+                    <button type="button" data-quiz-mode="MIXED" aria-pressed="true" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>35 + 15</small></button>
+                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">35 solving + 15 theory · Solutions after answering</p>
+                <button type="button" id="open-selected-exercise-btn" disabled onclick="openExerciseDeckWithSelectedSubject()"
+                  class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
+                  Select a subject to start
+                </button>
+              </div>
+
+              <!-- ACTIVE EXERCISE QUIZ HEADER & QUESTIONS -->
+              <div id="exercise-deck-header-card" class="hidden bg-[#112240] border border-amber-400/30 rounded-2xl p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <span id="exercise-level-label" class="text-[10px] font-mono-code font-bold uppercase text-amber-400">RANDOM EXERCISE QUIZ • 50 ITEMS</span>
+                    <h3 class="font-heading font-extrabold text-sm text-white">Practice questions</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Shortcuts: <kbd class="kbd-badge">1-4</kbd> Pick A–D on next unanswered • <kbd class="kbd-badge">R</kbd> Toggle unlocked breakdown</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="returnToLevelPicker()"
+                      class="px-2.5 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-[11px] transition">
+                      ⇄ Mode / Subject
+                    </button>
+                    <button type="button" id="exercise-reshuffle-btn" onclick="reshuffleExerciseQuestions()"
+                      class="px-3 py-1.5 rounded-lg bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-amber-300 font-bold text-[11px] transition">
+                      New set
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-0.5 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Switch Subject</span>
+                  <div id="exercise-subject-group" class="grid grid-cols-3 gap-1 bg-[#0A192F] p-1 rounded-xl border border-[#1E3A5F]">
+                    <button type="button" data-subj="ESAS" onclick="setExerciseSubject('ESAS')"
+                      class="exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition">
+                      ESAS (50)
+                    </button>
+                    <button type="button" data-subj="MATH" onclick="setExerciseSubject('MATH')"
+                      class="exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition">
+                      Math (50)
+                    </button>
+                    <button type="button" data-subj="EE" onclick="setExerciseSubject('EE')"
+                      class="exercise-subj-btn px-2.5 py-1 rounded-lg text-[10px] font-bold text-slate-300 hover:text-white transition">
+                      EE Prof (50)
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-300">Exercise Set Progress</span>
+                  <span id="exercise-reviewed-count" class="font-mono-code font-bold text-emerald-400">0 / 50 Answered</span>
+                </div>
+                <div class="w-full h-2 bg-[#0A192F] rounded-full overflow-hidden">
+                  <div id="exercise-progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div id="exercise-questions-list" class="hidden space-y-3"></div>
+            </div>
+
+          </section>
+<section id="tab-mock" class="hidden space-y-3.5 animate-view"><div class="ve-quiz-title"><h2>Mock Exam</h2><p>Simulate exam day.</p></div><div class="ve-quiz-switcher" role="group" aria-label="Choose practice mode">
+  <button type="button" class="ve-quiz-switch" onclick="switchTab('quiz')"><span>Regular Quiz</span><small>50 items / subject</small></button>
+  <button type="button" class="ve-quiz-switch is-active" aria-current="page"><span>Mock Exam</span><small>100 items · Weekly</small></button>
+</div><p id="ve-mock-access" class="text-xs text-slate-400">Sign in with a verified account to access the weekly Mock Exam.</p><details open id="ve-board-pilot" hidden class="bg-[#112240] border border-amber-400/35 rounded-xl p-3 space-y-3"><summary class="cursor-pointer font-bold text-amber-300 text-sm">Weekly Mock Exam</summary><div class="grid grid-cols-2 gap-2"><div class="bg-[#0A192F] rounded-lg p-2"><p class="text-[10px] text-slate-400">Questions</p><strong class="text-sm text-white">100 items</strong></div><div class="bg-[#0A192F] rounded-lg p-2"><p class="text-[10px] text-slate-400">Time limit</p><strong class="text-sm text-white">4 hours</strong></div></div><div class="text-xs space-y-1" aria-live="polite"><p id="ve-board-status" class="font-bold text-amber-300">Checking availability…</p><p id="ve-board-reset" class="text-slate-400"></p></div><button type="button" id="ve-board-start" disabled class="w-full rounded-lg bg-amber-400 text-slate-950 font-bold p-2 text-xs disabled:opacity-50">Checking…</button><p class="text-[10px] text-slate-400">Practice questions, not official PRC items. New exams use a four-hour server timer. Existing exams retain their original deadline. Answers received by the server before expiry count; solutions are available after submission or expiry.</p><div id="ve-board-body" class="space-y-3"></div></details><details id="ve-owner-bank" hidden data-owner-access="false" class="bg-[#112240] border border-amber-400/35 rounded-xl p-3 space-y-3"><summary class="cursor-pointer font-bold text-amber-300 text-sm">VoltLabs · Private Mock Exam Reserve Bank</summary><p class="text-xs text-slate-300">Owner only. Shows questions outside your latest exam. The shared bank remains available for all accounts; questions are not deleted when selected. No answer keys are displayed here.</p><button type="button" id="ve-reserve-load" class="rounded-lg bg-amber-400 text-slate-950 font-bold p-2 text-xs">Load reserve bank</button><p id="ve-reserve-status" class="text-xs text-amber-300">Load your reserve bank.</p><div class="flex flex-wrap gap-2"><input id="ve-reserve-search" type="search" placeholder="Search questions" aria-label="Search reserve questions" class="bg-[#0A192F] rounded-lg p-2 text-xs text-white flex-1"><select id="ve-reserve-subject" aria-label="Filter subject" class="bg-[#0A192F] rounded-lg p-2 text-xs text-white"><option value="">All subjects</option><option>EE</option><option>MATH</option><option>ESAS</option></select></div><div id="ve-reserve-list" class="space-y-1"></div><div class="flex items-center justify-between gap-2"><button id="ve-reserve-prev" type="button" disabled class="text-xs text-sky-300">Previous</button><span id="ve-reserve-page" class="text-xs text-slate-400"></span><button id="ve-reserve-next" type="button" disabled class="text-xs text-sky-300">Next</button></div><details id="ve-owner-retired" class="border-t border-[#1E3A5F] pt-3 space-y-3"><summary class="cursor-pointer font-bold text-amber-300 text-sm">Retired Questions · 36</summary><p class="text-xs text-slate-300">Private practice only. Archived questions are excluded from the weekly exam. Review answer explanations; technical review may still be needed.</p><button type="button" id="ve-retired-load" class="rounded-lg bg-amber-400 text-slate-950 font-bold p-2 text-xs">Load retired questions</button><p id="ve-retired-status" role="status" class="text-xs text-slate-400">Load the archive to practice.</p><div class="flex flex-wrap gap-2"><input id="ve-retired-search" type="search" placeholder="Search archive" aria-label="Search retired questions" class="bg-[#0A192F] rounded-lg p-2 text-xs text-white flex-1"><select id="ve-retired-subject" aria-label="Filter retired subject" class="bg-[#0A192F] rounded-lg p-2 text-xs text-white"><option value="">All subjects</option><option>EE</option><option>ESAS</option><option>MATH</option></select></div><div id="ve-retired-list" class="space-y-3"></div><div class="flex justify-between gap-2"><button type="button" id="ve-retired-prev" disabled class="text-xs text-sky-300">Previous</button><span id="ve-retired-page" class="text-xs text-slate-400"></span><button type="button" id="ve-retired-next" disabled class="text-xs text-sky-300">Next</button></div></details></details></section>
+
+          <!-- TAB 3: FORMULA & THEORY VAULT -->
+          <section id="tab-train" class="hidden" aria-labelledby="ve-train-title"><header class="vet-heading"><h2 id="ve-train-title">VoltEdge Train</h2><p>Develop your engineering problem-solving skills.</p></header><div id="ve-train-root" aria-live="polite"><p>Loading training…</p></div></section>
+          <section id="tab-vault" class="hidden space-y-3.5 animate-view">
+            <div class="ve-page-heading compact-vault-header"><div class="compact-vault-title"><h2 class="font-heading font-extrabold text-white">Smart Vault</h2><p id="ve-vault-role" class="text-sm text-slate-400">Regular access</p></div><div id="ve-vault-hub-heading" class="ve-inline-heading"><details id="ve-vault-review-notice" class="ve-inline-info"><summary>ⓘ Study Reference</summary><p>Independent study reference · Content under review.<br><a class="text-sky-300 underline" href="https://prc.gov.ph/sites/default/files/2024-65%20published%20EE.pdf" target="_blank" rel="noopener noreferrer">PRC EE Code of Ethics (2024 PDF)</a></p></details></div></div>
+            
+            <button id="ve-vault-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Possible PRC Exam Topics</strong><span class="block text-xs text-slate-300">Know what topics to prioritize.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button>
+<div id="ve-vault-menu" class="ve-grouped-hub" aria-label="Smart Vault sections">
+<section class="ve-hub-group ve-vault-discovery"><h3>Find a formula or concept</h3><form id="ve-vault-global-search"><label class="sr-only" for="ve-vault-global-query">Search all subjects</label><input id="ve-vault-global-query" type="search" maxlength="100" placeholder="Search all subjects…" required><button type="submit">Search</button></form><div id="ve-vault-search-results" aria-live="polite"></div></section>
+<section class="ve-hub-group ve-vault-learn"><h3>Study library</h3><label class="ve-vault-subject-picker" for="ve-vault-subject-choice">Browse subject <select id="ve-vault-subject-choice"><option value="ALL">All subjects</option><option value="EE">EE Professional</option><option value="ESAS">ESAS &amp; PEC</option><option value="MATH">Mathematics</option></select></label><div class="ve-hub-grid"><button type="button" onclick="veOpenVaultTile(this,'FORMULA')" class="text-left p-3 rounded-xl bg-[#112240] border border-amber-400/40 ve-hub-tile" style="--hub-accent:#ffd45d"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/><path d="M8 8h8M8 12h6"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-amber-400 text-xs">Foundation Formulas</strong><p id="ve-foundation-formula-count" class="text-[11px] text-slate-300">Available to all accounts</p></button>
+<button type="button" onclick="veOpenVaultTile(this,'KNOWLEDGE')" class="text-left p-3 rounded-xl bg-[#112240] border border-sky-400/40 ve-hub-tile" style="--hub-accent:#9edcff"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h5v15H3zM10 5h5v15h-5zM17 5l4-1 3 15-4 1z"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-sky-400 text-xs">Engineering Knowledge Bank</strong><p class="text-xs text-slate-300">Theory, laws &amp; references</p></button></div></section>
+<details class="ve-vault-personal-panel"><summary>Bookmarks &amp; recently viewed</summary><div class="ve-vault-personal"><section><h3>Bookmarked entries</h3><div id="ve-vault-bookmarks"></div></section><section><h3>Recently viewed</h3><div id="ve-vault-recents"></div></section></div><p class="ve-home-muted">Bookmarks and recent entries stay on this device.</p></details>
+<section class="ve-hub-group"><h3>Personal review</h3><div class="ve-hub-grid">
+<button type="button" onclick="veVaultView('MISTAKES')" class="text-left p-3 rounded-xl bg-[#112240] border border-rose-400/40 ve-hub-tile" style="--hub-accent:#ffb6cd"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="15" height="18" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M11 10l5 5m0-5-5 5"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-rose-300 text-xs">Mistake Notebook</strong><p class="text-xs text-slate-300">Review incorrect answers</p></button>
+<button type="button" onclick="veVaultView('SAVED')" class="text-left p-3 rounded-xl bg-[#112240] border border-purple-400/40 ve-hub-tile" style="--hub-accent:#d7c8ff"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-purple-300 text-xs">Worked &amp; Saved Problems</strong><p class="text-xs text-slate-300">Starter examples and your saved solutions</p></button></div></section>
+<section class="ve-hub-group"><h3>Study Tools</h3><div class="ve-hub-grid"><button type="button" id="ve-eng-tile" disabled onclick="veVaultView('ENGINEERING')" class="text-left p-3 rounded-xl bg-[#112240] border border-emerald-400/40 ve-hub-tile" style="--hub-accent:#8ce6c3"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h1m6 0h1M8 15h1m6 0h1M8 18h8"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-emerald-300 text-xs">Engineering Calculator</strong><p class="text-xs text-slate-300">55 methods · 14 modules</p><span id="ve-eng-access" class="text-[10px] text-amber-300">🔒 Beta access</span></button>
+<button type="button" onclick="veVaultView('NOTATION')" class="text-left p-3 rounded-xl bg-[#112240] border border-cyan-400/40 ve-hub-tile" style="--hub-accent:#a1e8f7"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18l-4-4m4 12H3l4 4M21 8l-4 4M3 16l4-4"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-cyan-300 text-xs">Scientific Notation &amp; Unit Conversions</strong><p class="text-xs text-slate-300">Powers of 10, SI prefixes &amp; conversions</p></button></div><details id="ve-hub-caltech" class="col-span-2 rounded-xl bg-[#112240] border border-emerald-400/30 p-3"><summary class="cursor-pointer text-emerald-400 font-bold text-xs">Calculator Technique Examples (6)</summary><p class="mt-2 text-[11px] text-slate-300">Six selected examples, not the full collection. Individual guides are in Foundation Formulas. Supported: Canon F-789SGA (transparent casing), Casio fx-570MS. Physical keypresses not yet tested. Check the applicable REE exam program. Independent study material.</p><p class="mt-2 text-[10px] text-sky-300"><a class="underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">Official PRC list</a> · <a class="underline" href="https://prc.gov.ph/article/public-advisory-list-allowable-calculators-during-licensure-examinations" target="_blank" rel="noopener noreferrer">2026 advisory</a> · <a class="underline" href="https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf" target="_blank" rel="noopener noreferrer">Canon manual</a> · <a class="underline" href="https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/using_calculation_modes/equation_calculations/" target="_blank" rel="noopener noreferrer">Casio manual</a></p><div class="mt-3 space-y-2"><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">MATH · Quadratic equations</summary><p class="mt-2 text-xs text-amber-300 break-words">ax² + bx + c = 0, a ≠ 0; x = (−b ± √(b² − 4ac)) ÷ (2a).</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Arrange the equation in descending powers. Identify a, b and c including zero coefficients. Compute the discriminant, then both roots. Substitute each root into the original equation.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Canon F-789SGA / Casio fx-570MS: choose EQN, quadratic or degree 2, and enter 2, −7, 3 for 2x² − 7x + 3 = 0. Read both roots: 3 and 0.5. Manual fallback: use the quadratic formula in ordinary mode.</p></details><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">EE · Mesh equations</summary><p class="mt-2 text-xs text-amber-300 break-words">KVL: ΣV = 0; for two resistive meshes, (R₁ + R₃)I₁ − R₃I₂ = E₁ and −R₃I₁ + (R₂ + R₃)I₂ = E₂, using consistent clockwise mesh currents and signed source rises.</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Choose mesh directions; write each loop equation. Shared resistor current is the difference of mesh currents. Solve simultaneously, then check KVL and the sign of each current.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Canon F-789SGA / Casio fx-570MS: EQN simultaneous, two unknowns, real coefficients. Example rows 5, −2, 8 and −2, 4, 2 give I₁ = 2.25 A and I₂ = 1.625 A. Check 5(2.25) − 2(1.625) = 8. Otherwise use elimination.</p></details><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">EE · AC impedance</summary><p class="mt-2 text-xs text-amber-300 break-words">Z = R + j(XL − XC); I = V/Z; XL = 2πfL; XC = 1/(2πfC).</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Use consistent RMS phasors. Compute reactances first and form the signed complex impedance. Divide the voltage phasor by impedance. Report current magnitude and phase.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Canon F-789SGA CPLX / Casio fx-570MS CMPLX: enter 120 ÷ (6 + 8i), using i for engineering j; result 7.2 − 9.6i A, or 12∠−53.13° A in DEG. Otherwise rationalize the denominator and compute magnitude/angle manually.</p></details><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">EE · Transformer efficiency</summary><p class="mt-2 text-xs text-amber-300 break-words">η = Pout ÷ (Pout + Pcore + x²Pcu,rated) × 100%; Pout = x × rated VA × power factor.</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Convert VA and losses into consistent units, identify fractional load x, apply the square law to rated copper loss, and divide output by input. Assumes fixed voltage/frequency and approximately constant core loss.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Ordinary arithmetic: at 0.5 load on a 10 kVA transformer, PF 0.8, core loss 100 W and full-load copper loss 200 W, enter 4000 ÷ (4000 + 100 + 0.5² × 200) × 100 = 96.39%. Use parentheses.</p></details><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">ESAS · Engineering economy</summary><p class="mt-2 text-xs text-amber-300 break-words">F = P(1 + i)ⁿ; P = F/(1 + i)ⁿ. Rate i and number n must use the same compounding period.</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Identify the cash-flow date, convert percentage to decimal and match rate period to n. Move future cash flows backward by division; move present cash flows forward by multiplication.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Ordinary arithmetic: 10000 × (1 + 0.06)⁵ = 13382.26. Use the power key and retain unrounded intermediate results.</p></details><details class="rounded-lg border border-[#1E3A5F] p-2"><summary class="cursor-pointer text-xs font-bold text-white">ESAS · Thermodynamics</summary><p class="mt-2 text-xs text-amber-300 break-words">For an ideal gas with fixed mass: P₁V₁/T₁ = P₂V₂/T₂.</p><p class="mt-2 text-[11px] text-slate-200"><strong>Manual approach:</strong> Convert temperatures to kelvin and pressures to absolute values. Rearrange for the unknown, substitute consistent units, and check physical plausibility. Not a universal real-gas law.</p><p class="mt-2 text-[11px] text-emerald-200"><strong>Calculator method:</strong> Ordinary arithmetic: if P₁ = 100 kPa absolute, V₁ = V₂ and T₁ = 300 K, T₂ = 450 K, enter 100 × 450 ÷ 300 = 150 kPa absolute.</p></details></div></details></section>
+<section class="ve-hub-group" id="ve-hub-development"><h3>Development · Owner only</h3><div class="ve-hub-grid"><button type="button" id="ve-labs-formula-tile" hidden disabled onclick="veVaultView('LABS')" class="hidden text-left p-3 rounded-xl bg-[#112240] border border-violet-400/40 disabled:opacity-75 ve-hub-tile ve-hub-wide" style="--hub-accent:#d7c8ff"><span class="ve-hub-top" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 15h10"/></svg><span class="ve-hub-arrow">›</span></span><strong class="text-violet-300 text-xs">VoltLabs Formulas</strong><p id="ve-labs-formula-access" class="text-[11px] text-slate-300">Owner only</p></button></div></section>
+</div>
+            <div id="ve-vault-back" class="hidden">
+              <button type="button" onclick="veVaultView('MENU', true)" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#112240] border border-[#1E3A5F] text-amber-400 text-xs font-bold">← Back to Vault</button>
+              <button type="button" id="ve-vault-related-back" hidden onclick="veBackVaultRelated()" class="ve-vault-related-back">Back to previous entry</button>
+              <h3 id="ve-vault-section-title" class="mt-2 font-heading font-bold text-sm text-white" tabindex="-1"></h3>
+            </div>
+            <div id="ve-vault-engineering" class="hidden space-y-3">
+              <div class="ve-eng-card">
+                <div class="ve-eng-heading"><strong>Engineering Calculator</strong><span>Local · No AI</span></div>
+                <label for="ve-eng-group">Module</label><select id="ve-eng-group" onchange="veEngMethods()"></select>
+                <label for="ve-eng-method">Calculation method</label><select id="ve-eng-method" onchange="veEngFields()"></select>
+              </div>
+              <div class="ve-eng-card">
+                <div class="ve-eng-heading"><strong>Given values</strong><button type="button" onclick="veEngReset()" class="ve-eng-action">Reset</button></div>
+                <div id="ve-eng-fields"></div>
+                <p id="ve-eng-condition" class="text-xs text-slate-400"></p>
+              </div>
+              <div class="ve-eng-card">
+                <span class="ve-eng-label">FORMULA</span><p id="ve-eng-formula" class="text-sm text-white break-words"></p>
+                <span class="ve-eng-label">GIVEN / SUBSTITUTION</span><p id="ve-eng-given" class="text-xs text-slate-300 whitespace-pre-wrap break-words"></p>
+                <div class="ve-eng-result"><span class="ve-eng-label">FINAL ANSWER</span><p id="ve-eng-answer" aria-live="polite" class="text-2xl font-bold text-amber-300 break-words"></p></div>
+                <div id="ve-eng-power" hidden></div>
+                <button id="ve-eng-copy" type="button" disabled onclick="veEngCopy()" class="ve-eng-action w-full">Copy result</button>
+                <details class="text-xs text-slate-400"><summary class="cursor-pointer text-sky-300">Supported typed question format</summary><p id="ve-eng-example" class="mt-2 break-words"></p></details>
+              </div>
+              <p class="text-[11px] text-slate-400 text-center">Study calculations · Verify assumptions and units.</p>
+            </div>
+            <div id="ve-unit-tabs" class="hidden ve-unit-tabs" role="group" aria-label="Notation and unit tools"><button type="button" data-unit-tab="conversion" onclick="veUnitTab('conversion')">Conversion</button><button type="button" data-unit-tab="notation" onclick="veUnitTab('notation')">Notation</button><button type="button" data-unit-tab="prefix" onclick="veUnitTab('prefix')">SI Prefixes</button></div><div id="ve-vault-notation" class="hidden space-y-3">
+              <p class="text-xs text-slate-300">Learn powers of ten and SI prefixes used in Philippine engineering. Capitalization matters: M means mega, m means milli, and µ means micro.</p>
+              <div class="rounded-xl bg-[#112240] border border-cyan-400/30 p-3 space-y-3">
+                <h4 class="text-cyan-300 text-sm font-bold">Power of ten calculator</h4>
+                <div class="grid grid-cols-2 gap-2"><div><label for="ve-sci-a" class="text-xs text-slate-300">First coefficient</label><input id="ve-sci-a" type="number" step="any" value="1" oninput="veSciRender()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"/></div><div><label for="ve-sci-m" class="text-xs text-slate-300">First exponent</label><input id="ve-sci-m" type="number" step="1" min="-99" max="99" value="-6" oninput="veSciRender()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"/></div></div>
+                <label for="ve-sci-op" class="text-xs text-slate-300">Operation</label><select id="ve-sci-op" onchange="veSciRender()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"><option value="mul">Multiply (×)</option><option value="div">Divide (÷)</option><option value="add">Add (+)</option><option value="sub">Subtract (−)</option></select>
+                <div class="grid grid-cols-2 gap-2"><div><label for="ve-sci-b" class="text-xs text-slate-300">Second coefficient</label><input id="ve-sci-b" type="number" step="any" value="1" oninput="veSciRender()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"/></div><div><label for="ve-sci-n" class="text-xs text-slate-300">Second exponent</label><input id="ve-sci-n" type="number" step="1" min="-99" max="99" value="1" oninput="veSciRender()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"/></div></div>
+                <div class="rounded-lg bg-[#0A192F] p-3 space-y-2"><p id="ve-sci-work" class="text-xs text-slate-300 whitespace-pre-wrap break-words"></p><p class="text-[10px] text-slate-400">SCIENTIFIC NOTATION</p><div id="ve-sci-result" class="text-xl text-amber-300 font-bold break-all" aria-live="polite"></div><p id="ve-sci-decimal" class="text-sm text-white break-all"></p><p id="ve-sci-eng" class="text-xs text-cyan-300 break-all"></p></div>
+                <p class="text-xs text-slate-400">Calculator: enter the coefficient using the scientific notation (×10ˣ or EXP) key and a negative exponent using the negative sign key. Exact keys vary by model.</p>
+              </div>
+              <details id="ve-prefix-reference" open class="rounded-xl bg-[#112240] border border-[#1E3A5F] p-3"><summary class="cursor-pointer text-cyan-300 font-bold text-xs">SI prefix cheat sheet</summary><button type="button" class="ve-prefix-toggle" aria-expanded="false" onclick="this.closest('details').classList.toggle('ve-all-prefixes');this.setAttribute('aria-expanded',String(this.closest('details').classList.contains('ve-all-prefixes')));this.textContent=this.getAttribute('aria-expanded')==='true'?'Show common prefixes':'Show all SI prefixes'">Show all SI prefixes</button><div class="overflow-x-auto mt-2"><table class="w-full text-xs text-left"><thead><tr class="text-slate-400"><th class="p-1">Prefix</th><th class="p-1">Symbol</th><th class="p-1">Power</th><th class="p-1">Decimal</th></tr></thead><tbody><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">quetta</td><td class="p-1">Q</td><td class="p-1">10<sup>30</sup></td><td class="p-1">1000000000000000000000000000000</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">ronna</td><td class="p-1">R</td><td class="p-1">10<sup>27</sup></td><td class="p-1">1000000000000000000000000000</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">yotta</td><td class="p-1">Y</td><td class="p-1">10<sup>24</sup></td><td class="p-1">1000000000000000000000000</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">zetta</td><td class="p-1">Z</td><td class="p-1">10<sup>21</sup></td><td class="p-1">1000000000000000000000</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">exa</td><td class="p-1">E</td><td class="p-1">10<sup>18</sup></td><td class="p-1">1000000000000000000</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">peta</td><td class="p-1">P</td><td class="p-1">10<sup>15</sup></td><td class="p-1">1000000000000000</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">tera</td><td class="p-1">T</td><td class="p-1">10<sup>12</sup></td><td class="p-1">1000000000000</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">giga</td><td class="p-1">G</td><td class="p-1">10<sup>9</sup></td><td class="p-1">1000000000</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">mega</td><td class="p-1">M</td><td class="p-1">10<sup>6</sup></td><td class="p-1">1000000</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">kilo</td><td class="p-1">k</td><td class="p-1">10<sup>3</sup></td><td class="p-1">1000</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">hecto</td><td class="p-1">h</td><td class="p-1">10<sup>2</sup></td><td class="p-1">100</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">deca</td><td class="p-1">da</td><td class="p-1">10<sup>1</sup></td><td class="p-1">10</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">base</td><td class="p-1">—</td><td class="p-1">10<sup>0</sup></td><td class="p-1">1</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">deci</td><td class="p-1">d</td><td class="p-1">10<sup>-1</sup></td><td class="p-1">0.1</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">centi</td><td class="p-1">c</td><td class="p-1">10<sup>-2</sup></td><td class="p-1">0.01</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">milli</td><td class="p-1">m</td><td class="p-1">10<sup>-3</sup></td><td class="p-1">0.001</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">micro</td><td class="p-1">µ</td><td class="p-1">10<sup>-6</sup></td><td class="p-1">0.000001</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">nano</td><td class="p-1">n</td><td class="p-1">10<sup>-9</sup></td><td class="p-1">0.000000001</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">pico</td><td class="p-1">p</td><td class="p-1">10<sup>-12</sup></td><td class="p-1">0.000000000001</td></tr><tr class="border-t border-[#1E3A5F]"><td class="p-1">femto</td><td class="p-1">f</td><td class="p-1">10<sup>-15</sup></td><td class="p-1">0.000000000000001</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">atto</td><td class="p-1">a</td><td class="p-1">10<sup>-18</sup></td><td class="p-1">0.000000000000000001</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">zepto</td><td class="p-1">z</td><td class="p-1">10<sup>-21</sup></td><td class="p-1">0.000000000000000000001</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">yocto</td><td class="p-1">y</td><td class="p-1">10<sup>-24</sup></td><td class="p-1">0.000000000000000000000001</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">ronto</td><td class="p-1">r</td><td class="p-1">10<sup>-27</sup></td><td class="p-1">0.000000000000000000000000001</td></tr><tr class="ve-rare-prefix border-t border-[#1E3A5F]"><td class="p-1">quecto</td><td class="p-1">q</td><td class="p-1">10<sup>-30</sup></td><td class="p-1">0.000000000000000000000000000001</td></tr></tbody></table></div></details>
+              <details class="rounded-xl bg-[#112240] border border-[#1E3A5F] p-3 space-y-2"><summary class="cursor-pointer text-cyan-300 font-bold text-xs">Rules &amp; worked examples</summary><p class="text-xs text-slate-200">Multiply: add exponents. Divide: subtract exponents. Raise a power to a power: multiply exponents. Add or subtract: first make exponents equal.</p><p class="text-xs text-slate-200">10⁻⁶ × 10 = 10⁻⁶ × 10¹ = 10⁻⁵ = 0.00001.</p><p class="text-xs text-slate-200">10⁻³ ÷ 10⁻⁶ = 10³ = 1000.</p><p class="text-xs text-slate-200">(10⁻³)² = 10⁻⁶.</p><p class="text-xs text-slate-200">2 × 10⁻⁶ + 3 × 10⁻⁵ = (2 + 30) × 10⁻⁶ = 3.2 × 10⁻⁵.</p><p class="text-xs text-slate-200">10 µF = 10 × 10⁻⁶ F = 10⁻⁵ F = 0.00001 F.</p><p class="text-xs text-slate-200">5 mH = 5 × 10⁻³ H = 0.005 H.</p><p class="text-xs text-slate-200">2.2 kΩ = 2.2 × 10³ Ω = 2200 Ω.</p><p class="text-xs text-slate-200">For area and volume, raise the conversion factor to the corresponding power: 1 mm² = (10⁻³ m)² = 10⁻⁶ m².</p></details>
+              <details class="rounded-xl bg-[#112240] border border-[#1E3A5F] p-3 space-y-2"><summary class="cursor-pointer text-amber-300 font-bold text-xs">Try it yourself</summary><p class="text-xs">Convert 47 nF to F.</p><details><summary class="text-xs text-cyan-300 cursor-pointer">Reveal answer</summary><p class="text-xs">47 × 10⁻⁹ F = 4.7 × 10⁻⁸ F = 0.000000047 F.</p></details><p class="text-xs">Convert 0.002 A to mA.</p><details><summary class="text-xs text-cyan-300 cursor-pointer">Reveal answer</summary><p class="text-xs">0.002 ÷ 10⁻³ = 2 mA.</p></details><p class="text-xs">Simplify (3 × 10⁶)(2 × 10⁻³).</p><details><summary class="text-xs text-cyan-300 cursor-pointer">Reveal answer</summary><p class="text-xs">6 × 10³ = 6000.</p></details></details>
+            </div>
+            <div id="ve-vault-convert" class="hidden space-y-3"><div id="ve-unit-categories" class="ve-unit-categories" aria-label="Conversion categories"></div>
+              <p class="text-xs text-slate-300">Philippine SI-first reference (BP Blg. 8). English and legacy units are included for equipment data and review exercises, not as substitutes for applicable PEC requirements.</p>
+              <div class="rounded-xl bg-[#112240] border border-cyan-400/30 p-3 space-y-3">
+                <label class="block text-xs text-cyan-300" for="ve-conv-cat">Quantity</label>
+                <select id="ve-conv-cat" onchange="veInitConverter(false)" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"></select>
+                <label for="ve-conv-value" class="block text-xs text-slate-300">Value</label>
+                <input id="ve-conv-value" type="number" step="any" value="1" oninput="veConvertUnits()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-sm"/>
+                <div class="grid grid-cols-2 gap-2"><div><label for="ve-conv-from" class="block text-xs text-slate-300">From</label><select id="ve-conv-from" onchange="veConvertUnits()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-xs"></select></div><div><label for="ve-conv-to" class="block text-xs text-slate-300">To</label><select id="ve-conv-to" onchange="veConvertUnits()" class="w-full p-2 rounded-lg bg-[#0A192F] border border-[#1E3A5F] text-white text-xs"></select></div></div>
+                <button type="button" onclick="veSwapUnits()" class="text-xs text-cyan-300 border border-cyan-400/30 rounded-lg px-3 py-2">⇄ Swap units</button>
+                <div class="rounded-lg bg-[#0A192F] p-3"><div class="text-[10px] text-slate-400">RESULT</div><div id="ve-conv-result" class="text-xl text-amber-300 font-bold break-all" aria-live="polite"></div><div id="ve-conv-method" class="text-xs text-slate-300 mt-2 break-words"></div></div>
+                <p id="ve-conv-note" class="text-xs text-slate-300"></p>
+              </div>
+              <details class="rounded-xl bg-[#112240] border border-[#1E3A5F] p-3"><summary class="cursor-pointer text-xs font-bold text-cyan-300">Conversion reference &amp; practice example</summary><div id="ve-conv-reference" class="mt-2 text-xs text-slate-200 space-y-1"></div><div id="ve-conv-practice" class="mt-3 text-xs text-amber-300"></div></details>
+              <p class="text-[11px] text-slate-400">Reference: <a class="text-cyan-300 underline" href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/25068" target="_blank" rel="noopener noreferrer">BP Blg. 8</a> · <a class="text-cyan-300 underline" href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9" target="_blank" rel="noopener noreferrer">NIST SI conversion factors</a>. Rounded displayed values; calculations use stored factors. Runs locally without AI calls.</p>
+            </div>
+            <div id="ve-vault-mistakes" class="hidden space-y-2"></div>
+            <!-- SUB-VIEW C: WORKED GUIDES LIST -->
+            <div id="guide-solutions-panel" class="hidden space-y-3">
+              <div class="flex gap-1.5 overflow-x-auto pb-1">
+                <button onclick="setGuideFilter('ALL')" class="guide-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0">All</button>
+                <button onclick="setGuideFilter('EE')" class="guide-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">EE Prof</button>
+                <button onclick="setGuideFilter('ESAS')" class="guide-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">ESAS</button>
+                <button onclick="setGuideFilter('MATH')" class="guide-filter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math</button>
+              </div>
+              <div id="worked-solutions-list" class="space-y-3"></div>
+            </div>
+
+            <div id="ve-vault-library" class="hidden space-y-3">
+            <p class="ve-vault-pec-note">Study only · PEC 2017 unless noted. Verify rules and exceptions; not NEC.</p>
+            <div class="relative">
+              <input id="vault-search" type="text" oninput="veScheduleVaultSearch()" placeholder="Search formulas, theory &amp; PEC…"
+                class="w-full bg-[#112240] border border-[#1E3A5F] rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-400" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+              </svg>
+            </div>
+
+            <!-- SUBJECT FILTER -->
+            <div class="ve-vault-subjects flex gap-1.5 overflow-x-auto pb-0.5">
+              <button onclick="setVaultCategory('ALL')" class="vault-cat-btn active px-2.5 py-1 rounded-lg text-[10px] font-bold bg-amber-400 text-slate-950 shrink-0">All Subjects</button>
+              <button onclick="setVaultCategory('EE')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">EE Prof (45%)</button>
+              <button onclick="setVaultCategory('ESAS')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">ESAS &amp; PEC (30%)</button>
+              <button onclick="setVaultCategory('MATH')" class="vault-cat-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Math (25%)</button>
+            </div>
+
+            <div class="ve-vault-filters flex flex-wrap items-center gap-2">
+              <span id="vault-count-badge" class="text-sm font-semibold text-amber-300">— matching items</span><label for="vault-topic" class="text-sm text-slate-300">Topic</label>
+              <select id="vault-topic" onchange="filterVault()" class="min-w-0 flex-1 bg-[#112240] border border-[#1E3A5F] rounded-lg px-3 py-2 text-xs text-white"><option value="">All Topics</option></select>
+              <button type="button" onclick="document.getElementById('vault-search').value='';document.getElementById('vault-topic').value='';filterVault()" class="px-3 py-2 rounded-lg border border-[#1E3A5F] text-xs text-amber-300">Clear search</button>
+            </div>
+            <!-- TYPE FILTER (ALL / FORMULAS / THEORETICAL) -->
+            <div id="ve-vault-type-filters" class="flex gap-1.5 overflow-x-auto pb-1">
+              <button onclick="setVaultType('ALL')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-sky-400 text-slate-950 shrink-0">All</button>
+              <button onclick="setVaultType('FORMULA')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Formulas</button>
+              <button onclick="setVaultType('THEORY')" class="vault-type-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-[#112240] text-slate-300 border border-[#1E3A5F] shrink-0">Theory</button>
+            </div>
+
+            <div class="ve-handbook-layout"><details id="ve-handbook-browse" class="ve-handbook-nav"><summary>Browse topics &amp; entries <span id="ve-handbook-current"></span></summary><div id="ve-handbook-topics" aria-label="Topic navigator"></div></details><div class="ve-handbook-reader"><div id="vault-list" class="space-y-3"></div><div id="ve-handbook-pager" class="ve-handbook-pager" hidden><button type="button" id="ve-handbook-prev" onclick="veHandbookMove(-1)">‹ Previous</button><span id="ve-handbook-position" aria-live="polite"></span><button type="button" id="ve-handbook-next" onclick="veHandbookMove(1)">Next ›</button></div></div></div>
+            </div>
+          </section>
+
+          <!-- TAB 4: ANALYTICS -->
+          <section id="tab-analytics" class="hidden space-y-4 animate-view" aria-labelledby="ve-analytics-title">
+            <header class="ve-analytics-heading">
+              <p class="ve-analytics-kicker">Progress</p>
+              <h2 class="font-heading" id="ve-analytics-title">Analytics</h2>
+              <p>Regular Quiz practice and Mock Exam results are tracked separately.</p>
+            </header>
+
+            <div id="ve-analytics-panel" aria-label="Assessment analytics"></div>
+            <div id="ve-analytics-legacy">
+            <div class="ve-analytics-overview">
+              <article class="ve-analytics-card" aria-labelledby="ve-analytics-quiz-title">
+                <h3 class="font-heading" id="ve-analytics-quiz-title">Regular Quiz</h3>
+                <p id="ve-secure-stats-status" class="ve-analytics-muted" role="status">Verified Quiz results not loaded yet.</p>
+<!-- OVERALL PROJECTED RATING + THEORETICAL VS SOLVING SUMMARY -->
+            <div class="ve-analytics-quiz-metrics space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Projected REE rating (estimate)</span>
+                  <div id="projected-rating" class="font-heading font-black text-3xl text-amber-400 mt-0.5">—</div>
+                  <div class="flex items-center gap-1.5 flex-wrap mt-1">
+                    <span id="saved-guide-badge" class="inline-block text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">
+                      Saved Problems: —
+                    </span>
+                    <span id="strength-dominance-badge" class="inline-block text-[10px] font-semibold text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded">
+                      Take a quiz to detect strength
+                    </span>
+                  </div>
+                </div>
+                <div class="relative w-20 h-20 flex items-center justify-center shrink-0">
+                  <svg class="w-20 h-20 transform -rotate-90" viewBox="0 0 36 36">
+                    <path class="text-[#0A192F]" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="ring-progress" class="text-amber-400" stroke-dasharray="0, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                  </svg>
+                  <span class="absolute font-mono-code text-xs font-bold text-white">REE</span>
+                </div>
+              </div>
+
+              <!-- OVERALL SOLVING VS THEORETICAL SPLIT -->
+              <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-[#1E3A5F]">
+                <div class="bg-[#0A192F] border border-amber-400/25 rounded-xl p-3 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-heading font-bold uppercase text-amber-400">Solving Strength</span>
+                    <span id="overall-solving-score" class="text-[11px] font-mono-code font-bold text-white">0 / 0</span>
+                  </div>
+                  <div id="overall-solving-pct" class="font-heading font-black text-lg text-amber-300">—</div>
+                  <div id="overall-solving-status" class="text-[10px] font-mono-code font-bold text-slate-400">NO ATTEMPTS YET</div>
+                </div>
+
+                <div class="bg-[#0A192F] border border-sky-400/25 rounded-xl p-3 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-heading font-bold uppercase text-sky-400">Theoretical Strength</span>
+                    <span id="overall-theory-score" class="text-[11px] font-mono-code font-bold text-white">0 / 0</span>
+                  </div>
+                  <div id="overall-theory-pct" class="font-heading font-black text-lg text-sky-300">—</div>
+                  <div id="overall-theory-status" class="text-[10px] font-mono-code font-bold text-slate-400">NO ATTEMPTS YET</div>
+                </div>
+              </div>
+            </div>
+
+                <details class="ve-analytics-criteria">
+                  <summary>PRC passing criteria</summary>
+                  <p>70% weighted average · Minimum 50% per subject. Review estimates are not official ratings.</p>
+                </details>
+                <button type="button" class="ve-analytics-action" onclick="switchTab('quiz')">Open Regular Quiz →</button>
+              </article>
+              <article class="ve-analytics-card ve-analytics-mock" aria-labelledby="ve-analytics-mock-title">
+                <h3 class="font-heading" id="ve-analytics-mock-title">Mock Exam</h3>
+                <p class="ve-analytics-muted">Timed exam scores stay separate from the projected REE rating.</p>
+                <p class="ve-analytics-copy">Open Mock Exam to start, resume, or view your result.</p>
+                <button type="button" class="ve-analytics-action" onclick="switchTab('mock')">Open Mock Exam →</button>
+              </article>
+            </div>
+            <!-- SUBJECT-BY-SUBJECT CIRCULAR GAUGE CARDS (SOLVING & THEORETICAL) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- SOLVING CARD -->
+              <div class="bg-[#112240] border border-amber-400/35 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-[#1E3A5F] pb-2">
+                  <h3 class="font-heading font-black text-sm tracking-wider text-amber-400 uppercase">SOLVING</h3>
+                  <span class="text-[10px] font-mono-code text-slate-400">Formula &amp; Math Drills</span>
+                </div>
+                <div id="solving-subject-rings" class="space-y-3"></div>
+              </div>
+
+              <!-- THEORETICAL CARD -->
+              <div class="bg-[#112240] border border-sky-400/35 rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-[#1E3A5F] pb-2">
+                  <h3 class="font-heading font-black text-sm tracking-wider text-sky-400 uppercase">THEORETICAL</h3>
+                  <span class="text-[10px] font-mono-code text-slate-400">PEC, Laws &amp; Concepts</span>
+                </div>
+                <div id="theory-subject-rings" class="space-y-3"></div>
+              </div>
+            </div>
+
+
+<!-- PER-TOPIC STRENGTH BREAKDOWN -->
+            <div class="bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-white">Per-Topic Strength Breakdown (Solving vs. Theoretical)</h3>
+                  <p class="text-[11px] text-slate-400">Shows exact solving and theoretical scores for every syllabus topic you answer</p>
+                </div>
+                <p id="adaptive-recommendation" class="ve-analytics-muted ve-analytics-recommendation">Answer quizzes to unlock personalized recommendations.</p>
+                <select id="analytics-topic-subject-filter" aria-label="Filter topics by subject" onchange="renderAnalyticsBreakdown(getActiveUser())"
+                  class="bg-[#0A192F] border border-[#1E3A5F] rounded-lg px-2 py-1 text-[10px] font-bold text-amber-300 focus:outline-none">
+                  <option value="ALL">All Subjects</option>
+                  <option value="ESAS">ESAS &amp; PEC</option>
+                  <option value="MATH">Mathematics</option>
+                  <option value="EE">EE Prof</option>
+                </select>
+              </div>
+              <div id="analytics-topic-breakdown-list" class="space-y-2"></div>
+            </div>
+
+            </div>
+                <details data-ve-mock-monitor hidden class="ve-mock-fold bg-[#112240] border border-violet-400/30 rounded-2xl p-3"><summary>Owner monitoring</summary><div class="space-y-3"><div class="flex items-center justify-between gap-2"><span class="text-xs text-slate-400">Exam statistics</span><button type="button" onclick="veRefreshMockMonitor()" class="text-xs text-sky-300">Refresh</button></div><p class="text-xs text-slate-400" data-mock="status">—</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2"><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Latest</p><strong class="text-lg text-violet-300" data-mock="latest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Average</p><strong class="text-lg text-violet-300" data-mock="average">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Highest</p><strong class="text-lg text-violet-300" data-mock="highest">—</strong></div><div class="bg-[#0A192F] rounded-xl p-3"><p class="text-xs text-slate-400">Completed</p><strong class="text-lg text-violet-300" data-mock="completed">—</strong></div></div><p class="text-xs text-amber-300" data-mock="active">—</p><h4 class="text-xs font-bold text-white">Subject performance</h4><div data-mock="subjects"></div><details><summary class="text-xs font-bold text-white cursor-pointer">Recent completed exams (up to 20)</summary><div data-mock="history"></div></details><p class="text-[10px] text-slate-400">Elapsed time includes pauses. New timed exams save answers to the server. Unsynced answers may be lost at the deadline. Pilot scores are separate from projected board readiness.</p><button type="button" onclick="switchTab('mock')" class="text-xs text-violet-300">Open Mock Exam →</button></div></details>
+            <div id="ve-account-settings" class="ve-analytics-card bg-[#112240] border border-[#1E3A5F] rounded-xl p-3 space-y-2.5">
+              <h3 class="font-heading" id="ve-analytics-account-title">Account settings</h3>
+              <div class="flex items-center gap-3">
+                <div id="profile-initials" class="w-11 h-11 rounded-full bg-amber-400/20 border border-amber-400 text-amber-400 font-heading font-extrabold flex items-center justify-center text-sm shrink-0">EE</div>
+                <div class="min-w-0">
+                  <h4 id="profile-name" class="text-xs font-bold text-white truncate">Student</h4>
+                  <p id="profile-email" class="text-[11px] font-mono-code text-amber-400 truncate">Email</p>
+                </div>
+              </div>
+
+              <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Calculator settings <span class="text-slate-400 font-normal">· Optional</span></summary>
+                <label for="calculator-model" class="text-xs text-slate-300">Your calculator</label>
+                <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA (transparent casing)</option><option value="Casio fx-570MS">Casio fx-570MS</option></select>
+                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Optional: tailors calculator instructions in new guides. Quiz scores and saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
+              </details>
+              <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
+                <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Privacy &amp; Security</summary>
+                <div class="grid gap-2 text-xs pt-2">
+                  <button type="button" onclick="openLegalModal('terms')" class="text-left text-sky-300 p-2">Terms of Use</button>
+                  <button type="button" onclick="openLegalModal('privacy')" class="text-left text-sky-300 p-2">Privacy Notice</button>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Personal%20Data%20Access%20Request">Request My Data</a>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Privacy%20Request">Contact Privacy Support</a>
+                  <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Copyright%20Concern">Report Copyright Concern</a>
+                  <a class="text-rose-300 p-2 border-t border-[#1E3A5F]" href="mailto:voltedgeree11@gmail.com?subject=Account%20Deletion%20Request">Request Account Deletion</a>
+                  <p class="text-[10px] text-slate-400">Requests are handled by email, not automatically. Use your registered email; never send your password. Copyright reports should identify the affected material and your rights or authorization.</p>
+                </div>
+              </details>
+              <p id="ve-account-role" class="text-[11px] text-slate-400 border-t border-[#1E3A5F] pt-2">Account: Regular</p>
+              <a href="/" class="block rounded-lg border border-slate-500/30 px-3 py-2 text-sm text-slate-200">Open stable workspace</a>
+              <div id="ve-beta-request-panel" hidden class="space-y-1.5"><p class="text-xs text-slate-400">Beta: experimental review features with approval. Scan is not available in this release.</p><button id="ve-beta-request-button" type="button" onclick="veRequestBeta()" class="rounded-lg border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-300 disabled:opacity-50">Ask for Beta</button><p id="ve-beta-request-status" role="status" class="text-xs text-slate-300"></p></div>
+              <details id="ve-owner-center" hidden class="rounded-xl border border-amber-400/40 p-3 space-y-3">
+                <summary class="cursor-pointer text-sm font-bold text-amber-300">Owner Control Center <span id="ve-beta-count" hidden class="ml-1 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] text-slate-950"></span></summary>
+                <p class="text-xs text-slate-300">Private account management</p><details id="ve-hybrid-stats" class="border border-[#1E3A5F] rounded-lg p-2 text-xs space-y-2"><summary class="cursor-pointer text-amber-400 font-bold">Previous Scan usage · This browser</summary><div class="grid grid-cols-2 gap-2"><div class="bg-[#0A192F] p-2 rounded-lg">Typed locally solved<strong class="block text-white" data-hybrid="localTyped">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Photo items locally solved<strong class="block text-white" data-hybrid="localPhoto">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Repeat matches (rechecked)<strong class="block text-white" data-hybrid="cacheHits">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">API requests attempted<strong class="block text-white" data-hybrid="apiRequests">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Photo extraction requests<strong class="block text-white" data-hybrid="apiExtract">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Server-only local responses<strong class="block text-white" data-hybrid="apiLocal">0</strong></div><div class="bg-[#0A192F] p-2 rounded-lg">Local detail requests avoided<strong class="block text-white" data-hybrid="detailAvoided">0</strong></div></div><p class="text-slate-400">Counts since beta activation, per signed-in account on this browser. Photo items are not equivalent to API requests saved; provider tokens and billing are not measured.</p></details><details id="ve-user-directory" class="border border-[#1E3A5F] rounded-lg p-2 space-y-2"><summary class="text-xs font-bold text-amber-300 cursor-pointer">Registered Users</summary><p id="ve-users-summary" class="text-xs text-slate-300"></p><form id="ve-users-form" class="flex flex-wrap gap-2"><input id="ve-users-search" aria-label="Search accounts" placeholder="Name or email" maxlength="120" class="flex-1 min-w-0 bg-[#0A192F] border border-[#1E3A5F] rounded p-2 text-xs text-white"><select id="ve-users-role" aria-label="Filter account role" class="bg-[#0A192F] text-xs rounded p-2"><option value="all">All roles</option><option value="regular">Regular</option><option value="beta">Beta</option><option value="owner">Owner</option></select><button type="submit" class="text-xs text-sky-300 p-2">Search / Refresh</button></form><p id="ve-users-status" role="status" class="text-xs text-slate-400"></p><div id="ve-users-list"></div><div class="flex justify-between"><button type="button" id="ve-users-prev" disabled class="text-xs text-sky-300 disabled:opacity-40">Previous</button><button type="button" id="ve-users-next" disabled class="text-xs text-sky-300 disabled:opacity-40">Next</button></div></details><div class="border border-[#1E3A5F] rounded-lg p-2 space-y-2"><h4 class="text-xs font-bold text-amber-300">Beta access requests</h4><button type="button" onclick="veLoadBetaRequests()" class="text-xs text-sky-300 underline">Refresh requests</button><div id="ve-beta-request-list" class="space-y-2" role="status"></div></div>
+                <label for="ve-beta-email" class="text-xs text-slate-300">Verified tester email</label>
+                <input id="ve-beta-email" type="email" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white" placeholder="Tester email address">
+                <div class="grid grid-cols-2 gap-2"><button type="button" onclick="veManageBeta(true)" class="rounded-lg p-2 bg-amber-400 text-slate-950 font-bold text-xs">Grant Beta</button><button type="button" onclick="veManageBeta(false)" class="rounded-lg p-2 border border-[#1E3A5F] text-white text-xs">Revoke Beta</button></div>
+                <p id="ve-owner-status" role="status" class="text-xs text-slate-300"></p>
+                <p class="text-[11px] text-slate-400">Historical AI usage counters. Scan is disabled for every account in this release.</p>
+                <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh API counters</button>
+                <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p><div class="border-t border-[#1E3A5F] pt-3 space-y-2"><h4 class="text-sm font-bold text-amber-300">Notification Settings</h4><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="usage" disabled class="accent-amber-400">AI usage warnings (80% and 100%)</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="provider" disabled class="accent-amber-400">Repeated AI provider failures</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="security" disabled class="accent-amber-400">Critical security alerts</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="website" disabled class="accent-amber-400">Serious website errors</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="summary" disabled class="accent-amber-400">Daily performance summary</label><button type="button" onclick="veSaveNotifications()" class="w-full rounded-lg bg-amber-400 p-2 text-xs font-bold text-slate-950">Save notification settings</button><button type="button" onclick="veLoadNotifications()" class="text-xs text-sky-300 underline">Refresh alerts</button><p id="ve-notify-status" role="status" class="text-xs text-slate-400">Email delivery requires server configuration.</p><div id="ve-notify-events" class="text-xs text-slate-300 whitespace-pre-wrap"></div></div>
+              </details>
+              <button onclick="requestLogout()" class="w-full py-2 border-t border-[#1E3A5F] text-rose-400 hover:text-rose-300 font-semibold text-xs transition flex items-center justify-center gap-2">
+                <span>Log Out / Switch Account</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+        <footer class="ve-global-footer" aria-label="VoltEdge information">
+          <div id="ve-about-panel" class="ve-home-about text-center" hidden>
+            <div class="ve-about-columns">
+              <section aria-label="VoltEdge identity">
+                <h3 class="text-white font-heading font-bold">VOLTEDGE REE</h3>
+                <p class="text-sm font-bold text-amber-400">Empowering Future Electrical Engineers.</p>
+                <p class="text-xs text-slate-300 leading-relaxed">Your personalized study guide for the REE Board Examination. Build understanding through independent practice, formulas and review guides. AI is a supplementary learning aid.</p>
+                <div class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-xs text-slate-200"><span>Learn</span><span>Practice</span><span>Improve</span><span>Master</span></div>
+                <span class="text-xs font-semibold text-emerald-300">Free Public Beta</span>
+              </section>
+              <section aria-label="Feedback">
+                <h3 class="text-xs font-semibold text-white">Help us improve VoltEdge.</h3>
+                <p class="text-xs text-slate-300">Suggestions, bug reports, or incorrect answers?</p>
+                <a class="inline-flex items-center justify-center gap-1 text-sm font-semibold text-blue-400 hover:underline py-1" href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email Us</a>
+              </section>
+              <section aria-label="Platform disclaimer">
+                <h3 class="text-xs font-semibold text-white">About the platform</h3>
+                <p class="text-[11px] text-slate-400 leading-relaxed">Independent educational platform. Not affiliated with PRC or any review center. AI is a supplementary study tool, not a substitute for independent learning. AI-generated answers may contain errors; verify with reliable references. Beta usage limits apply.</p>
+              </section>
+            </div>
+          </div>
+          <div class="ve-home-footer"><button type="button" aria-expanded="false" aria-controls="ve-about-panel" onclick="const panel=document.getElementById('ve-about-panel');panel.hidden=!panel.hidden;this.setAttribute('aria-expanded',String(!panel.hidden))">About VoltEdge</button><span aria-hidden="true">·</span><a href="mailto:voltedgeree11@gmail.com?subject=VoltEdge%20REE%20-%20Feedback" title="Email us with suggestions, bug reports, or incorrect answers">Email Us / Feedback</a><span aria-hidden="true">·</span><span>Learn. Practice. Pass.</span></div>
+        </footer>
+      </main>
+    </div>
+
+    <!-- RESET PASSWORD MODAL -->
+    <div id="reset-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <h3 class="font-heading font-extrabold text-sm text-white">Reset Password</h3>
+          <button type="button" onclick="closeResetPasswordModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Enter your registered email address and we will send a password reset link.
+        </p>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">Email Address</label>
+          <input id="reset-password-email" type="email" autocomplete="email" placeholder="Enter your email"
+            class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div id="reset-password-feedback" class="hidden px-3 py-2 rounded-xl text-xs font-medium"></div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="closeResetPasswordModal()"
+            class="py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+            Cancel
+          </button>
+          <button id="reset-password-submit-btn" type="button" onclick="handleSendResetLink()"
+            class="py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition disabled:opacity-60">
+            Send Link
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SET NEW PASSWORD MODAL AFTER RECOVERY LINK -->
+    <div id="new-password-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <h3 class="font-heading font-extrabold text-sm text-white">Create New Password</h3>
+          <button type="button" onclick="closeNewPasswordModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Enter your new password (at least 6 characters).
+        </p>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-300 uppercase tracking-wider mb-1">New Password</label>
+          <input id="recovery-new-password" type="password" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"
+            class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400" />
+        </div>
+        <div id="new-password-feedback" class="hidden px-3 py-2 rounded-xl text-xs font-medium"></div>
+        <button id="new-password-submit-btn" type="button" onclick="handleSaveNewRecoveryPassword()"
+          class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition disabled:opacity-60">
+          Update Password
+        </button>
+      </div>
+    </div>
+
+    <!-- EDIT SAVED WORKED GUIDE MODAL -->
+    <div id="edit-guide-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-xl bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto web-scroll animate-view">
+        <div class="flex items-center justify-between pb-2.5 border-b border-[#1E3A5F]">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">WORKED GUIDE EDITOR</span>
+            <h3 class="font-heading font-extrabold text-sm sm:text-base text-white">Edit Saved Problem</h3>
+          </div>
+          <button type="button" onclick="closeEditGuideModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+
+        <form id="edit-guide-form" onsubmit="handleSaveEditedGuide(event)" class="space-y-3">
+          <input type="hidden" id="edit-guide-id" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="edit-guide-subject" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Subject</label>
+              <select id="edit-guide-subject" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="EE">EE Professional Subjects (45%)</option>
+                <option value="ESAS">ESAS &amp; PEC (30%)</option>
+                <option value="MATH">Mathematics (25%)</option>
+              </select>
+            </div>
+            <div>
+              <label for="edit-guide-answer" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Final Answer</label>
+              <input id="edit-guide-answer" type="text" required placeholder="e.g., 11.55 A ∠ -53.13°"
+                class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <div>
+            <label for="edit-guide-question" class="block text-[10px] font-bold uppercase tracking-wider text-slate-300 mb-1">Problem Statement</label>
+            <textarea id="edit-guide-question" rows="3" required
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-keypoints" class="block text-[10px] font-bold uppercase tracking-wider text-sky-400 mb-1">Keypoints (Optional)</label>
+            <textarea id="edit-guide-keypoints" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-formula" class="block text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1">Formula (LaTeX / Optional)</label>
+            <textarea id="edit-guide-formula" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-calculator" class="block text-[10px] font-bold uppercase tracking-wider text-purple-300 mb-1">Calculator Input (Optional)</label>
+            <textarea id="edit-guide-calculator" rows="2"
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs font-mono-code text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="edit-guide-steps" class="block text-[10px] font-bold uppercase tracking-wider text-emerald-400 mb-1">Step-by-Step Solution / Explanation</label>
+            <textarea id="edit-guide-steps" rows="4" required
+              class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-xl px-3 py-2 text-xs text-white leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button type="button" onclick="closeEditGuideModal()"
+              class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+              Cancel
+            </button>
+            <button type="submit"
+              class="py-2.5 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SAMPLE REE PROBLEM PREVIEW MODAL -->
+    <div id="sample-preview-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-lg bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto animate-view">
+        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#1E3A5F]">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
+              EE PROFESSIONAL SUBJECTS • SAMPLE
+            </span>
+            <h3 class="font-heading font-extrabold text-sm sm:text-base text-white mt-1">3-Phase Balanced Wye Load Current</h3>
+          </div>
+          <button type="button" onclick="toggleSamplePreview(false)"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+
+        <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
+          <strong class="text-white block mb-1">Problem:</strong>
+          A balanced 3-phase, 400 V (line-to-line RMS) system supplies a Y-connected load with impedance \( Z_\phi = 12 + j16\ \Omega \) per phase. Find the phase-A line current, taking the phase-A line-to-neutral voltage as the angle reference.
+        </div>
+
+        <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-sky-400">Keypoints</div>
+          <div class="text-xs text-slate-300 leading-relaxed">
+            In a balanced Wye load, the phase-voltage magnitude is \( V_\phi = V_L/\sqrt{3} \), and line current equals phase current. Divide the phase-voltage phasor by the complex impedance.
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-amber-400">Formula</div>
+          <div class="math-sheet-box text-xs">
+            \[ V_\phi = \frac{V_L}{\sqrt{3}}, \quad \underline{I}_A = \frac{\underline{V}_{AN}}{Z_\phi} \]
+          </div>
+        </div>
+
+        <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 space-y-1 text-xs text-slate-200 leading-relaxed">
+          <div class="text-[10px] font-heading font-bold uppercase text-emerald-400">Solution steps</div>
+          <p>1. Phase voltage: \(400/\sqrt{3}=230.94\ \mathrm{V}\).</p>
+          <p>2. Impedance: \( |Z_\phi|=20\ \Omega,\quad \angle Z_\phi=53.13^\circ\).</p>
+          <p>3. Divide magnitudes and subtract angles: \(230.94/20=11.55\ \mathrm{A}\), lagging by \(53.13^\circ\).</p>
+        </div>
+        <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
+          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator input</div>
+          <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
+            In complex mode: (400 ÷ √(3)) ÷ (12 + 16i). Display the result in polar form, degrees.
+          </div>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="font-bold text-emerald-300">Final answer:</span>
+          <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
+        </div>
+
+        <button type="button" onclick="toggleSamplePreview(false)"
+          class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-extrabold text-xs uppercase transition">
+          Got it — Back to Sign In
+        </button>
+      </div>
+    </div>
+
+    <!-- TERMS & PRIVACY MODAL -->
+    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+      <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3 min-h-0 animate-view" style="max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:hidden">
+        <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-[#1E3A5F]">
+          <h3 id="legal-modal-title" class="font-heading font-extrabold text-sm text-white">Terms of Use</h3>
+          <button type="button" onclick="closeLegalModal()"
+            class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
+            ✕
+          </button>
+        </div>
+        <p id="legal-modal-body" tabindex="0" class="text-xs text-slate-300 leading-relaxed min-h-0 flex-1 overflow-y-auto pr-2" style="overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;overflow-wrap:anywhere"></p>
+        <button type="button" onclick="closeLegalModal()"
+          class="w-full shrink-0 py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-white font-bold text-xs transition">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- LOG OUT CONFIRMATION MODAL -->
+    <div id="logout-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
+      <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
+        <div class="space-y-1">
+          <h3 class="font-heading font-extrabold text-base text-white">Do you want to log out?</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and Exercise Quiz progress are synced to your account.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeLogoutModal()"
+            class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
+            Cancel
+          </button>
+          <button type="button" onclick="confirmLogout()"
+            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
+            Yes, Log Out
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
+  </div>
+
+  <!-- In-page Scan photo viewer: native dialog stays above navigation and restores focus. -->
+  <dialog id="ve-scan-photo-dialog" aria-labelledby="ve-scan-photo-title" onclose="veFinishScanPhotoClose()" style="position:fixed;inset:0;margin:auto;padding:0;border:0;background:#081224;color:#fff;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden">
+    <div style="display:flex;flex-direction:column;width:100%;height:100%;min-height:0">
+      <header style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;padding-top:max(12px,env(safe-area-inset-top));background:#112240;border-bottom:1px solid #1e3a5f;flex-shrink:0">
+        <h2 id="ve-scan-photo-title" class="text-sm font-bold">Uploaded photo</h2>
+        <button id="ve-scan-photo-exit" type="button" autofocus onclick="veCloseScanPhoto()" aria-label="Exit photo viewer" style="min-height:44px;min-width:76px;padding:8px 14px;border:1px solid #64748b;border-radius:10px;background:#0a192f;color:white;font-size:14px;font-weight:700">✕ Exit</button>
+      </header>
+      <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))">
+        <img id="ve-scan-photo-full" alt="Uploaded question photo in full view" style="display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain">
+      </div>
+    </div>
+  </dialog>
+  <script src="/experimental/js/compact-layout.js?v=1"></script>
+  <script src="/experimental/js/portal-loader.js?v=exp-release-1"></script>
+<dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
+</body>
+</html>

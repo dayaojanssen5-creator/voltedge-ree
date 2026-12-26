@@ -1,0 +1,55 @@
+/* Final responsive polish. Keep existing navy/gold theme and study-mode behavior. */
+#main-app-shell #screen-container > div:first-child {min-width:0}
+#main-app-shell :is(#tab-home,#tab-vault,#tab-train,#tab-quiz,#tab-mock,#tab-analytics) {min-width:0;max-width:100%}
+#tab-vault .ve-handbook-layout {align-items:start}
+#tab-vault .ve-handbook-nav {display:block;align-self:start;position:relative;overflow:visible;min-width:0}
+#tab-vault .ve-handbook-nav[open] #ve-handbook-topics {position:static;inset:auto;max-height:min(52vh,440px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin}
+#tab-vault .ve-handbook-nav>summary {min-height:44px;cursor:pointer}
+#tab-vault .ve-handbook-group>summary {min-height:44px;display:list-item;line-height:1.45}
+#tab-vault #vault-list details summary {min-height:44px}
+#tab-vault .ve-handbook-entry {font-size:14px;line-height:1.4;padding:9px 8px}
+#tab-vault .ve-handbook-nav > summary {list-style:revert}
+#tab-vault #vault-list .ve-entry-bookmark {min-height:44px}
+#tab-vault #vault-list .ve-formula-pair {align-items:start}
+#tab-vault #vault-list .ve-vault-equation-card {max-width:100%;min-width:0;overflow-x:auto}
+#tab-vault #vault-list .ve-vault-equation-card .ve-standalone-equation {overflow-x:auto}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"][display="true"] {display:block;max-width:100%;overflow-x:auto!important;text-align:left!important}
+#tab-vault #vault-list .ve-vault-equation-card mjx-container[jax="SVG"]>svg {display:block;max-width:none;margin-inline:auto!important}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback) {min-width:0;max-width:100%}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback) mjx-container[jax="SVG"][display="true"] {display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;text-align:left!important}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback) mjx-container[jax="SVG"][display="true"]>svg {display:block;max-width:none}
+#main-app-shell :is(.math-sheet-box,.ve-study-copy,.ve-top-shortcut,.ve-worked-notation,.vet-feedback) math[display="block"] {max-width:100%;overflow-x:auto}
+#main-app-shell .math-sheet-box.ve-study-copy {background:#f5f7fb;color:#121d32}
+#main-app-shell .math-sheet-box.ve-study-copy :is(.ve-solution-line,.ve-standalone-equation,.ve-study-math,.ve-study-step-caption,math,mjx-container) {color:inherit}
+#main-app-shell :is(button,select,input,summary,[tabindex="0"]):focus-visible {outline:2px solid #ffd054;outline-offset:2px}
+#tab-home .ve-countdown #cd-days {font-size:clamp(30px,3.6vw,44px)}
+#tab-home .ve-home-clock>div {min-width:0}
+#tab-train .vet-tile,#tab-train .vet-card {min-width:0}
+#tab-train .vet-stat-action {min-height:44px}
+#ve-study-plan .vep-actions button {min-height:44px}
+@media(min-width:1024px) {
+  #tab-vault .ve-handbook-nav[open] #ve-handbook-topics {max-height:min(64vh,640px)}
+}
+@media(max-width:767px) {
+  #main-app-shell #screen-container {padding-inline:12px;scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  #main-app-shell :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {font-size:16px}
+  #tab-vault .ve-vault-subjects>.vault-cat-btn {min-height:44px}
+  #tab-vault .ve-handbook-nav[open] #ve-handbook-topics {max-height:min(44vh,360px)}
+  #tab-vault #vault-list .ve-entry-title-row {align-items:flex-start;flex-wrap:wrap}
+  #tab-vault #vault-list .ve-entry-title-row h4 {flex-basis:180px}
+  #tab-vault #vault-list .ve-vault-equation-card {padding:9px 11px;font-size:clamp(18px,4.5vw,22px)}
+  #tab-vault .ve-handbook-section-body {font-size:15px;line-height:1.55}
+  #tab-vault #vault-list .ve-vault-study-copy {font-size:15px;line-height:1.55}
+  #tab-train .vet-tile {padding:10px;gap:8px;min-height:66px}
+  #tab-train .vet-copy small {font-size:13px}
+  #main-app-shell #tab-home>.ve-countdown {padding:13px}
+  #main-app-shell #tab-home>.ve-review {padding:14px}
+  #main-app-shell #tab-home:not(.hidden) {gap:10px}
+  #main-app-shell #tab-quiz #exercise-level-gate {padding:12px}
+  #main-app-shell #ve-analytics-panel .vea-box {padding:11px}
+  #main-app-shell :is(button,summary,[tabindex]) {scroll-margin-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce) {
+  #main-app-shell .animate-view {animation:none!important}
+  #main-app-shell {scroll-behavior:auto!important}
+}

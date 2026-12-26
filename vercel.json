@@ -19,6 +19,22 @@
     {
       "source": "/mock-exam.html",
       "destination": "/index.html"
+    },
+    {
+      "source": "/experimental",
+      "destination": "/experimental/index.html"
+    },
+    {
+      "source": "/experimental/",
+      "destination": "/experimental/index.html"
+    },
+    {
+      "source": "/experimental/quiz.html",
+      "destination": "/experimental/index.html"
+    },
+    {
+      "source": "/experimental/mock-exam.html",
+      "destination": "/experimental/index.html"
     }
   ]
 }

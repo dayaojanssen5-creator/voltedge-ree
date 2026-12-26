@@ -80,7 +80,8 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
       supabaseClient.auth.onAuthStateChange((event,session) => {
         if (event === 'PASSWORD_RECOVERY' && session?.user?.id) {
           veRecoverySessionUser=session.user.id;openNewPasswordModal();
-        }else if(event==='SIGNED_OUT'){veRecoverySessionUser=null;}
+        }else if(event==='SIGNED_OUT'){veRecoverySessionUser=null;veUpdateExperimentalEntry(null);}
+        else if(event==='SIGNED_IN' && session?.user?.id!==currentAuthUser?.id)veUpdateExperimentalEntry(null);
       });
     }
 
@@ -4128,6 +4129,11 @@ function veAnswersAgree(question,a,b) {
     }
 
     let veAccountRole='regular';
+    function veUpdateExperimentalEntry(uid){
+      const a=document.getElementById('ve-experimental-entry');if(!a)return;
+      const allow=Boolean(uid&&currentAuthUser?.id===uid&&['owner','beta'].includes(veAccountRole));
+      a.hidden=!allow;a.classList.toggle('hidden',!allow);
+    }
     let veLabsFormulaGeneration=0;
     const veLabsFormulaItems=new Set();
     let veLabsLoadState='idle',veLabsLoadTask=null;
@@ -4177,6 +4183,7 @@ function veAnswersAgree(question,a,b) {
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
     function veResetRole(preserveClock=false){
+      veUpdateExperimentalEntry(null);
       globalThis.veSecureQuiz?.reset();globalThis.veResetVaultPractice?.();veHistoryStates.clear();veVaultOrderCache.clear();veVaultRelatedTrail.length=0;vePaintVaultBack();
       veOwnerQuizReset();
       document.getElementById('ve-scan-diagnostics')?.remove();
@@ -4201,7 +4208,7 @@ function veAnswersAgree(question,a,b) {
       veResetRole(!!preservedClock);const uid=currentAuthUser?.id;if(!uid||!supabaseClient){veClockRoleRefresh=null;veSolveClockClear();return;}
       try{const {data,error}=await supabaseClient.from('ve_account_roles').select('role').eq('user_id',uid).maybeSingle();
       if(currentAuthUser?.id!==uid)return;if(error)throw error;
-      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veEngAccessUI();veScanAccessUI();// Owner pilot is deliberately not mounted in the normal Quiz interface.
+      veAccountRole=['owner','beta'].includes(data?.role)?data.role:'regular';veUpdateExperimentalEntry(uid);veEngAccessUI();veScanAccessUI();// Owner pilot is deliberately not mounted in the normal Quiz interface.
       veClockRoleRefresh=null;
       if(!veSolveClockAllowed())veSolveClockClear();else if(veSolveClock)veSolveClockPaint();
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
