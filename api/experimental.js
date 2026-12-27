@@ -1,5 +1,4 @@
 const analytics=(()=>{
-const PROJECT_URL = 'https://lfiujwlvkwmydpvusvxa.supabase.co';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const subjects = new Set(['EE','ESAS','MATH']);
 const kinds = new Set(['solving','theory']);
@@ -27,7 +26,7 @@ function counts(rows, priority=false) {
     return [{subject:row.subject,kind:row.kind,topic,correct:row.correct,answered:row.answered,blank:row.blank,...(priority?{wrong}:{})}];
   });
 }
-async function handler(req,res) {
+async function handler(req,res,{user,role,key,base}) {
   res.setHeader('Cache-Control','no-store, private');
   res.setHeader('Vary','Authorization');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -39,29 +38,9 @@ async function handler(req,res) {
   if ((mode !== 'quiz' && mode !== 'mock') || Object.keys(req.query ?? {}).some(k=>k!=='mode')) {
     return res.status(400).json({error:'Choose Quiz or Mock Exam'});
   }
-  const header=req.headers?.authorization;
-  const token=typeof header==='string' && header.length<8192 ? /^Bearer ([^\s]+)$/i.exec(header)?.[1] : null;
-  if (!token) return res.status(401).json({error:'Sign in required'});
-  const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!key) return res.status(503).json({error:'Analytics is not available right now'});
-  const base=(process.env.SUPABASE_URL||PROJECT_URL).replace(/\/+$/,'');
   try {
-    const identity=await fetch(base+'/auth/v1/user',{
-      headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)
-    });
-    if (!identity.ok) return res.status(identity.status>=500?503:401).json({
-      error:identity.status>=500?'Analytics sign-in check is unavailable':'Sign in again'
-    });
-    const user=await identity.json();
-    if (typeof user?.id!=='string'||!UUID.test(user.id)||!datetime(user.email_confirmed_at)||
-        user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now()) {
-      return res.status(403).json({error:'Verified account required'});
-    }
-    if(mode==='quiz' && process.env.VE_SECURE_QUIZ_RELEASE==='false'){
-      const role=await fetch(base+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{
-        headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(3500)
-      });
-      if(!role.ok||!(await role.json()).some(r=>r.role==='owner')) return res.status(503).json({error:'Quiz analytics is temporarily unavailable'});
+    if(mode==='quiz' && process.env.VE_SECURE_QUIZ_RELEASE==='false' && role!=='owner'){
+      return res.status(503).json({error:'Quiz analytics is temporarily unavailable'});
     }
     const rsp=await fetch(base+'/rest/v1/rpc/ve_analytics_summary',{
       method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
@@ -92,15 +71,10 @@ async function handler(req,res) {
 return handler;
 })();
 const quiz=(()=>{
-async function handler(req,res){
+async function handler(req,res,{user,role,key,base}){
  res.setHeader('Cache-Control','no-store, private');
  res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
- const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
- if(!token)return res.status(401).json({error:'Sign in required'});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
- if(!key)return res.status(503).json({error:'Quiz service unavailable'});
- const base=(process.env.SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').replace(/\/$/,'');
  try{
    let b;try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid request'});}
    const action=b?.action;
@@ -112,16 +86,9 @@ async function handler(req,res){
    if(!Number.isInteger(page)||page<1||page>10)return res.status(400).json({error:'Invalid page'});
    if(['page','answer'].includes(action)&&!(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.attempt||'')))return res.status(400).json({error:'Invalid attempt'});
    if(action==='answer'&&(!Number.isInteger(b.position)||b.position<1||b.position>50||!Number.isInteger(b.choice)||b.choice<0||b.choice>3))return res.status(400).json({error:'Invalid answer'});
-   const identity=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
-   if(!identity.ok)return res.status(401).json({error:'Sign in again'});
-   const user=await identity.json();
-   if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
-   // Stable Quiz is released to all verified accounts. Explicit false retains emergency owner-only mode.
-   if(process.env.VE_SECURE_QUIZ_RELEASE==='false'){
-     const role=await fetch(base+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(3500)});
-     if(!role.ok)return res.status(503).json({error:'Quiz role check unavailable'});
-     if(!(await role.json()).some(r=>r.role==='owner'))return res.status(503).json({error:'Quiz is temporarily under maintenance.'});
-   }
+   // Preserve the emergency Owner-only switch, without repeating the verified role lookup.
+   if(process.env.VE_SECURE_QUIZ_RELEASE==='false' && role!=='owner')
+     return res.status(503).json({error:'Quiz is temporarily under maintenance.'});
    const r=await fetch(base+'/rest/v1/rpc/ve_secure_regular_quiz',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify({p_user:user.id,p_action:action,p_subject:action==='start'?b.subject:null,p_type:action==='start'?b.type:null,p_attempt:['page','answer'].includes(action)?b.attempt:null,p_page:page,p_position:action==='answer'?b.position:null,p_choice:action==='answer'?b.choice:null})});
    if(!r.ok){const e=await r.json().catch(()=>({}));const safe=e.code==='23514'&&['Finish your current quiz','A full approved 50-item quiz is not available','Answer locked','Attempt complete'].includes(e.message)?e.message:'Quiz action could not be completed. Resume to refresh.';return res.status(e.code==='42501'?403:e.code==='22023'?400:e.code==='23514'?409:503).json({error:safe});}
    return res.status(200).json(await r.json());
@@ -131,14 +98,9 @@ async function handler(req,res){
 return handler;
 })();
 const vaultPractice=(()=>{
-async function handler(req,res){
+async function handler(req,res,{user,role,key,base}){
  res.setHeader('Cache-Control','no-store, private');res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});
- const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
- if(!token)return res.status(401).json({error:'Sign in required'});
- const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
- if(!key)return res.status(503).json({error:'Practice unavailable'});
- const base=(process.env.SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').replace(/\/$/,'');
  try{
  let b;try{b=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return res.status(400).json({error:'Invalid request'});}
  const a=b?.action;if(!['sample','start','resume','answer'].includes(a))return res.status(400).json({error:'Invalid action'});
@@ -146,9 +108,6 @@ async function handler(req,res){
  if(a==='sample'&&(typeof b.title!=='string'||!b.title.trim()||b.title.length>300))return res.status(400).json({error:'Invalid title'});
  if(['start','resume'].includes(a)&&(typeof b.topic!=='string'||!b.topic.trim()||b.topic.length>200))return res.status(400).json({error:'Invalid topic'});
  if(a==='answer'&&(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(b.attempt||'')||!Number.isInteger(b.choice)||b.choice<0||b.choice>3))return res.status(400).json({error:'Invalid answer'});
- const ident=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
- if(!ident.ok)return res.status(401).json({error:'Sign in again'});
- const user=await ident.json();if(!user.id||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
  const rpc=a==='sample'?'ve_protected_vault_sample_phase2':'ve_vault_practice_run';
  const args=a==='sample'?{p_user:user.id,p_subject:b.subject,p_title:b.title}:{p_user:user.id,p_action:a,p_subject:a==='answer'?null:b.subject,p_topic:a==='answer'?null:b.topic,p_attempt:a==='answer'?b.attempt:null,p_choice:a==='answer'?b.choice:null};
  const r=await fetch(base+'/rest/v1/rpc/'+rpc,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},signal:AbortSignal.timeout(8000),body:JSON.stringify(args)});
@@ -166,21 +125,22 @@ export default async function handler(req,res){
   res.setHeader('X-Content-Type-Options','nosniff');
   const {operation,...query}=req.query||{};
   if(typeof operation!=='string'||!Object.hasOwn(operations,operation))return res.status(404).json({error:'Unknown operation'});
-  const token=/^Bearer ([^\s]+)$/.exec(req.headers.authorization||'')?.[1];
+  const header=req.headers?.authorization;
+  const token=typeof header==='string' && header.length<8192 ? /^Bearer ([^\s]+)$/i.exec(header)?.[1] : null;
   if(!token)return res.status(401).json({error:'Sign in required'});
   const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
   if(!key)return res.status(503).json({error:'Experimental service unavailable'});
   const base=(process.env.SUPABASE_URL||'https://lfiujwlvkwmydpvusvxa.supabase.co').replace(/\/$/,'');
   try{
     const identity=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
-    if(!identity.ok)return res.status(401).json({error:'Sign in again'});
+    if(!identity.ok)return res.status(identity.status>=500?503:401).json({error:identity.status>=500?'Sign-in service unavailable':'Sign in again'});
     const user=await identity.json();
-    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user.id||'')||!user.email_confirmed_at||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
+    if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(user.id||'')||!Number.isFinite(Date.parse(user.email_confirmed_at||''))||user.is_anonymous===true||Date.parse(user.banned_until||'')>Date.now())return res.status(403).json({error:'Verified account required'});
     const roleResponse=await fetch(base+'/rest/v1/ve_account_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers:{apikey:key,Authorization:'Bearer '+key},signal:AbortSignal.timeout(5000)});
     if(!roleResponse.ok)return res.status(503).json({error:'Role unavailable'});
     const rows=await roleResponse.json();
     if(!Array.isArray(rows)||rows.length!==1||!['owner','beta'].includes(rows[0]?.role))return res.status(403).json({error:'Owner or Beta access required'});
-    req.query=query;
-    return await operations[operation](req,res);
+    // Internal handlers consume only the identity and role already verified above.
+    return await operations[operation]({method:req.method,headers:req.headers,body:req.body,query},res,{user,role:rows[0].role,key,base});
   }catch{return res.status(503).json({error:'Experimental service unavailable'});}
 }
