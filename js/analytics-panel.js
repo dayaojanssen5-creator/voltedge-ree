@@ -58,9 +58,9 @@ function scoreCard(data){
  const latestScore=latest?accuracy(number(latest.correct),number(latest.total)):null;
  const value=mode==='quiz'?(typeof data.estimatedPercent==='number'?data.estimatedPercent:null):latestScore;
  const top=node('div','vea-hero'),labels=node('div');
- const title=mode==='quiz'?'Projected REE Rating':'Mock Exam Rating';
+ const title=mode==='quiz'?'Regular Quiz Practice Estimate':'Mock Exam Score';
  labels.append(node('h3','vea-title',title),node('p','vea-rating-text',value==null&&latest&&mode==='quiz'?'Complete all three subjects':rating(value)));
- const note=mode==='quiz'?'Unofficial · Based on completed Regular Quiz results':latest?(latest.correct+' of '+latest.total+' correct'+(stamp(latest.date,'medium')?' · '+stamp(latest.date,'medium'):'')):names[mode]+' results appear after a completed attempt.';
+ const note=mode==='quiz'?'Based on completed Regular Quizzes. Not an official REE rating.':latest?(latest.correct+' of '+latest.total+' correct'+(stamp(latest.date,'medium')?' · '+stamp(latest.date,'medium'):'')):names[mode]+' results appear after a completed attempt.';
  labels.append(node('p','vea-sub',note));
  if(mode==='mock'&&elapsed(latest?.durationSeconds))labels.append(node('p','vea-sub',elapsed(latest.durationSeconds)));
  top.append(dial([[value,mint]],pct(value),'vea-hero-dial'),labels);box.append(top);

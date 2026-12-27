@@ -75,7 +75,7 @@
 <link rel="stylesheet" href="/experimental/css/student-workspace.css?v=4">
 <link rel="stylesheet" href="/experimental/css/home.css?v=shared-countdown-2">
 <link rel="stylesheet" href="/experimental/css/student-redesign.css?v=2">
-<link rel="stylesheet" href="/experimental/css/volt-responsive.css?v=1">
+<link rel="stylesheet" href="/experimental/css/volt-responsive.css?v=mobile-subject-1">
 <link rel="stylesheet" href="/experimental/css/study-plan.css?v=5">
 <link rel="stylesheet" href="/experimental/css/phase6-polish.css?v=1">
 <style id="ve-brand-sizing-v3">
@@ -476,8 +476,8 @@
                   <div class="ve-regular-modes" role="group" aria-label="Quiz question type">
                     <button type="button" data-quiz-mode="THEORY" aria-pressed="false" onclick="vePickQuizMode('THEORY')"><strong>Theory</strong><small>50 theory</small></button>
                     <button type="button" data-quiz-mode="SOLVING" aria-pressed="false" onclick="vePickQuizMode('SOLVING')"><strong>Solving</strong><small>50 solving</small></button>
-                    <button type="button" data-quiz-mode="MIXED" aria-pressed="true" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>35 + 15</small></button>
-                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">35 solving + 15 theory · Solutions after answering</p>
+                    <button type="button" data-quiz-mode="MIXED" aria-pressed="false" onclick="vePickQuizMode('MIXED')"><strong>Mixed</strong><small>35 + 15</small></button>
+                  </div><p id="ve-regular-mode-note" class="text-xs text-slate-400">Choose Theory, Solving, or Mixed.</p>
                 <button type="button" id="open-selected-exercise-btn" disabled onclick="openExerciseDeckWithSelectedSubject()"
                   class="w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed">
                   Select a subject to start
@@ -1099,7 +1099,7 @@
     </div>
   </dialog>
   <script src="/experimental/js/compact-layout.js?v=1"></script>
-  <script src="/experimental/js/portal-loader.js?v=exp-release-2"></script>
+  <script src="/experimental/js/portal-loader.js?v=mobile-qa-1"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

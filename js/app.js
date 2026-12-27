@@ -102,12 +102,12 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
 
     let activeExerciseSubject = null;
     let selectedGateSubject = null;
-    let selectedQuizMode = 'MIXED';
+    let selectedQuizMode = null;
     function veQuizMode(v){return ['THEORY','SOLVING','MIXED'].includes(v)?v:'MIXED';}
     function veDeckMode(items){return veQuizMode(items?.[0]?.exerciseQuizMode);}
     function veQuizModeLabel(mode){return ({THEORY:'Theory',SOLVING:'Solving',MIXED:'Mixed'})[veQuizMode(mode)];}
     function veQuizQuota(mode,total=50){mode=veQuizMode(mode);const solving=mode==='THEORY'?0:mode==='SOLVING'?total:total-Math.round(total*.3);return {solving,theory:total-solving};}
-    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n)n.textContent=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode]+' · Solutions after answering';}
+    function veSyncQuizModes(){document.querySelectorAll('[data-quiz-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.quizMode===selectedQuizMode)));const n=document.getElementById('ve-regular-mode-note');if(n){const note=({THEORY:'50 theoretical questions',SOLVING:'50 calculation problems',MIXED:'35 solving + 15 theory'})[selectedQuizMode];n.textContent=note?note+' · Solutions after answering':'Choose Theory, Solving, or Mixed.';}}
     function vePickQuizMode(mode){if(!veConfirmQuizChange(getActiveUser()))return;selectedQuizMode=veQuizMode(mode);veSyncQuizModes();syncGatePickerUI(selectedGateSubject);}
     function veConfirmQuizChange(user){if(!globalThis.veSecureQuiz?.locked()&&!veHasUnfinishedCloudQuiz(user?.dailyItems,user?.dailyAnswers))return true;showToast('Finish your current Quiz before choosing another subject, type or set.');return false;}
     let exerciseDeckOpened = false;
@@ -410,10 +410,10 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
 
       const openBtn = document.getElementById('open-selected-exercise-btn');
       if (openBtn) {
-        if (!selectedGateSubject) {
+        if (!selectedGateSubject || !selectedQuizMode) {
           openBtn.disabled = true;
           openBtn.className = 'w-full py-3 rounded-xl bg-[#0A192F] border border-[#1E3A5F] text-slate-500 font-heading font-extrabold text-xs uppercase tracking-wide transition cursor-not-allowed';
-          openBtn.textContent = 'Select a subject to start';
+          openBtn.textContent = !selectedGateSubject ? 'Select a subject to start' : 'Select a question type to start';
         } else {
           openBtn.disabled = false;
           openBtn.className = 'w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-heading font-extrabold text-xs uppercase tracking-wide shadow-lg transition cursor-pointer';
@@ -477,7 +477,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
         return;
       }
 
-      if(globalThis.veSecureQuiz?.use(user)){await globalThis.veSecureQuiz.start(chosen,selectedQuizMode);return;}
+      if(!selectedQuizMode){showToast('Please choose Theory, Solving, or Mixed first.');return;} if(globalThis.veSecureQuiz?.use(user)){await globalThis.veSecureQuiz.start(chosen,selectedQuizMode);return;}
       const subjChanged = chosen !== normalizeSubject(user.dailyItems?.[0]?.subject || user.dailySubject);
       const modeChanged = selectedQuizMode !== veDeckMode(user.dailyItems);
       if ((subjChanged || modeChanged) && !veConfirmQuizChange(user)) return;
@@ -3427,6 +3427,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function solveCurrentText() {
+      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       try{await globalThis.veEnsureVault();}catch{showToast('Study references unavailable. Retry when your connection recovers.');return;}
       if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
@@ -4280,7 +4281,7 @@ function veAnswersAgree(question,a,b) {
       } else {
         activeExerciseSubject = null;
         selectedGateSubject = null;
-        selectedQuizMode = 'MIXED';
+        selectedQuizMode = null;
         exerciseDeckOpened = false;
       }
 
@@ -4351,7 +4352,7 @@ function veAnswersAgree(question,a,b) {
       exerciseDeckOpened = false;
       activeExerciseSubject = null;
       selectedGateSubject = null;
-      selectedQuizMode = 'MIXED';
+      selectedQuizMode = null;
       setRegStep(false);
       restoreLastLoginEmail();
       document.getElementById('main-app-shell').classList.add('hidden');

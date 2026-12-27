@@ -48,7 +48,7 @@ async function openVault(q){const id=owner,current=session;const {method,ref}=va
 }
 
 
-function selectGroup(parent,items,selected,handler){const grid=add(parent,'div','vet-segment');for(const [k,label] of Object.entries(items)){const b=button(grid,label,()=>handler(k));b.setAttribute('aria-pressed',String(k===selected));}}
+function selectGroup(parent,items,selected,handler,extraClass=''){const grid=add(parent,'div','vet-segment'+(extraClass?' '+extraClass:''));for(const [k,label] of Object.entries(items)){const b=button(grid,label,()=>handler(k));b.setAttribute('aria-pressed',String(k===selected));}}
 function back(){pendingTopic=null;targetNotice='';pause();ticket++;loading=false;session=null;focusPriority=null;focusEntry=null;screen='menu';if(panel==='missed')fetchPriorities();else render();}
 async function fetchPriorities(){
  const id=owner,run=++ticket;loading=true;error='';priorities=[];render();
@@ -137,7 +137,7 @@ function render(){
  if(focusPriority){add(card,'p','vet-note','Reviewing: '+focusPriority.topic+' · '+(focusPriority.kind==='theory'?'Theory':'Solving'));button(card,'Show all topics to improve',()=>{focusPriority=null;render();});}
  if(rows.length){add(card,'p','vet-note',covered.length+' of '+rows.length+' priorities have matching drills. Other topics still need Vault review.');}
  }
- add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;targetNotice='';pendingTopic=null;focusEntry=null;render();});
+ add(card,'h4','','Choose subject');selectGroup(card,subjects,subject,k=>{subject=k;topic='all';focusPriority=null;targetNotice='';pendingTopic=null;focusEntry=null;render();},'vet-subject-segment');
  if(mode==='retention'){const cards=state(),all=bank.methods.filter(m=>m.subject===subject);selectGroup(card,{due:'Due ('+all.filter(m=>status(m,cards)==='due').length+')',new:'Not yet scheduled ('+all.filter(m=>status(m,cards)==='new').length+')'},retentionQueue,k=>{retentionQueue=k;topic='all';render();});
  add(card,'p','vet-note','Start with Formula Recall. Correct reviews return in 1, 3, 7 and 14 days; missed cards wait 10 minutes.');
  }

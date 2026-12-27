@@ -1,11 +1,11 @@
 (function(){
-  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
+  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType=null;
   let expiryTimer=null,resumeChecked=false,resumeLoading=false,resumeFailure='';
   const expiryMessage='This quiz expired 24 hours after it started. You can start a new set.';
   function stopExpiryTimer(){if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}}
   function showExpired(){
     stopExpiryTimer();
-    state=null;expanded.clear();pickerOpen=true;resumeChecked=true;resumeLoading=false;resumeFailure='';
+    state=null;expanded.clear();pickerOpen=true;selectedGateSubject=null;selectedQuizMode=null;veSyncQuizModes();syncGatePickerUI(null);resumeChecked=true;resumeLoading=false;resumeFailure='';
     stats=null;statsAt=0;statsRevision++;
     paintProgress();render();status(expiryMessage);
   }
@@ -232,7 +232,7 @@
     const visible=state?.attempt&&!pickerOpen;
     gate.classList.toggle('hidden',!!visible);head.classList.toggle('hidden',!visible);list.classList.toggle('hidden',!visible);
     const startBtn=$('open-selected-exercise-btn');
-    if(!visible){list.replaceChildren();if(startBtn)startBtn.disabled=busy||!selectedGateSubject;status(state?.completed?'Choose another set or review your completed quiz.':'Choose a subject and question type.');return;}
+    if(!visible){list.replaceChildren();if(startBtn)startBtn.disabled=busy||!selectedGateSubject||!selectedQuizMode;status(state?.completed?'Choose another set or review your completed quiz.':'Choose a subject and question type.');return;}
     const headerButtons=head.querySelectorAll('button');
     for(const b of headerButtons){b.disabled=busy||!state.completed;if(b.hasAttribute('data-subj'))b.hidden=true;}
     const sg=$('exercise-subject-group');if(sg?.parentElement)sg.parentElement.hidden=true;
@@ -323,12 +323,12 @@
   }
   function picker(){
     if(!resumeChecked||resumeLoading||resumeFailure){showToast('Check your saved Quiz first.');return;}if(busy||locked()){showToast('Finish the current set before choosing another.');return;}
-    pickerOpen=true;selectedGateSubject=lastSubject;selectedQuizMode=lastType;veSyncQuizModes();syncGatePickerUI(selectedGateSubject);render();status('Select a subject and quiz type.');
+    pickerOpen=true;selectedGateSubject=null;selectedQuizMode=null;veSyncQuizModes();syncGatePickerUI(selectedGateSubject);render();status('Select a subject and quiz type.');
   }
   function locked(){return !!(state?.attempt&&!state.completed);}
   async function enter(){if(!use(getActiveUser()))return;pickerOpen=false;await run({action:'resume',page:state?.page||1});}
-  async function start(subject,type){if(!resumeChecked||resumeLoading||resumeFailure){showToast('Check your saved Quiz first.');return;}if(locked()){showToast('Finish the current set first.');return;}lastSubject=subject;lastType=type;await run({action:'start',subject,type,page:1});}
-  async function newSet(){if(locked())return showToast('Finish the current set first.');if(!lastSubject)return picker();return start(lastSubject,lastType);}
+  async function start(subject,type){if(!['EE','ESAS','MATH'].includes(subject)||!['THEORY','SOLVING','MIXED'].includes(type)){showToast('Choose a subject and question type.');return;}if(!resumeChecked||resumeLoading||resumeFailure){showToast('Check your saved Quiz first.');return;}if(locked()){showToast('Finish the current set first.');return;}lastSubject=subject;lastType=type;await run({action:'start',subject,type,page:1});}
+  async function newSet(){if(locked())return showToast('Finish the current set first.');if(!lastSubject||!lastType)return picker();return start(lastSubject,lastType);}
   async function go(page,selected){
     if(busy||!state?.attempt||page<1||page>state.pages||page===state.page)return;
     const u=uid(),g=generation;
@@ -363,6 +363,6 @@
     return {bySubjMode,byTopic,totalSolving,totalTheory};
   }
 
-  function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;resumeChecked=false;resumeLoading=false;resumeFailure='';state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
+  function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;resumeChecked=false;resumeLoading=false;resumeFailure='';state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType=null;expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
   globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,reset,paintProgress};
 })();

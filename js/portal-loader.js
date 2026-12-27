@@ -26,8 +26,8 @@
       loadScript('/js/scan-access.js?v=owner-scan-lock-1'),
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
-    await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
-    await loadScript('/js/app.js?v=owner-beta-entry-2');
+    await loadScript('/js/secure-quiz.js?v=mobile-picker-1');
+    await loadScript('/js/app.js?v=mobile-picker-1');
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
@@ -35,7 +35,7 @@
       const ensureAnalytics=()=>{
         if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
         loadingAnalytics=true;
-        Promise.all([loadScript('/js/analytics-panel.js?v=1'),loadScript('/js/analytics-vault.js?v=1')])
+        Promise.all([loadScript('/js/analytics-panel.js?v=mobile-title-1'),loadScript('/js/analytics-vault.js?v=1')])
           .then(()=>{analyticsLoaded=true;observer.disconnect();})
           .catch(error=>console.warn('Analytics module unavailable:',error.message))
           .finally(()=>{loadingAnalytics=false;});

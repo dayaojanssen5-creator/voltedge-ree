@@ -27,10 +27,10 @@
       loadScript('/experimental/js/study-solution.js?v=study-format-1').catch(()=>{}),
       // These modules only register functions and static metadata at load time.
       // They can download together, but app.js must execute after all required modules.
-      loadScript('/experimental/js/secure-quiz.js?v=exp-status-2'),
+      loadScript('/experimental/js/secure-quiz.js?v=mobile-picker-1'),
       loadScript('/experimental/js/knowledge-index.js?v=2')
     ]);
-    await loadScript('/experimental/js/app.js?v=exp-release-1');
+    await loadScript('/experimental/js/app.js?v=mobile-picker-1');
     await loadScript('/experimental/js/progress-sync.js?v=phase5-sync-1').catch(()=>{});
     loadScript('/experimental/js/vault-illustrations.js?v=1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/experimental/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/experimental/js/analytics-vault.js?v=phase5-3').catch(error=>console.warn('Vault links unavailable:',error.message));
@@ -40,7 +40,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/experimental/js/volt-train-bank.js?v=qa7-2');await loadScript('/experimental/js/volt-train.js?v=qa7-perf-1');loaded=true;observer.disconnect();}
+        try{await loadScript('/experimental/js/volt-train-bank.js?v=qa7-2');await loadScript('/experimental/js/volt-train.js?v=mobile-subject-1');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };
