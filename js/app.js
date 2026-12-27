@@ -4130,10 +4130,17 @@ function veAnswersAgree(question,a,b) {
     }
 
     let veAccountRole='regular';
+    function veCanOpenVolTrain(uid){
+      return Boolean(uid&&currentAuthUser?.id===uid&&['owner','beta'].includes(veAccountRole));
+    }
     function veUpdateExperimentalEntry(uid){
-      const a=document.getElementById('ve-experimental-entry');if(!a)return;
-      const allow=Boolean(uid&&currentAuthUser?.id===uid&&['owner','beta'].includes(veAccountRole));
-      a.hidden=!allow;a.classList.toggle('hidden',!allow);
+      const allow=veCanOpenVolTrain(uid);
+      const a=document.getElementById('ve-experimental-entry');if(a){a.hidden=!allow;a.classList.toggle('hidden',!allow);}
+      const nav=document.querySelector('[data-tab="train"]');if(nav){nav.hidden=!allow;nav.style.display=allow?'':'none';nav.classList.toggle('hidden',!allow);}
+    }
+    function veOpenVolTrain(){
+      if(!veCanOpenVolTrain(currentAuthUser?.id)){showToast('VolTrain is available in the experimental workspace for approved accounts.');return;}
+      location.assign('/experimental/#train');
     }
     let veLabsFormulaGeneration=0;
     const veLabsFormulaItems=new Set();
