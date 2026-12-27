@@ -2520,7 +2520,7 @@ const vaultData = [
     "formulaUses": [
       "VD: approximate voltage drop (V); K: resistivity constant matching circular-mil and length units; I: RMS current (A); L: one-way length; CM: conductor cross-section in circular mils."
     ],
-    "calc": "Given a dimensionless classroom factor KIL/CM=2 V: single-phase result 4 V; balanced three-phase ≈3.464 V.",
+    "calc": "Given the classroom voltage term KIL/CM = 2 V: single-phase result 4 V; balanced three-phase ≈3.464 V.",
     "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
     "formulaVerificationDate": "2026-12-20",
     "phase1StudyReview": "official-code-hold",
