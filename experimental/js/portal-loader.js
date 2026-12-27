@@ -27,7 +27,7 @@
       loadScript('/experimental/js/study-solution.js?v=study-format-1').catch(()=>{}),
       // These modules only register functions and static metadata at load time.
       // They can download together, but app.js must execute after all required modules.
-      loadScript('/experimental/js/secure-quiz.js?v=qa7-2'),
+      loadScript('/experimental/js/secure-quiz.js?v=exp-status-2'),
       loadScript('/experimental/js/knowledge-index.js?v=2')
     ]);
     await loadScript('/experimental/js/app.js?v=exp-release-1');

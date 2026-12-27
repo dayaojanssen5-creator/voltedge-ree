@@ -232,7 +232,7 @@
     const visible=state?.attempt&&!pickerOpen;
     gate.classList.toggle('hidden',!!visible);head.classList.toggle('hidden',!visible);list.classList.toggle('hidden',!visible);
     const startBtn=$('open-selected-exercise-btn');
-    if(!visible){list.replaceChildren();if(startBtn)startBtn.disabled=busy||!selectedGateSubject;return;}
+    if(!visible){list.replaceChildren();if(startBtn)startBtn.disabled=busy||!selectedGateSubject;status(state?.completed?'Choose another set or review your completed quiz.':'Choose a subject and question type.');return;}
     const headerButtons=head.querySelectorAll('button');
     for(const b of headerButtons){b.disabled=busy||!state.completed;if(b.hasAttribute('data-subj'))b.hidden=true;}
     const sg=$('exercise-subject-group');if(sg?.parentElement)sg.parentElement.hidden=true;
