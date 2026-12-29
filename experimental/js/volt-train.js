@@ -4,7 +4,7 @@ const root=document.getElementById('ve-train-root'),shell=document.getElementByI
 const bank=globalThis.veTrainBank;
 const modes={adaptive:['Adaptive Recovery','Practice missed skills from Quiz, Mock Exam or Train.','◎'],recall:['Formula Recall','Retrieve the right equation without notes.','ƒ'],setup:['Problem Setup','Choose the first step before calculating.','☷'],retention:['Memory Retention','Revisit formulas on a spaced schedule.','↻'],speed:['Speed Training','Measure speed and accuracy in a drill of up to five questions.','ϟ']};
 const subjects={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
-let owner=null,screen='menu',mode='recall',subject='EE',source='quiz',topic='all',length=5,retentionQueue='due',ticket=0,priorities=[],loading=false,error='',session=null,wasVisible=false,panel=null,focusPriority=null,focusEntry=null,pendingTopic=null,targetNotice='';
+let owner=null,screen='menu',mode='recall',subject='EE',source='quiz',topic='all',length=5,retentionQueue='due',ticket=0,priorities=[],loading=false,error='',session=null,wasVisible=false,panel=null,focusPriority=null,focusEntry=null,pendingTopic=null,targetNotice='',vaultOrigin=null;
 const uid=()=>getActiveUser()?.id||null;
 const element=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
 const add=(parent,tag,cls,txt)=>{const e=element(tag,cls,txt);parent.append(e);return e;};
@@ -62,11 +62,11 @@ async function fetchPriorities(){
  }catch{if(run===ticket)error='Review priorities could not load. Try again.';}
  finally{if(run===ticket){loading=false;render();}}
 }
-function open(k){pause();targetNotice='';mode=k;focusPriority=null;focusEntry=null;topic='all';length=5;const cards=state();retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m,cards)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
+function open(k){vaultOrigin=null;pause();targetNotice='';mode=k;focusPriority=null;focusEntry=null;topic='all';length=5;const cards=state();retentionQueue=bank.methods.some(m=>m.subject===subject&&status(m,cards)==='due')?'due':'new';screen='setup';session=null;error='';render();if(k==='adaptive')fetchPriorities();}
 const matches=(m,r)=>bank.match(m,r)&&(!r.methodIds||r.methodIds.includes(m.id));
 function togglePanel(k){ticket++;loading=false;error='';panel=panel===k?null:k;if(panel==='missed'){fetchPriorities();}else render();}
 function openScheduled(sub,t,queue){subject=sub;open('retention');retentionQueue=queue;topic=t;render();}
-function openPriority(r){subject=r.subject;mode='adaptive';focusPriority=r;topic='all';length=5;session=null;screen='setup';render();}
+function openPriority(r){vaultOrigin=null;subject=r.subject;mode='adaptive';focusPriority=r;topic='all';length=5;session=null;screen='setup';render();}
 function pool(ignoreTopic=false){let a=(mode==='adaptive'?[...bank.methods,...bank.concepts]:bank.methods).filter(m=>m.subject===subject);
  if(mode==='adaptive'){
  const selected=focusPriority?[focusPriority]:priorities;
@@ -101,8 +101,11 @@ function answer(choice,expected,index){if(screen!=='session'||!session||session!
  pause();session.answer=choice;session.correct+=Number(correct);session.responses.push({q,correct,seconds:session.elapsed/1000});
  if(isRecall(q))session.saved=record(q,correct)&&session.saved;session.saved=recordMiss(q,correct)&&session.saved;render();}
 function advance(expected,index){if(screen!=='session'||!session||session!==expected||session.index!==index||session.answer===null||uid()!==owner)return;if(session.index+1>=session.questions.length){screen='done';const s=read();s.completed=(s.completed||0)+1;const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now());s.today=s.day===day?(s.today||0)+1:1;s.day=day;s.modules=s.modules||{};s.modules[mode]=(s.modules[mode]||0)+1;session.saved=write(s)&&session.saved;}else{session.index++;session.answer=null;session.revealed=!isRecall(session.questions[session.index]);session.elapsed=0;resume();}render();}
+function returnToVault(){if(!vaultOrigin||vaultOrigin.uid!==uid())return;pause();if(!globalThis.veReturnToVaultTrainOrigin?.(vaultOrigin))resume();}
+function vaultReturnButton(parent,cls='vet-back'){if(vaultOrigin?.uid===uid()){const b=button(parent,'← Back to Vault topic',returnToVault,cls);b.setAttribute('aria-label','Back to Vault topic: '+vaultOrigin.title);}}
 function render(){
  clearInterval(timer);timer=null;root.replaceChildren();if(!owner)return;
+ if(screen!=='done')vaultReturnButton(root);
  if(screen==='menu'){
  const top=add(root,'div','vet-overview');const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now()),data=read();
  const cards=data.cards||{};
@@ -157,7 +160,7 @@ function render(){
  add(card,'p','vet-note',session.correct===session.questions.length?'Excellent work. Keep building consistency.':'Every mistake gives you a specific topic to work on.');
  if(missed.length){add(card,'h4','','Review next');for(const r of missed){const row=add(card,'div','vet-result-row');add(row,'span','',r.q.topic+' · '+skillLabel(r.q.drillKind));button(row,vaultLabel(r.q),()=>openVault(r.q));}if(mode!=='retention')button(card,'Retry missed methods',()=>start(missed.map(r=>drillIdentity(r.q.id,r.q.drillKind))));}
  add(card,'p','vet-note',session.saved?'Your training progress is saved locally; check sync status in Train.':'Device storage unavailable; this session may not be saved.');
- button(card,'Back to Train',back,'vet-primary');button(card,'New drill',()=>open(mode));return;}
+ vaultReturnButton(card,'vet-primary');button(card,'Back to Train',back,vaultOrigin?'vet-btn':'vet-primary');button(card,'New drill',()=>open(mode));return;}
  const current=session,index=session.index,q=session.questions[index];add(card,'p','vet-note',q.topic+' · '+skillLabel(q.drillKind)+' · '+(index+1)+' of '+session.questions.length);
  const progress=add(card,'progress','vet-progress');progress.setAttribute('aria-label','Drill progress');progress.max=session.questions.length;progress.value=session.index+Number(session.answer!==null);
  if(mode==='speed'){add(card,'p','vet-timer',(elapsed()/1000).toFixed(1)+' s');if(session.answer===null)timer=setInterval(syncClock,200);}
@@ -167,8 +170,8 @@ function render(){
  q.choices.forEach((c,i)=>{const b=button(choices,String.fromCharCode(65+i)+'. '+c,()=>answer(c,current,index));b.disabled=session.answer!==null;if(session.answer!==null){if(c===q.answer)b.classList.add('vet-correct');else if(c===session.answer)b.classList.add('vet-wrong');}});
  if(session.answer!==null){const feedback=add(card,'div','vet-feedback');feedback.setAttribute('role','status');add(feedback,'strong','',session.answer===q.answer?'Correct':'Keep practicing');add(feedback,'p','',q.explanation);if(isRecall(q)){const c=state()[q.id];if(c)add(feedback,'p','vet-note','Next review: '+new Intl.DateTimeFormat('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'}).format(c.due));}button(card,session.index+1===session.questions.length?'Finish drill':'Next question',()=>advance(current,index),'vet-primary');}
 }
-function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){if(vis&&id)globalThis.veProgressSync?.run('train');pendingTopic=null;targetNotice='';owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';subject='EE';topic='all';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible){if(screen==='menu'&&panel==='missed')fetchPriorities();else render();}if(!vis){clearInterval(timer);timer=null;}if(vis&&!wasVisible)globalThis.veProgressSync?.run('train');wasVisible=vis;}
-globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;if(task.mode==='adaptive'){source=task.source==='mock'?'mock':'quiz';pendingTopic=typeof task.topic==='string'?{subject:task.subject,topic:task.topic,source,kind:['theory','solving'].includes(task.kind)?task.kind:null}:null;}else pendingTopic=null;open(task.mode);if(task.entry&&bank.methodsForEntry(task.entry).some(x=>x.subject===subject)){focusEntry=task.entry;render();}};
+function update(){let id=uid(),vis=!shell.classList.contains('hidden');if(!vis)pause();else resume();if(id!==owner){if(vis&&id)globalThis.veProgressSync?.run('train');pendingTopic=null;targetNotice='';vaultOrigin=null;owner=id;screen='menu';session=null;panel=null;focusPriority=null;focusEntry=null;source='quiz';subject='EE';topic='all';priorities=[];error='';clearInterval(timer);timer=null;ticket++;loading=false;root.replaceChildren();if(vis)render();}else if(vis&&!wasVisible){if(screen==='menu'&&panel==='missed')fetchPriorities();else render();}if(!vis){clearInterval(timer);timer=null;}if(vis&&!wasVisible)globalThis.veProgressSync?.run('train');wasVisible=vis;}
+globalThis.veTrainApplyTarget=()=>{const task=globalThis.vePendingTrainTarget;if(!task)return;delete globalThis.vePendingTrainTarget;if(task.uid!==uid()||!modes[task.mode]||!subjects[task.subject])return;if(screen==='session'){showToast('Finish or leave your current drill before starting a new target.');return;}subject=task.subject;if(task.mode==='adaptive'){source=task.source==='mock'?'mock':'quiz';pendingTopic=typeof task.topic==='string'?{subject:task.subject,topic:task.topic,source,kind:['theory','solving'].includes(task.kind)?task.kind:null}:null;}else pendingTopic=null;open(task.mode);if(task.entry&&bank.methodsForEntry(task.entry).some(x=>x.subject===subject)){focusEntry=task.entry;vaultOrigin=task.origin?.uid===uid()&&task.origin.key===task.entry?task.origin:null;render();}};
 globalThis.veProgressSync?.subscribe('train',()=>{if(owner===uid()&&visible()&&screen==='menu'){if(panel==='missed'&&source==='train')fetchPriorities();else render();}});
 new MutationObserver(update).observe(shell,{attributes:true,attributeFilter:['class']});supabaseClient.auth.onAuthStateChange(()=>setTimeout(update,0));update();globalThis.veTrainApplyTarget();
 })();

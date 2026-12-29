@@ -12,9 +12,10 @@ for(const prefix of ['', 'experimental/']){
  const formula=vault.filter(x=>x.type==='FORMULA');
  let technique=0,shortcut=0,solve=0;for(const item of formula){
   const h=ctx.veHandbookExtras(item);assert.doesNotMatch(h,/class="ve-handbook-section[^"]*" open/);
-  if(h.includes('Calculator Technique · Canon')){technique++;assert.ok(adv[item.title]);for(const part of ['Why use it','Problem','Calculator input','Expected answer','Check','Reveal practice answer','physical keypress confirmation pending'])assert.ok(h.includes(part),item.title+' '+part);}
+  assert.ok((h.match(/Calculator Technique · Canon/g)||[]).length<=1);assert.doesNotMatch(h,/SOLVE Calculator Shortcut/);
+  if(adv[item.title]){technique++;assert.ok(h.includes('Calculator Technique · Canon'));for(const part of ['Why use it','Problem','Calculator input','Expected answer','Check','Reveal practice answer','physical keypress confirmation pending'])assert.ok(h.includes(part),item.title+' '+part);}
   if(h.includes('Shortcut formula'))shortcut++;
-  if(h.includes('SOLVE Calculator Shortcut'))solve++;
+  if(item.solveGuide){solve++;assert.match(h,/Calculator Technique · Canon/);assert.match(h,/Canon F-789SGA · SOLVE/);}
   if(item.phase1StudyReview==='official-code-hold')assert.doesNotMatch(h,/Calculator Technique · Canon|SOLVE Calculator Shortcut|Shortcut formula/);
  }
  assert.equal(technique,35);assert.equal(shortcut,38);assert.equal(solve,4);

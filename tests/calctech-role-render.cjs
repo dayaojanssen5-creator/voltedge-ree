@@ -21,7 +21,8 @@ for(const prefix of ['', 'experimental/']){
    assert.doesNotMatch(h,/class="ve-handbook-section[^"]*" open/);
    if(h.includes('Calculator Technique · Canon'))counts.techniques++;
    if(h.includes('Shortcut formula'))counts.shortcuts++;
-   if(h.includes('SOLVE Calculator Shortcut'))counts.solve++;
+   if(h.includes('Canon F-789SGA · SOLVE'))counts.solve++;
+   assert.doesNotMatch(h,/SOLVE Calculator Shortcut/);assert.ok((h.match(/Calculator Technique · Canon/g)||[]).length<=1);
    if(h.includes('data-ve-practice-root')){
     counts.practice++;
     assert(h.indexOf('data-ve-practice-action="sample"')<h.indexOf('data-ve-practice-action="'+(prefix&&h.includes('data-ve-practice-action="train"')?'train':'start')+'"'),item.title+' worked example before practice');
@@ -36,7 +37,7 @@ for(const prefix of ['', 'experimental/']){
     const support=h.indexOf('ve-handbook-support');
     if(support>=0)assert(h.indexOf('Common Mistakes')<support,item.title+' supporting tips last');
     if(item.title==='Series RLC Resonance & Quality Factor'&&prefix){
-      const start=h.indexOf('ve-handbook-essentials'),end=h.indexOf('SOLVE Calculator Shortcut');
+      const start=h.indexOf('ve-handbook-essentials'),end=h.indexOf('Calculator Technique · Canon');
       assert(h.slice(start,end).includes('ve-variable-list'));
       assert(!h.slice(start,end).includes('L H, C F, R Ω; fr locates'), 'redundant abbreviated RLC variable list');
     }
@@ -46,7 +47,7 @@ for(const prefix of ['', 'experimental/']){
    if(item.phase1StudyReview==='official-code-hold')assert(!h.includes('data-ve-practice-root')&&!h.includes('Calculator Technique · Canon'));
    records.push({bundle:prefix||'stable',role,title:item.title,html:h});
   }
-  assert.deepEqual([counts.topics,counts.techniques,counts.shortcuts,counts.solve],[200,35,38,4]);
+  assert.deepEqual([counts.topics,counts.techniques,counts.shortcuts,counts.solve],[200,39,38,4]);
   assert.equal(counts.holds,10);assert.equal(counts.practice,role==='regular'?0:190);for(const item of vault.filter(i=>i.phase1StudyReview==='official-code-hold'))assert.equal(ctx.veVaultPracticeHtml(item),'');
   console.log(counts);
  }

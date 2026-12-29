@@ -5398,11 +5398,11 @@ function veAnswersAgree(question,a,b) {
       const example=VE_CALTECH_SOLVE_EXAMPLES[title];
       if(!example)return '';
       const [problem,idea,check,trap,practice,answer]=example;
-      return '<div class="ve-solve-compact">'+veCalTechBlock('Problem',problem)+veCalTechBlock('Idea & conditions',idea+' '+guide.condition)
+      return '<div class="ve-solve-compact">'+veCalTechBlock('Problem',problem)+veCalTechBlock('Idea',idea)
         +'<div class="ve-computation-label">COMP · enter zero expression (X is unknown)</div><div class="ve-handbook-input">'+formatCalculatorText(guide.expression)+'</div>'
-        +'<div class="ve-solve-model"><strong>Canon F-789SGA steps</strong></div><ol class="ve-caltech-steps list-decimal pl-5"><li>Enter the expression in COMP mode; use ALPHA and the key marked X.</li><li>Press SHIFT, then the key marked SOLVE.</li><li>Select X if prompted.</li><li>Enter '+escapeHtml(guide.guess)+' as the initial guess, then press =.</li><li>If Continue [=] appears, press = to continue.</li></ol>'
-        +veCalTechBlock('Expected answer',guide.result,'text-emerald-300')+veHandbookSection('Check & avoid mistakes','<p>'+escapeHtml(check)+'</p>'+veCalTechBlock('Avoid these mistakes',trap),'ve-caltech-check')
-        +veCalTechPractice(practice,answer)+'<p class="ve-handbook-note">SOLVE is iterative; one root may be returned or convergence may fail. Check L − R near zero and the physical domain. Manual-based workflow; physical keypresses not tested. <a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(guide.canonReference)+'">Canon manual</a></p></div>';
+        +'<div class="ve-solve-model"><strong>Canon F-789SGA · SOLVE</strong></div><ol class="ve-caltech-steps list-decimal pl-5"><li>Enter in COMP using ALPHA + the key marked X.</li><li>Press SHIFT + the key marked SOLVE; select X if prompted.</li><li>Enter '+escapeHtml(guide.guess)+' (starting guess), press =. If Continue [=] appears, press = again.</li></ol>'
+        +veCalTechBlock('Expected answer',guide.result,'text-emerald-300')+veHandbookSection('Check & avoid mistakes','<p>'+escapeHtml(check)+'</p>'+veCalTechBlock('Avoid these mistakes',trap)+'<p>'+escapeHtml(guide.condition)+'</p>','ve-caltech-check')
+        +veCalTechPractice(practice,answer)+'<p class="ve-handbook-note">Check L − R ≈ 0 and choose a physically valid root. Manual-based; physical keypresses not tested. <a class="underline" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(guide.canonReference)+'">Canon manual</a></p></div>';
     }
 
     function veProjectileCalculatorTechnique(){
@@ -5437,7 +5437,7 @@ function veAnswersAgree(question,a,b) {
       const special=VE_HANDBOOK_SHORTCUTS[item.title],topShortcut=veHandbookTopShortcut(item);
       const conditions=(item.cat==='EE'&&special?.condition)||veFormulaConditionText(item,item.condition||item.note||'');
       const sharedFormula=item.type==='FORMULA'&&['EE','ESAS','MATH'].includes(item.cat)&&!veLabsFormulaItems.has(item);
-      const solveHtml=item.solveGuide?veHandbookSolveCompact(item.solveGuide,item.title):'';
+      const solveHtml=sharedFormula&&item.solveGuide?veHandbookSolveCompact(item.solveGuide,item.title):'';
       const techHtml=veCalTechTechnique(item);
       const standardExample=sharedFormula&&!topShortcut&&!techHtml&&!solveHtml?(VE_CALTECH_EXTRA_EXAMPLES[item.title]?veCalTechExample(VE_CALTECH_EXTRA_EXAMPLES[item.title],'COMP · ordinary calculation'):isApplicableField(item.calc)?'<div class="ve-vault-study-copy">'+formatSolutionText(item.calc)+'</div>':''):'';
       const existingShortcut=!topShortcut&&(!['EE','ESAS','MATH'].includes(item.cat)||veLabsFormulaItems.has(item))&&item.shortcut;
@@ -5447,8 +5447,7 @@ function veAnswersAgree(question,a,b) {
       return veHandbookTopShortcutHtml(topShortcut,item)
         +veHandbookSection('When to use & variables',(conditions?'<div class="ve-vault-study-copy text-slate-300 ve-formula-condition">'+formatSolutionText(conditions)+'</div>':'')+basics,'ve-handbook-essentials')
         +(existingShortcut?veHandbookSection('Additional method',veHandbookShortcutLayout(item.shortcut,item.shortcutNote,null),'ve-handbook-shortcut'):'')
-        +veHandbookSection('Calculator Technique · Canon',techHtml,'ve-handbook-technique')
-        +veHandbookSection('SOLVE Calculator Shortcut',solveHtml,'ve-handbook-solve')
+        +veHandbookSection('Calculator Technique · Canon',techHtml+solveHtml,'ve-handbook-technique')
         +veHandbookSection('Calculation example / note',standardExample,'ve-handbook-example')
         +practice
         +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
@@ -5756,10 +5755,27 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('vault-search').value=snapshot.search||'';
       filterVault();
       const i=veVaultResults.findIndex(x=>veHandbookKey(x)===snapshot.key);
-      if(i>=0)veHandbookShow(i,true);
+      if(i<0)return false;
+      veHandbookShow(i,true);
       if(Array.isArray(snapshot.expanded)){document.querySelectorAll('#vault-list details').forEach((d,i)=>{if(i<snapshot.expanded.length)d.open=snapshot.expanded[i];});}
       if(Number.isFinite(snapshot.scroll))requestAnimationFrame(()=>{const nav=document.getElementById('ve-handbook-topics');if(nav)nav.scrollTop=snapshot.navScroll||0;window.scrollTo({top:snapshot.scroll,behavior:'auto'});});
       vePaintVaultBack();
+      return true;
+    }
+    function veCaptureVaultTrainOrigin(item){
+      const uid=getActiveUser()?.id,current=veVaultResults[veVaultRendered];
+      if(!uid||uid!==currentAuthUser?.id||!veCanUsePractice()||!veVaultLibraryVisible()||!current||veHandbookKey(current)!==veHandbookKey(item))return null;
+      return {uid,view:'FORMULA',cat:activeVaultCat,topic:document.getElementById('vault-topic').value,search:document.getElementById('vault-search').value,key:veHandbookKey(item),title:item.title,scroll:window.scrollY,navScroll:document.getElementById('ve-handbook-topics')?.scrollTop||0,expanded:Array.from(document.querySelectorAll('#vault-list details')).map(d=>d.open),trail:veVaultRelatedTrail.slice()};
+    }
+    function veReturnToVaultTrainOrigin(origin){
+      const uid=getActiveUser()?.id;
+      if(!origin||!uid||origin.uid!==uid||uid!==currentAuthUser?.id||!veCanUsePractice())return false;
+      const item=veVaultData.find(x=>x.type==='FORMULA'&&!veLabsFormulaItems.has(x)&&x.phase1StudyReview!=='official-code-hold'&&veHandbookKey(x)===origin.key);
+      if(!item){showToast('This Vault topic is no longer available.');return false;}
+      switchTab('vault');
+      veVaultRelatedTrail.splice(0,veVaultRelatedTrail.length,...(origin.trail||[]));
+      if(veRestoreVaultEntry(origin))return true;
+      return veRestoreVaultEntry({view:'FORMULA',cat:item.cat,topic:veHandbookGroup(item),search:'',key:origin.key});
     }
     function veBackVaultRelated(){
       const previous=veVaultRelatedTrail.pop();
