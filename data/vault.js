@@ -1123,8 +1123,7 @@ const vaultData = [
       "guess": 50,
       "result": "50.3292 Hz",
       "condition": "Find positive resonant frequency; the negative mathematical root is not a physical frequency.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
   },
@@ -1164,8 +1163,7 @@ const vaultData = [
       "guess": 150,
       "result": "200 turns",
       "condition": "Ideal transformer; X is secondary turns, and the practical winding must use an integer turn count.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
   },
@@ -2469,8 +2467,7 @@ const vaultData = [
       "guess": 25,
       "result": "30 °C temperature rise",
       "condition": "Assume constant linear coefficient over the range.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
@@ -2493,8 +2490,7 @@ const vaultData = [
       "guess": 10,
       "result": "12 Ω",
       "condition": "Find the unknown positive resistor when Rp=4 Ω and R1=6 Ω; exclude X=−6.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"

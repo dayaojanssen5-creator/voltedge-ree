@@ -1967,7 +1967,6 @@ const vaultData = [
       "result": "50.3292 Hz",
       "condition": "Find positive resonant frequency; the negative mathematical root is not a physical frequency.",
       "canonReference": "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf#page=28",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html",
       "manualReview": "manufacturer-documentation-reviewed; physical-keypress-pending",
       "manualReviewDate": "2026-12-21"
     },
@@ -2018,7 +2017,6 @@ const vaultData = [
       "result": "200 turns",
       "condition": "Ideal transformer; X is secondary turns, and the practical winding must use an integer turn count.",
       "canonReference": "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf#page=28",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html",
       "manualReview": "manufacturer-documentation-reviewed; physical-keypress-pending",
       "manualReviewDate": "2026-12-21"
     },
@@ -3699,7 +3697,6 @@ const vaultData = [
       "result": "30 °C temperature rise",
       "condition": "Assume constant linear coefficient over the range.",
       "canonReference": "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf#page=28",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html",
       "manualReview": "manufacturer-documentation-reviewed; physical-keypress-pending",
       "manualReviewDate": "2026-12-21"
     },
@@ -3729,7 +3726,6 @@ const vaultData = [
       "result": "12 Ω",
       "condition": "Find the unknown positive resistor when Rp=4 Ω and R1=6 Ω; exclude X=−6.",
       "canonReference": "https://ij.manual.canon/cal/webmanual/WebPortal/pdf/F-789SGA%20%28EXP%29_EN.pdf#page=28",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html",
       "manualReview": "manufacturer-documentation-reviewed; physical-keypress-pending",
       "manualReviewDate": "2026-12-21"
     },
