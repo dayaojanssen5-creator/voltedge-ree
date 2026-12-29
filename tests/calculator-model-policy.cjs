@@ -11,7 +11,7 @@ for(const prefix of ['', 'experimental/']){
  vm.runInContext(app.slice(app.indexOf('    const CALCULATOR_MODELS'),app.indexOf('    async function saveCalculatorPreference'))+'\nthis.norm=normalizeCalculatorModel;',ctx);
  for(const x of ['Casio fx-570MS','Casio fx-991EX','fx-570MS-2','',undefined,null,42,'__proto__'])assert.equal(ctx.norm(x),'auto');
  assert.equal(ctx.norm('auto'),'auto');assert.equal(ctx.norm('Canon F-789SGA'),'Canon F-789SGA');
- assert.match(html,/portal-loader\.js\?v=calctech-guide-1/);assert.match(loader,/app\.js\?v=calctech-guide-1/);assert.match(loader,/vault\.js\?v=calctech-guide-1/);
+ assert.match(html,/portal-loader\.js\?v=calctech-focused-1/);assert.match(loader,/app\.js\?v=calctech-focused-1/);assert.match(loader,/vault\.js\?v=calctech-focused-1/);
  const mapLine=app.split('\n').find(l=>l.includes('const VE_FORMULA_CALCULATOR_GUIDES ='));
  const map=vm.runInNewContext(mapLine+'\nArray.from(VE_FORMULA_CALCULATOR_GUIDES.entries())');
  for(const [name,guide] of map){assert.ok(name&&guide.canon&&guide.approach);assert.deepEqual(Object.keys(guide).sort(),['approach','canon']);guides++;}
