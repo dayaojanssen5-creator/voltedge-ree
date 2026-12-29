@@ -31,13 +31,35 @@
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
+      const panel=document.getElementById('ve-analytics-panel');
       let loadingAnalytics=false,analyticsLoaded=false;
+      function showAnalyticsStatus(message,retry){
+        if(!panel)return;
+        const status=document.createElement('p');status.className='vea-sub vea-load';status.setAttribute('role','status');status.textContent=message;
+        panel.replaceChildren(status);
+        if(retry){
+          const button=document.createElement('button');button.type='button';button.className='vea-action';button.textContent='Try again';
+          button.addEventListener('click',retry);panel.append(button);
+        }
+      }
       const ensureAnalytics=()=>{
         if(analyticsLoaded||loadingAnalytics||analytics.classList.contains('hidden'))return;
         loadingAnalytics=true;
-        Promise.all([loadScript('/js/analytics-panel.js?v=mobile-title-1'),loadScript('/js/analytics-vault.js?v=1')])
-          .then(()=>{analyticsLoaded=true;observer.disconnect();})
-          .catch(error=>console.warn('Analytics module unavailable:',error.message))
+        showAnalyticsStatus('Loading assessment analytics…');
+        // Optional Vault links must not block the verified assessment dashboard.
+        loadScript('/js/analytics-vault.js?v=1').catch(error=>console.warn('Vault links unavailable:',error.message));
+        loadScript('/js/analytics-panel.js?v=mobile-title-1')
+          .then(()=>{
+            if(!analytics.classList.contains('vea-enhanced')){
+              showAnalyticsStatus('Analytics could not initialize. Reload to retry.',()=>location.reload());
+              return;
+            }
+            analyticsLoaded=true;observer.disconnect();
+          })
+          .catch(error=>{
+            console.warn('Analytics module unavailable:',error.message);
+            showAnalyticsStatus('Analytics could not load. Check your connection and try again.',ensureAnalytics);
+          })
           .finally(()=>{loadingAnalytics=false;});
       };
       const observer=new MutationObserver(ensureAnalytics);
