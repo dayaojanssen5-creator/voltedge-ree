@@ -14,7 +14,7 @@ for(const prefix of ['', 'experimental/']){
  vm.runInContext(read('js/vault-practice.js'),ctx);
  for(let role of ['owner','beta','regular']){
   ctx.veAccountRole=role;
-  let counts={role,bundle:prefix||'stable',topics:0,techniques:0,shortcuts:0,solve:0,practice:0,holds:0,empty:0};
+  let counts={role,bundle:prefix||'stable',topics:0,techniques:0,shortcuts:0,solve:0,practice:0,holds:0,empty:0,examples:0};
   for(let item of vault.filter(i=>i.type==='FORMULA')){
    let h=ctx.veHandbookExtras(item);counts.topics++;
    assert(h.trim(),item.title);assert.doesNotMatch(h,/\bNaN\b|\bcasio\b/i,item.title);
@@ -23,7 +23,10 @@ for(const prefix of ['', 'experimental/']){
    if(h.includes('Shortcut formula'))counts.shortcuts++;
    if(h.includes('Canon F-789SGA · SOLVE'))counts.solve++;
    assert.doesNotMatch(h,/SOLVE Calculator Shortcut/);assert.ok((h.match(/Calculator Technique · Canon/g)||[]).length<=1);
+   assert.doesNotMatch(h,/Calculation example \/ note/);
+   if(h.includes('ve-handbook-example'))counts.examples++;
    if(h.includes('data-ve-practice-root')){
+    assert(!h.includes('ve-handbook-example'),item.title+' duplicate calculation example alongside worked example');
     counts.practice++;
     assert(h.indexOf('data-ve-practice-action="sample"')<h.indexOf('data-ve-practice-action="'+(prefix&&h.includes('data-ve-practice-action="train"')?'train':'start')+'"'),item.title+' worked example before practice');
     assert(h.indexOf('data-ve-practice-root')<h.indexOf('Common Mistakes'),item.title+' practice before supporting mistakes');
@@ -48,7 +51,8 @@ for(const prefix of ['', 'experimental/']){
    records.push({bundle:prefix||'stable',role,title:item.title,html:h});
   }
   assert.deepEqual([counts.topics,counts.techniques,counts.shortcuts,counts.solve],[200,39,38,4]);
-  assert.equal(counts.holds,10);assert.equal(counts.practice,role==='regular'?0:190);for(const item of vault.filter(i=>i.phase1StudyReview==='official-code-hold'))assert.equal(ctx.veVaultPracticeHtml(item),'');
+  assert.equal(counts.holds,10);
+  if(role==='regular')assert(counts.examples>0,'regular accounts retain useful examples');else assert.equal(counts.examples,0,'no redundant example sections for practice-enabled accounts');assert.equal(counts.practice,role==='regular'?0:190);for(const item of vault.filter(i=>i.phase1StudyReview==='official-code-hold'))assert.equal(ctx.veVaultPracticeHtml(item),'');
   console.log(counts);
  }
 }

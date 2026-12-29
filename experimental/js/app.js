@@ -5439,16 +5439,16 @@ function veAnswersAgree(question,a,b) {
       const sharedFormula=item.type==='FORMULA'&&['EE','ESAS','MATH'].includes(item.cat)&&!veLabsFormulaItems.has(item);
       const solveHtml=sharedFormula&&item.solveGuide?veHandbookSolveCompact(item.solveGuide,item.title):'';
       const techHtml=veCalTechTechnique(item);
-      const standardExample=sharedFormula&&!topShortcut&&!techHtml&&!solveHtml?(VE_CALTECH_EXTRA_EXAMPLES[item.title]?veCalTechExample(VE_CALTECH_EXTRA_EXAMPLES[item.title],'COMP · ordinary calculation'):isApplicableField(item.calc)?'<div class="ve-vault-study-copy">'+formatSolutionText(item.calc)+'</div>':''):'';
+      const practice=globalThis.veVaultPracticeHtml?.(item)||'';
+      const standardExample=!practice&&sharedFormula&&!topShortcut&&!techHtml&&!solveHtml?(VE_CALTECH_EXTRA_EXAMPLES[item.title]?veCalTechExample(VE_CALTECH_EXTRA_EXAMPLES[item.title],'COMP · ordinary calculation'):isApplicableField(item.calc)?'<div class="ve-vault-study-copy">'+formatSolutionText(item.calc)+'</div>':''):'';
       const existingShortcut=!topShortcut&&(!['EE','ESAS','MATH'].includes(item.cat)||veLabsFormulaItems.has(item))&&item.shortcut;
       const basics=veHandbookVisual(item,'essentials');
       const support=veHandbookVisual(item,'support');
-      const practice=globalThis.veVaultPracticeHtml?.(item)||'';
       return veHandbookTopShortcutHtml(topShortcut,item)
         +veHandbookSection('When to use & variables',(conditions?'<div class="ve-vault-study-copy text-slate-300 ve-formula-condition">'+formatSolutionText(conditions)+'</div>':'')+basics,'ve-handbook-essentials')
         +(existingShortcut?veHandbookSection('Additional method',veHandbookShortcutLayout(item.shortcut,item.shortcutNote,null),'ve-handbook-shortcut'):'')
         +veHandbookSection('Calculator Technique · Canon',techHtml+solveHtml,'ve-handbook-technique')
-        +veHandbookSection('Calculation example / note',standardExample,'ve-handbook-example')
+        +veHandbookSection('Calculation example',standardExample,'ve-handbook-example')
         +practice
         +veHandbookSection('Common Mistakes',item.trap?'<p>'+escapeHtml(item.trap)+'</p>':'')
         +veHandbookSection(/<svg\b/.test(support)||globalThis.veVaultIllustrations?.getModel?.(item.title)?'Study tips & diagrams':'Study tips',support,'ve-handbook-visual ve-handbook-support');
