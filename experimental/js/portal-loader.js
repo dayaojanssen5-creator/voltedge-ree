@@ -15,9 +15,9 @@
   globalThis.veEnsureVault=()=>{
     if(vaultPromise)return vaultPromise;
     vaultPromise=Promise.all([
-      loadScript('/experimental/data/vault.js?v=vault-example-cleanup-1'),
+      loadScript('/experimental/data/vault.js?v=knowledge-hints-1'),
       ...['ee','esas','math'].map(cat=>loadScript('/experimental/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
-      loadScript('/experimental/js/formula-guide-renderer.js?v=vault-example-cleanup-1'),loadScript('/experimental/js/volt-train-bank.js?v=qa7-2'),loadScript('/experimental/js/vault-practice.js?v=vault-example-cleanup-1')
+      loadScript('/experimental/js/formula-guide-renderer.js?v=knowledge-hints-1'),loadScript('/experimental/js/volt-train-bank.js?v=qa7-2'),loadScript('/experimental/js/vault-practice.js?v=knowledge-hints-1')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
     return vaultPromise;
   };
@@ -30,9 +30,9 @@
       loadScript('/experimental/js/secure-quiz.js?v=mobile-picker-1'),
       loadScript('/experimental/js/knowledge-index.js?v=2')
     ]);
-    await loadScript('/experimental/js/app.js?v=vault-example-cleanup-1');
+    await loadScript('/experimental/js/app.js?v=knowledge-hints-1');
     await loadScript('/experimental/js/progress-sync.js?v=phase5-sync-1').catch(()=>{});
-    loadScript('/experimental/js/vault-illustrations.js?v=vault-example-cleanup-1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/experimental/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
+    loadScript('/experimental/js/vault-illustrations.js?v=knowledge-hints-1').catch(error=>console.warn('Interactive diagrams unavailable:',error.message)).then(()=>loadScript('/experimental/js/study-dashboard.js?v=3')).catch(error=>console.warn('Study dashboard unavailable:',error.message));
     loadScript('/experimental/js/analytics-vault.js?v=phase5-3').catch(error=>console.warn('Vault links unavailable:',error.message));
     loadScript('/experimental/js/study-plan.js?v=phase5-sync-1').catch(error=>{const panel=document.getElementById('ve-study-plan');if(panel)panel.textContent='Study Plan unavailable. Reload to retry.';});
     // Load training only when opened.
@@ -40,7 +40,7 @@
     if(train){
       let busy=false,loaded=false;
       const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
-        try{await loadScript('/experimental/js/volt-train-bank.js?v=qa7-2');await loadScript('/experimental/js/volt-train.js?v=vault-example-cleanup-1');loaded=true;observer.disconnect();}
+        try{await loadScript('/experimental/js/volt-train-bank.js?v=qa7-2');await loadScript('/experimental/js/volt-train.js?v=knowledge-hints-1');loaded=true;observer.disconnect();}
         catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
         finally{busy=false;}
       };

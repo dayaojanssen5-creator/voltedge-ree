@@ -6,7 +6,7 @@ const vaultData = [
     "title": "Operating principle",
     "answer": "Faraday’s law: a changing flux linkage induces an electromotive force (EMF).",
     "note": "Faraday’s law: a changing flux linkage induces an electromotive force (EMF).",
-    "trap": "Steady DC does not sustain transformer action.",
+    "trap": "Changing linked flux, not merely a magnetic field, induces EMF. A steady DC supply cannot sustain transformer induction.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -15,7 +15,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/college-physics/pages/23-2-faradays-law-of-induction-lenzs-law",
     "phase2SourceTitle": "23.2 Faraday’s Law of Induction: Lenz’s Law - College Physics | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -24,7 +26,7 @@ const vaultData = [
     "title": "Core lamination",
     "answer": "Insulated steel laminations reduce eddy current losses.",
     "note": "Insulated steel laminations reduce eddy current losses.",
-    "trap": "They do not eliminate hysteresis.",
+    "trap": "Lamination targets eddy currents; low-hysteresis core material targets hysteresis. Do not interchange the two losses.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -33,7 +35,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://birchfield.engr.tamu.edu/wp-content/uploads/sites/256/2026/01/ECEN460_Spring2026_Class5.pdf#page=12",
     "phase2SourceTitle": "ECEN 616, Fall 2022 Methods of Electric Power System Analysis",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -42,7 +46,7 @@ const vaultData = [
     "title": "Maximum efficiency",
     "answer": "Variable copper loss equals constant core loss.",
     "note": "Variable copper loss equals constant core loss.",
-    "trap": "Assumes fixed voltage, frequency and power factor with the usual loss model.",
+    "trap": "Compare variable copper loss with constant core loss at the actual load, not full-load copper loss. Assumes the usual fixed voltage, frequency and PF model.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -51,7 +55,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://ee466.cankaya.edu.tr/uploads/files/EE466%20Transformer%20Lecture%20Notes%202.pdf#page=30",
     "phase2SourceTitle": "78　　　　　　　　　　　　　　　　　2 Transformer: Principles and Practices",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -60,7 +66,7 @@ const vaultData = [
     "title": "Open-circuit test",
     "answer": "Open-circuit input at rated voltage and frequency estimates core loss and excitation parameters; a small no-load copper loss is also present.",
     "note": "Open-circuit input at rated voltage and frequency estimates core loss and excitation parameters; a small no-load copper loss is also present.",
-    "trap": "Which winding is excited depends on the test arrangement; this is a classroom description, not a test procedure.",
+    "trap": "Remember OC → excitation branch and approximate core loss; the small no-load copper loss is not exactly zero. Classroom model, not a test procedure.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -69,7 +75,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://ncerc.ac.in/downloads/dpt/mechatronics-engineering/downloads/COURSE%20MATERIALS/2019%20APJKTU-REG/SEMESTER%203/MRT%20201%20ELECTRICAL%20MACHINES%20AND%20DRIVES.pdf#page=97",
     "phase2SourceTitle": "MRT 201 : ELECTRICAL MACHINES AND DRIVES",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -78,7 +86,7 @@ const vaultData = [
     "title": "Short-circuit test",
     "answer": "The short-circuit test estimates equivalent series impedance and winding copper loss at the specified current; core loss is usually small.",
     "note": "The short-circuit test estimates equivalent series impedance and winding copper loss at the specified current; core loss is usually small.",
-    "trap": "Results depend on current and winding temperature. This is not a live testing procedure.",
+    "trap": "Remember SC → series impedance and approximate copper loss at the specified current. Temperature and current affect the result; not a live test procedure.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -87,7 +95,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://uomus.edu.iq/uploads/lectures/40/1ae67a525ffa4df9b7070b99de75bea4.pdf#page=7",
     "phase2SourceTitle": "Al-Mustaqbal University",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -96,7 +106,7 @@ const vaultData = [
     "title": "Autotransformer",
     "answer": "Shares a winding between input and output.",
     "note": "Shares a winding between input and output.",
-    "trap": "No galvanic isolation.",
+    "trap": "One shared winding means no galvanic isolation. Do not confuse an autotransformer with an isolating two-winding transformer.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -105,7 +115,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.electrical-engineering-portal.com/res/Network-Protection-And-Automation-Guide-2011.pdf#page=65",
     "phase2SourceTitle": "Network Protection & Automation Guide",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -114,7 +126,7 @@ const vaultData = [
     "title": "Ideal transformer",
     "answer": "An ideal transformer has no winding resistance, leakage flux or core loss and requires no magnetizing current.",
     "note": "An ideal transformer has no winding resistance, leakage flux or core loss and requires no magnetizing current.",
-    "trap": "Real transformers require excitation current and have losses.",
+    "trap": "Ideal means zero losses, leakage and excitation current in this model; a real transformer still draws no-load current.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -123,7 +135,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.iare.ac.in/sites/default/files/lecture_notes/ET_LECTURE_NOTES.pdf#page=38",
     "phase2SourceTitle": "LECTURE NOTES",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -132,7 +146,7 @@ const vaultData = [
     "title": "Parallel operation",
     "answer": "Parallel transformer study model: matched open-circuit voltages and compatible polarity, phase sequence and phase displacement are required. With equal complex per-unit impedance on each unit's own rating base, load shares in proportion to rated kVA.",
     "note": "Parallel transformer study model: matched open-circuit voltages and compatible polarity, phase sequence and phase displacement are required. With equal complex per-unit impedance on each unit's own rating base, load shares in proportion to rated kVA.",
-    "trap": "Voltage-ratio or phase mismatch can drive circulating current; actual paralleling requires engineering approval.",
+    "trap": "Separate compatibility from sharing: ratio/phase mismatch can cause circulating current; equal complex per-unit impedances on own ratings give proportional sharing. Study model only.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -146,7 +160,9 @@ const vaultData = [
       "https://beckwithelectric.com/wp-content/uploads/docs/app-notes/Beckwith-App-Note-13.pdf#page=10",
       "https://uodiyala.edu.iq/uploads/PDF%20ELIBRARY%20UODIYALA/EL23/CRC%20Press%20-%20Electric%20Power%20Transformer%20Engineering.pdf#page=313"
     ],
-    "phase2QualificationAudit": "Matched source voltage plus equal complex per-unit impedance implies proportional division by rated VA."
+    "phase2QualificationAudit": "Matched source voltage plus equal complex per-unit impedance implies proportional division by rated VA.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -155,7 +171,7 @@ const vaultData = [
     "title": "Wye-wye harmonics",
     "answer": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
     "note": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
-    "trap": "Grounding and core construction matter.",
+    "trap": "Triplen harmonics are the concern, not all harmonics. A suitable neutral or delta path, grounding and core construction affect the result.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -164,7 +180,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20machines%20I/3%20three%20phase%20transformers.pdf#page=7",
     "phase2SourceTitle": "PowerPoint Presentation",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -173,7 +191,7 @@ const vaultData = [
     "title": "Conductor cross-section",
     "answer": "For equal per-winding VA and current density, the lower-voltage winding carries higher current and needs a greater conductor cross-section.",
     "note": "For equal per-winding VA and current density, the lower-voltage winding carries higher current and needs a greater conductor cross-section.",
-    "trap": "Compare winding phase voltage and current, not insulation thickness or necessarily terminal line voltage.",
+    "trap": "Compare winding phase current at equal VA and current density; the lower-voltage winding carries more current. Do not infer wire size from insulation thickness.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -186,7 +204,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://user-54716422671.cld.bz/Transformers-and-Substations-Handbook-2014/10/"
     ],
-    "phase2QualificationAudit": "Derived from J=I/A and S_w=V_w I_w for matching per-winding VA and density."
+    "phase2QualificationAudit": "Derived from J=I/A and S_w=V_w I_w for matching per-winding VA and density.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -195,7 +215,7 @@ const vaultData = [
     "title": "No-load current",
     "answer": "Usually small and lagging with low power factor.",
     "note": "Usually small and lagging with low power factor.",
-    "trap": "Contains magnetizing and core-loss components.",
+    "trap": "No-load current is not zero or purely reactive in a real transformer: distinguish magnetizing current from the core-loss component.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -204,7 +224,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=129",
     "phase2SourceTitle": "Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -213,7 +235,7 @@ const vaultData = [
     "title": "Breather",
     "answer": "Silica gel absorbs moisture from incoming air.",
     "note": "Silica gel absorbs moisture from incoming air.",
-    "trap": "Applies to breathing conservator systems.",
+    "trap": "Breather → moisture control of entering air; not internal fault detection. Applies to breathing conservator systems.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -222,7 +244,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://rb.indianrailways.gov.in/public/ourOrganization/public/pdf/Maintenance%20handbook%20on%20Transformer%20of%20AC%20EMU%20MEMU-eng%281%29_ae8ed0fa_1762945543787.pdf#page=13",
     "phase2SourceTitle": "Final-EMU-Txr",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -231,7 +255,7 @@ const vaultData = [
     "title": "Buchholz relay",
     "answer": "Detects gas accumulation and oil surge from internal faults.",
     "note": "Detects gas accumulation and oil surge from internal faults.",
-    "trap": "Used on suitable conservator-type oil transformers.",
+    "trap": "Buchholz → internal gas or oil-surge indication in suitable conservator oil transformers; not a universal relay for every transformer.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -240,7 +264,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://rb.indianrailways.gov.in/public/ourOrganization/public/pdf/Maintenance%20handbook%20on%20Transformer%20of%20AC%20EMU%20MEMU-eng%281%29_ae8ed0fa_1762945543787.pdf#page=13",
     "phase2SourceTitle": "Final-EMU-Txr",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -249,7 +275,7 @@ const vaultData = [
     "title": "Commutator",
     "answer": "Brushes and a segmented commutator switch the connections of rotating armature coils. In a conventional DC machine this enables unidirectional generator terminal voltage or sustained motor torque direction.",
     "note": "Brushes and a segmented commutator switch the connections of rotating armature coils. In a conventional DC machine this enables unidirectional generator terminal voltage or sustained motor torque direction.",
-    "trap": "Slip rings keep continuous connections rather than performing commutation.",
+    "trap": "Commutator switches coil connections; slip rings maintain continuous connections. Do not interchange their functions.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -264,7 +290,9 @@ const vaultData = [
       "https://www.energy.gov/documents/doe-hdbk-1011-92vol2#page=86",
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/11%3A_DC_%28commutator%29_and_permanent_magnet_machines/11.01%3A_Introduction"
     ],
-    "phase2QualificationAudit": "Kirtley brush/commutator model and DOE generator description."
+    "phase2QualificationAudit": "Kirtley brush/commutator model and DOE generator description.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -273,7 +301,7 @@ const vaultData = [
     "title": "Simplex lap winding",
     "answer": "Parallel paths equal pole count.",
     "note": "Parallel paths equal pole count.",
-    "trap": "Simplex wave winding has two paths.",
+    "trap": "Simplex lap: paths = poles. Simplex wave: two paths. The number of poles is not the wave-winding path count.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -282,7 +310,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.gpkendrapara.edu.in/public/uploads/1751374198EC-1%20lecture%20note.pdf#page=8",
     "phase2SourceTitle": "Types of Armature Windings in DC Machine,",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -291,7 +321,7 @@ const vaultData = [
     "title": "Shunt motor field weakening",
     "answer": "For a DC shunt motor, speed is proportional to (armature voltage minus armature resistive drop) divided by field flux. At a fixed numerator, weaker flux raises speed.",
     "note": "For a DC shunt motor, speed is proportional to (armature voltage minus armature resistive drop) divided by field flux. At a fixed numerator, weaker flux raises speed.",
-    "trap": "This is a model relationship, not a field-adjustment instruction; speed and field must stay within rated limits.",
+    "trap": "At the same effective armature voltage, less flux gives greater modeled speed. Do not treat this as a field adjustment or permission to exceed ratings.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -305,7 +335,9 @@ const vaultData = [
       "https://www.nea.gov.sg/docs/default-source/our-services/energy-efficiency/industrial-sector/scem/mds.pdf#page=44",
       "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/22956cb93817f9edabecd0731b51dd1b_MIT6_061S11_ch11.pdf#page=6"
     ],
-    "phase2QualificationAudit": "ETH field-weakening lab and voltage equation; narrowed to fixed numerator and rating limitation."
+    "phase2QualificationAudit": "ETH field-weakening lab and voltage equation; narrowed to fixed numerator and rating limitation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -314,7 +346,7 @@ const vaultData = [
     "title": "Interpoles",
     "answer": "Improve commutation by counteracting local armature reaction and reactance voltage.",
     "note": "Improve commutation by counteracting local armature reaction and reactance voltage.",
-    "trap": "Not intended to strengthen main flux.",
+    "trap": "Interpoles help commutation; do not confuse them with the main field poles.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -323,7 +355,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://aec.edu.in/aec/Instruction_Material/DCMT_UNIT-2.pdf#page=21",
     "phase2SourceTitle": "UNIT-II \nDC GENERATOR \n \nThe electrical machines d",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -332,7 +366,7 @@ const vaultData = [
     "title": "Series motor reversal",
     "answer": "Series DC motor torque reverses if the relative direction of armature current and field flux reverses.",
     "note": "Series DC motor torque reverses if the relative direction of armature current and field flux reverses.",
-    "trap": "Reversing both together preserves torque direction. This describes the principle, not a wiring procedure.",
+    "trap": "Torque direction depends on relative field and armature directions. Reversing both leaves the direction unchanged. Concept only, not wiring guidance.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -341,7 +375,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://oemcomm.org/wp-content/uploads/2020/02/NEETS-Module-5-Generators-and-Motors-NAVEDTRA-14177A-2011-edition.pdf#page=58",
     "phase2SourceTitle": "UNCLASSIFIED",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -350,7 +386,7 @@ const vaultData = [
     "title": "Generator polarity",
     "answer": "For independently reversible field flux and rotation, reversing either one reverses generated EMF polarity; reversing both leaves the original polarity.",
     "note": "For independently reversible field flux and rotation, reversing either one reverses generated EMF polarity; reversing both leaves the original polarity.",
-    "trap": "This describes induced EMF with a fixed terminal reference, not an operating instruction.",
+    "trap": "With a fixed terminal reference, reversing one of flux or rotation changes EMF polarity; reversing both does not. Concept only.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -363,7 +399,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://www.engr.siu.edu/staff/spezia/Web332A/Labs/Lab%2011.pdf#page=1"
     ],
-    "phase2QualificationAudit": "Both reversals cancel in the signed induced-EMF relationship."
+    "phase2QualificationAudit": "Both reversals cancel in the signed induced-EMF relationship.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -372,7 +410,7 @@ const vaultData = [
     "title": "Armature torque",
     "answer": "Torque is proportional to flux times armature current.",
     "note": "Torque is proportional to flux times armature current.",
-    "trap": "Current alone is proportional to torque only at constant flux.",
+    "trap": "Use the product of flux and armature current; torque is proportional to current alone only when flux stays constant.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -381,7 +419,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://ocw.mit.edu/courses/6-061-introduction-to-electric-power-systems-spring-2011/22956cb93817f9edabecd0731b51dd1b_MIT6_061S11_ch11.pdf#page=6",
     "phase2SourceTitle": "6.061 Class Notes, Chapter 11: DC (Commutator) and Permanent Magnet Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -390,7 +430,7 @@ const vaultData = [
     "title": "Series motor load",
     "answer": "Conventional series DC motors provide high starting torque and have historically been used in traction.",
     "note": "Conventional series DC motors provide high starting torque and have historically been used in traction.",
-    "trap": "At light load weak flux can cause overspeed; do not treat no-load operation as safe.",
+    "trap": "High starting torque does not mean safe no-load operation. Weak flux at light load can cause overspeed.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -399,7 +439,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.maec.msu.edu/application/files/2316/4555/7426/Tech_Note_318_DC_Motors.pdf#page=5",
     "phase2SourceTitle": "j",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -408,7 +450,7 @@ const vaultData = [
     "title": "Starting slip",
     "answer": "For nonzero synchronous speed, slip is (synchronous speed minus rotor speed) divided by synchronous speed. At standstill slip is 1.",
     "note": "For nonzero synchronous speed, slip is (synchronous speed minus rotor speed) divided by synchronous speed. At standstill slip is 1.",
-    "trap": "At synchronous speed slip is zero.",
+    "trap": "Standstill: s = 1 (100%); synchronous speed: s = 0. Do not enter percent slip as a fraction without conversion.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -421,7 +463,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model"
     ],
-    "phase2QualificationAudit": "Direct substitution into the fractional slip definition."
+    "phase2QualificationAudit": "Direct substitution into the fractional slip definition.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -430,7 +474,7 @@ const vaultData = [
     "title": "Low-slip torque",
     "answer": "In the linear induction-machine equivalent circuit at fixed voltage and frequency, electromagnetic torque is approximately proportional to slip near zero slip.",
     "note": "In the linear induction-machine equivalent circuit at fixed voltage and frequency, electromagnetic torque is approximately proportional to slip near zero slip.",
-    "trap": "The low-slip approximation does not describe breakdown torque or starting torque.",
+    "trap": "Torque approximately follows slip only near synchronous speed in the stated model. Do not extend that straight-line approximation to starting or breakdown.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -443,7 +487,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model"
     ],
-    "phase2QualificationAudit": "MIT torque expression: multiply numerator and denominator by s², then take small-slip approximation."
+    "phase2QualificationAudit": "MIT torque expression: multiply numerator and denominator by s², then take small-slip approximation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -452,7 +498,7 @@ const vaultData = [
     "title": "Maximum torque",
     "answer": "With fixed frequency and fixed linear equivalent-circuit parameters, induction motor electromagnetic torque at a given slip scales with squared supply voltage; so does the maximum of that curve.",
     "note": "With fixed frequency and fixed linear equivalent-circuit parameters, induction motor electromagnetic torque at a given slip scales with squared supply voltage; so does the maximum of that curve.",
-    "trap": "For example, a voltage ratio of 0.8 gives a modeled torque ratio of 0.64; real machine limits may differ.",
+    "trap": "Use voltage ratio squared, not voltage ratio: 80% voltage gives 64% modeled torque at fixed frequency and parameters.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -465,7 +511,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model"
     ],
-    "phase2QualificationAudit": "MIT torque expression is proportional to V² at fixed frequency and parameters; maximizing over slip preserves scale."
+    "phase2QualificationAudit": "MIT torque expression is proportional to V² at fixed frequency and parameters; maximizing over slip preserves scale.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -474,7 +522,7 @@ const vaultData = [
     "title": "Squirrel-cage rotor",
     "answer": "Rotor bars are shorted by end rings.",
     "note": "Rotor bars are shorted by end rings.",
-    "trap": "External rotor resistance cannot normally be inserted.",
+    "trap": "Cage rotor bars end in shorting rings; unlike wound rotors, external rotor resistance is not normally accessible.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -487,7 +535,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines"
     ],
-    "phase2QualificationAudit": "Shorted rotor bars and lack of external rotor terminals in ordinary squirrel-cage design."
+    "phase2QualificationAudit": "Shorted rotor bars and lack of external rotor terminals in ordinary squirrel-cage design.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -496,7 +546,7 @@ const vaultData = [
     "title": "Wound rotor starting",
     "answer": "Suitable external rotor resistance improves starting torque and limits current.",
     "note": "Suitable external rotor resistance improves starting torque and limits current.",
-    "trap": "Excess resistance can reduce torque.",
+    "trap": "Increasing rotor resistance is not an unlimited increase in starting torque. Excess resistance can reduce torque.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -505,7 +555,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://sde.uoc.ac.in/sites/default/files/sde_videos/ELECTRICAL%20DRIVES%20AND%20CONTROL%20NOTES.pdf#page=48",
     "phase2SourceTitle": "SEMESTER II  ELECTRICAL DRIVES & CONTROLS",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -514,7 +566,7 @@ const vaultData = [
     "title": "Synchronous speed limit",
     "answer": "At zero slip, the fundamental rotating field induces no rotor EMF or electromagnetic induction torque in the ideal induction-machine model.",
     "note": "At zero slip, the fundamental rotating field induces no rotor EMF or electromagnetic induction torque in the ideal induction-machine model.",
-    "trap": "Normal loaded motoring operates at positive slip; generating operation may have negative slip.",
+    "trap": "At zero slip there is no fundamental induction torque in the ideal model. Positive slip is normal loaded motoring; negative slip can indicate generating.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -528,7 +580,9 @@ const vaultData = [
       "https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/30dd72688208782bff485372c57bd3c3_chap04_emd.pdf#page=34",
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model"
     ],
-    "phase2QualificationAudit": "Zero-slip rotor induction and torque limit from equivalent-circuit expression."
+    "phase2QualificationAudit": "Zero-slip rotor induction and torque limit from equivalent-circuit expression.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -537,7 +591,7 @@ const vaultData = [
     "title": "Rotor frequency",
     "answer": "Rotor electrical frequency is the magnitude of fractional slip times supply frequency.",
     "note": "Rotor electrical frequency is the magnitude of fractional slip times supply frequency.",
-    "trap": "For standstill the rotor frequency equals supply frequency; slip sign distinguishes relative direction, not a negative frequency magnitude.",
+    "trap": "Rotor frequency uses the magnitude of fractional slip. At standstill it equals supply frequency; at synchronous speed it is zero.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -551,7 +605,9 @@ const vaultData = [
       "https://www.sciencedirect.com/topics/engineering/rotor-conductor",
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.03%3A_Squirrel_Cage_Machine_Model"
     ],
-    "phase2QualificationAudit": "Slip frequency relation; nonnegative frequency is absolute slip times f."
+    "phase2QualificationAudit": "Slip frequency relation; nonnegative frequency is absolute slip times f.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -560,7 +616,7 @@ const vaultData = [
     "title": "Single-phase starting",
     "answer": "Capacitor-start motors generally offer high starting torque.",
     "note": "Capacitor-start motors generally offer high starting torque.",
-    "trap": "Compare actual designs and ratings.",
+    "trap": "Capacitor-start is generally the high-starting-torque choice; do not assume all single-phase motor designs have the same rating.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -574,7 +630,9 @@ const vaultData = [
       "https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/DESIGN%20SISTEM%20DAYA%20GERAK/Machine%20Elements%20in%20Mechanical%20Design.pdf#page=749",
       "https://sde.uoc.ac.in/sites/default/files/sde_videos/ELECTRICAL%20DRIVES%20AND%20CONTROL%20NOTES.pdf#page=50"
     ],
-    "phase2QualificationAudit": "Comparison of motor starting torque and actual design ratings."
+    "phase2QualificationAudit": "Comparison of motor starting torque and actual design ratings.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -583,7 +641,7 @@ const vaultData = [
     "title": "Crawling and cogging",
     "answer": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
     "note": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
-    "trap": "Skewed slots can help mitigate cogging.",
+    "trap": "Crawling means running slowly due to harmonics; cogging means magnetic locking. Do not use the terms interchangeably.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -597,7 +655,9 @@ const vaultData = [
       "https://live.ocw.mit.edu/courses/6-685-electric-machines-fall-2013/0de9b020130c619030b631311d920070_MIT6_685F13_chapter8.pdf#page=17",
       "https://coursecontent.indusuni.ac.in/wp-content/uploads/sites/8/2020/03/EMD-II-unit-1-INDUCTION-MOTOR-DESIGN.pdf#page=96"
     ],
-    "phase2QualificationAudit": "Crawling harmonic torque and cogging alignment; skewing mitigates effects."
+    "phase2QualificationAudit": "Crawling harmonic torque and cogging alignment; skewing mitigates effects.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -606,7 +666,7 @@ const vaultData = [
     "title": "Synchronous speed",
     "answer": "A synchronous motor in steady synchronism runs at 120f/P rpm for supply frequency f in Hz and P poles.",
     "note": "A synchronous motor in steady synchronism runs at 120f/P rpm for supply frequency f in Hz and P poles.",
-    "trap": "An increase in load normally changes the rotor torque angle rather than steady speed, until synchronism is lost.",
+    "trap": "Load changes torque angle, not steady synchronous speed, while synchronism is maintained. Do not apply induction-motor slip to normal synchronism.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -620,7 +680,9 @@ const vaultData = [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.05%3A_Classical_Lumped-Parameter_Synchronous_Machine",
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation"
     ],
-    "phase2QualificationAudit": "Synchronous speed and power-angle relationship under steady synchronism."
+    "phase2QualificationAudit": "Synchronous speed and power-angle relationship under steady synchronism.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -629,7 +691,7 @@ const vaultData = [
     "title": "Over-excitation",
     "answer": "Over-excited motor generally draws leading current and supplies reactive power.",
     "note": "Over-excited motor generally draws leading current and supplies reactive power.",
-    "trap": "A synchronous condenser runs with no useful mechanical load.",
+    "trap": "Over-excitation is associated with leading current and reactive supply; distinguish it from mechanical loading. A condenser has no useful mechanical load.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -642,7 +704,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation"
     ],
-    "phase2QualificationAudit": "Overexcited synchronous-machine reactive power and leading motor current."
+    "phase2QualificationAudit": "Overexcited synchronous-machine reactive power and leading motor current.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -651,7 +715,7 @@ const vaultData = [
     "title": "Damper winding",
     "answer": "Provides induction starting torque and damps hunting.",
     "note": "Provides induction starting torque and damps hunting.",
-    "trap": "Not the main DC excitation winding.",
+    "trap": "Damper winding helps starting and damping hunting; it is not the main DC field winding.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -664,7 +728,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=737"
     ],
-    "phase2QualificationAudit": "Manufacturer description of starting cage and damping after synchronization."
+    "phase2QualificationAudit": "Manufacturer description of starting cage and damping after synchronization.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -673,7 +739,7 @@ const vaultData = [
     "title": "Hunting",
     "answer": "Rotor oscillations about equilibrium torque angle.",
     "note": "Rotor oscillations about equilibrium torque angle.",
-    "trap": "Periodic load changes can excite oscillations.",
+    "trap": "Hunting is oscillation around the torque-angle equilibrium, not continuous loss of synchronism. Periodic load changes can excite it.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -682,7 +748,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=737",
     "phase2SourceTitle": "Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -691,7 +759,7 @@ const vaultData = [
     "title": "Pull-in torque",
     "answer": "Pull-in torque describes the load torque under which a synchronous motor can enter synchronism under specified starting conditions.",
     "note": "Pull-in torque describes the load torque under which a synchronous motor can enter synchronism under specified starting conditions.",
-    "trap": "It depends on inertia and starting conditions, unlike steady-state pull-out torque.",
+    "trap": "Pull-in is entering synchronism and depends on inertia and starting conditions; pull-out is the limit of sustained synchronism.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -704,7 +772,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://static.weg.net/medias/downloadcenter/hfe/hf4/WEG-the-abcs-of-synchronous-motors-usaem200syn42-brochure-english.pdf#page=20"
     ],
-    "phase2QualificationAudit": "Manufacturer pull-in analysis includes transient conditions and load inertia."
+    "phase2QualificationAudit": "Manufacturer pull-in analysis includes transient conditions and load inertia.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -713,7 +783,7 @@ const vaultData = [
     "title": "Pull-out torque",
     "answer": "Pull-out torque is the limiting sustained torque for synchronous operation under the specified conditions.",
     "note": "Pull-out torque is the limiting sustained torque for synchronous operation under the specified conditions.",
-    "trap": "For the ideal lossless cylindrical-rotor model, peak torque magnitude occurs at 90 electrical degrees; saliency can shift that angle.",
+    "trap": "Pull-out is the steady-state synchronism limit, not starting torque. The 90° electrical result holds for the ideal lossless cylindrical-rotor model only.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -728,7 +798,9 @@ const vaultData = [
       "https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/30dd72688208782bff485372c57bd3c3_chap04_emd.pdf#page=62",
       "https://static.weg.net/medias/downloadcenter/hfe/hf4/WEG-the-abcs-of-synchronous-motors-usaem200syn42-brochure-english.pdf#page=20"
     ],
-    "phase2QualificationAudit": "WEG definition and MIT cylindrical/salient model comparison."
+    "phase2QualificationAudit": "WEG definition and MIT cylindrical/salient model comparison.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -737,7 +809,7 @@ const vaultData = [
     "title": "Electrical angle",
     "answer": "Electrical angle equals mechanical angle times pole pairs.",
     "note": "Electrical angle equals mechanical angle times pole pairs.",
-    "trap": "Equal only for two poles.",
+    "trap": "Multiply mechanical angle by pole pairs (P/2), not by total poles. Electrical and mechanical degrees coincide for two poles.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -746,7 +818,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=541",
     "phase2SourceTitle": "Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -755,7 +829,7 @@ const vaultData = [
     "title": "Synchronization",
     "answer": "For AC generators to operate in parallel, voltage magnitude, frequency, phase sequence and phase angle must be compatible at synchronization.",
     "note": "For AC generators to operate in parallel, voltage magnitude, frequency, phase sequence and phase angle must be compatible at synchronization.",
-    "trap": "This is a classroom description; actual synchronization requires approved protective controls.",
+    "trap": "For a theory question identify all four: voltage magnitude, frequency, phase sequence and phase angle. Actual synchronization requires approved controls.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -769,7 +843,9 @@ const vaultData = [
       "https://www.basler.com/resource-hub/application-guide/GeneratorProtection.pdf?_nonce=dad1807043#page=27",
       "https://www.woodward.com/products/wp-content/uploads/sites/3/2024/08/26260_NEW.pdf#page=45"
     ],
-    "phase2QualificationAudit": "Manufacturer synchronization criteria and protective synchronism check."
+    "phase2QualificationAudit": "Manufacturer synchronization criteria and protective synchronism check.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -778,7 +854,7 @@ const vaultData = [
     "title": "Hydrogen cooling",
     "answer": "Hydrogen cooling can reduce windage and improve heat removal in suitably designed large alternators.",
     "note": "Hydrogen cooling can reduce windage and improve heat removal in suitably designed large alternators.",
-    "trap": "It requires engineered sealed systems and safety controls; not a maintenance procedure.",
+    "trap": "Hydrogen cooling is an engineered cooling and windage-loss choice, not an ordinary replacement coolant. Sealed systems and safety controls are required.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -791,7 +867,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://nuceng.ca/canteach-rev2/library/19930205.pdf#page=187"
     ],
-    "phase2QualificationAudit": "Manufacturer describes low windage, heat transfer and engineered closed gas system."
+    "phase2QualificationAudit": "Manufacturer describes low windage, heat transfer and engineered closed gas system.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -800,7 +878,7 @@ const vaultData = [
     "title": "Kirchhoff current law",
     "answer": "In the lumped-circuit model, the algebraic sum of currents at a node is zero when all branches are accounted for.",
     "note": "In the lumped-circuit model, the algebraic sum of currents at a node is zero when all branches are accounted for.",
-    "trap": "KCL follows charge conservation.",
+    "trap": "Choose one sign convention for entering and leaving currents. If a calculated branch current is negative, its direction is opposite the assumed arrow.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -809,7 +887,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
     "phase2SourceTitle": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -818,7 +898,7 @@ const vaultData = [
     "title": "Kirchhoff voltage law",
     "answer": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
     "note": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
-    "trap": "Account for induced EMF where applicable.",
+    "trap": "Use algebraic voltage rises and drops around the loop; reversing the traversal reverses all signs. Account for induced EMF where applicable.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -827,7 +907,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-2/pages/10-3-kirchhoffs-rules",
     "phase2SourceTitle": "10.3 Kirchhoff's Rules - University Physics Volume 2 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -836,7 +918,7 @@ const vaultData = [
     "title": "Thevenin equivalent",
     "answer": "Linear two-terminal network can be represented by voltage source and series impedance.",
     "note": "Linear two-terminal network can be represented by voltage source and series impedance.",
-    "trap": "Keep dependent sources active when finding impedance.",
+    "trap": "Use open-circuit terminal voltage and equivalent impedance; keep dependent sources active when finding impedance.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -850,7 +932,9 @@ const vaultData = [
       "https://courses.egr.uh.edu/ECE/ECE2202/Trombetta%20Lecture%20Notes/Notes.TheveninNortonReview.pdf#page=9",
       "https://eng.libretexts.org/Courses/Canada_College/Circuits_and_Devices/12%3A_AC_Circuit_Analysis_Theorems_and_Techniques/12.04%3A_Thevenin%27s_and_Norton%27s_Theorems"
     ],
-    "phase2QualificationAudit": "Linear equivalent plus dependent-source test-source circuit."
+    "phase2QualificationAudit": "Linear equivalent plus dependent-source test-source circuit.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -859,7 +943,7 @@ const vaultData = [
     "title": "AC resonance",
     "answer": "Inductive and capacitive reactances cancel in a series RLC circuit.",
     "note": "Inductive and capacitive reactances cancel in a series RLC circuit.",
-    "trap": "Series impedance is minimum at resonance for fixed resistance.",
+    "trap": "Series resonance cancels reactances, not resistance. In the fixed-resistance model, impedance is minimum and power factor is unity.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -868,7 +952,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/college-physics-2e/pages/23-section-summary",
     "phase2SourceTitle": "Ch. 23 Section Summary - College Physics 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -877,7 +963,7 @@ const vaultData = [
     "title": "Power factor",
     "answer": "For a single-phase circuit, true power factor is real power divided by the product of RMS voltage and RMS current.",
     "note": "For a single-phase circuit, true power factor is real power divided by the product of RMS voltage and RMS current.",
-    "trap": "The cosine of the voltage-current phase angle gives true power factor for sinusoidal voltage and current, not generally for distorted waveforms.",
+    "trap": "True PF uses real power divided by RMS apparent power. Cosine of phase angle alone works for sinusoidal voltage and current, not generally distorted waves.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -886,7 +972,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://download.tek.com/manual/PHP024910.pdf#page=260",
     "phase2SourceTitle": "Copyright Notice",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -895,7 +983,7 @@ const vaultData = [
     "title": "Ferranti effect",
     "answer": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
     "note": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
-    "trap": "Caused by distributed capacitance and inductance.",
+    "trap": "Ferranti effect is the lightly loaded long-line voltage rise at the receiving end, not a normal resistive voltage drop.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -904,7 +992,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.jntua.ac.in/gate-online-classes/registration/downloads/material/a159185742151.pdf#page=66",
     "phase2SourceTitle": "Voltage control Compensation techniques",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -913,7 +1003,7 @@ const vaultData = [
     "title": "Corona",
     "answer": "Ionization of air near high-field conductors.",
     "note": "Ionization of air near high-field conductors.",
-    "trap": "Larger or bundled conductors can reduce surface field.",
+    "trap": "Corona is air ionization from high surface field, not the same phenomenon as skin effect inside the conductor.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -927,7 +1017,9 @@ const vaultData = [
       "https://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/ECL%2043402022_Lect8.pdf#page=10",
       "https://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf#page=34"
     ],
-    "phase2QualificationAudit": "Air ionization and larger effective radius / surface gradient."
+    "phase2QualificationAudit": "Air ionization and larger effective radius / surface gradient.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -936,7 +1028,7 @@ const vaultData = [
     "title": "Differential protection",
     "answer": "Differential protection compares appropriately referenced and ratio-compensated currents at the boundaries of a protected zone.",
     "note": "Differential protection compares appropriately referenced and ratio-compensated currents at the boundaries of a protected zone.",
-    "trap": "CT polarity, ratio, phase compensation and saturation can affect the differential measurement.",
+    "trap": "Compare compensated boundary currents, not raw CT readings. Ratio, polarity, phase compensation and saturation can affect the result.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -950,7 +1042,9 @@ const vaultData = [
       "https://cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6576_SizingCurrent_DF_20130311_Web.pdf#page=3",
       "https://cms-cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6025.pdf?v=20210223-223251#page=14"
     ],
-    "phase2QualificationAudit": "Differential zone compensation and CT saturation; existing reference also retained."
+    "phase2QualificationAudit": "Differential zone compensation and CT saturation; existing reference also retained.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -959,7 +1053,7 @@ const vaultData = [
     "title": "Distance relay",
     "answer": "Uses apparent impedance to estimate fault location.",
     "note": "Uses apparent impedance to estimate fault location.",
-    "trap": "Settings depend on line and system conditions.",
+    "trap": "A distance relay uses apparent impedance, not physical distance measured directly. Settings depend on line and system conditions.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -968,7 +1062,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://cms-cdn.selinc.com/assets/Literature/Publications/Technical%20Papers/6662_ProtectiveRelaying_FC_20140911_Web.pdf?v=20150812-145308#page=4",
     "phase2SourceTitle": "III. PROTECTIVE RELAYING WITH DISTANCE ELEMENTS",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -977,7 +1073,7 @@ const vaultData = [
     "title": "Transposition",
     "answer": "Exchanges phase conductor positions to balance average line parameters.",
     "note": "Exchanges phase conductor positions to balance average line parameters.",
-    "trap": "Does not eliminate all imbalance.",
+    "trap": "Transposition averages phase parameters over exchanged positions; it does not promise perfect balance under every condition.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -990,7 +1086,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://electrical-engineering-portal.com/respr/Electrical-power-systems-analysis-for-electrical-engineers-students-and-researchers.pdf#page=182"
     ],
-    "phase2QualificationAudit": "Transposition averages the phase inductance; does not imply perfect system balance."
+    "phase2QualificationAudit": "Transposition averages the phase inductance; does not imply perfect system balance.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -999,7 +1097,7 @@ const vaultData = [
     "title": "Skin effect",
     "answer": "AC current tends toward conductor surface as frequency rises.",
     "note": "AC current tends toward conductor surface as frequency rises.",
-    "trap": "Increases effective resistance.",
+    "trap": "Skin effect redistributes AC current toward the surface, increasing effective resistance. Do not confuse it with corona in surrounding air.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1008,7 +1106,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Microwave_and_RF_Design_II_-_Transmission_Lines_%28Steer%29/04%3A_Extraordinary_Transmission_Line_Effects/4.02%3A_Frequency-Dependent_Characteristics",
     "phase2SourceTitle": "4.2: Frequency-Dependent Characteristics - Engineering LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1017,7 +1117,7 @@ const vaultData = [
     "title": "Open delta",
     "answer": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
     "note": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
-    "trap": "57.7% of equivalent three-unit closed-delta capacity.",
+    "trap": "Use √3 × one transformer's kVA for open delta; 57.7% is relative to three identical units in closed delta, not two-unit nameplate total.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1026,7 +1126,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.eaton.com/content/dam/eaton/products/medium-voltage-power-distribution-control-systems/cooper-power-series-transformers/distribution-transformers-mineral-oil-immersed-self-cooled-60-hertz-voltages-and-connections-information-tc202001en.pdf#page=8",
     "phase2SourceTitle": "Distribution transformers mineral oil-immersed, self-cooled, 60 Hertz voltages and connections information",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1035,7 +1137,7 @@ const vaultData = [
     "title": "Extraneous roots",
     "answer": "Squaring or clearing denominators can introduce invalid roots.",
     "note": "Squaring or clearing denominators can introduce invalid roots.",
-    "trap": "Check original equation and domain.",
+    "trap": "A candidate obtained after squaring or clearing denominators is not automatically a solution. Substitute into the original equation and check its domain.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1044,7 +1146,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/college-algebra/pages/2-6-other-types-of-equations",
     "phase2SourceTitle": "2.6 Other Types of Equations - College Algebra | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1053,7 +1157,7 @@ const vaultData = [
     "title": "Logarithm domain",
     "answer": "Real logarithm argument must be positive.",
     "note": "Real logarithm argument must be positive.",
-    "trap": "Base positive and not one.",
+    "trap": "For real logs check both conditions: argument > 0; base > 0 and base ≠ 1. A negative argument is invalid even with a valid base.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1062,7 +1166,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/college-algebra-2e/pages/6-6-exponential-and-logarithmic-equations",
     "phase2SourceTitle": "6.6 Exponential and Logarithmic Equations - College Algebra 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1071,7 +1177,7 @@ const vaultData = [
     "title": "Inverse trigonometric functions",
     "answer": "Inverse functions return principal values.",
     "note": "Inverse functions return principal values.",
-    "trap": "Other solutions require quadrant and periodicity checks.",
+    "trap": "The inverse-trig key returns a principal value, not every solution. Check the requested interval, quadrants and periodicity.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1080,7 +1186,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/precalculus/pages/6-3-inverse-trigonometric-functions",
     "phase2SourceTitle": "6.3 Inverse Trigonometric Functions - Precalculus | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1089,7 +1197,7 @@ const vaultData = [
     "title": "Continuity and differentiability",
     "answer": "Differentiability at a point guarantees continuity there.",
     "note": "Differentiability at a point guarantees continuity there.",
-    "trap": "The converse fails: f(x)=|x| is continuous at zero but its left and right derivatives disagree.",
+    "trap": "Differentiable implies continuous, not the reverse; |x| at zero is the counterexample.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1102,7 +1210,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://openstax.org/books/calculus-volume-1/pages/3-key-concepts"
     ],
-    "phase2QualificationAudit": "Derivative definition and absolute-value counterexample."
+    "phase2QualificationAudit": "Derivative definition and absolute-value counterexample.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1111,7 +1221,7 @@ const vaultData = [
     "title": "Rolle’s theorem",
     "answer": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
     "note": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
-    "trap": "All conditions required.",
+    "trap": "Check all three before using Rolle: continuity on [a,b], differentiability on (a,b), and equal endpoint values.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1120,7 +1230,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
     "phase2SourceTitle": "4.4 The Mean Value Theorem - Calculus Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1129,7 +1241,7 @@ const vaultData = [
     "title": "Stationary points",
     "answer": "A stationary point has zero first derivative and may be a local extremum.",
     "note": "A stationary point has zero first derivative and may be a local extremum.",
-    "trap": "Nondifferentiable critical points and interval endpoints may also be extrema; f(x)=x³ has a stationary point at zero without a local extremum.",
+    "trap": "Zero slope is only a candidate for an extremum; x³ at zero is not one. Also examine nondifferentiable critical points and endpoints.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1143,7 +1255,9 @@ const vaultData = [
       "https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume1-OP.pdf#page=378",
       "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems"
     ],
-    "phase2QualificationAudit": "Fermat theorem and cubic counterexample; endpoints require separate checking."
+    "phase2QualificationAudit": "Fermat theorem and cubic counterexample; endpoints require separate checking.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1152,7 +1266,7 @@ const vaultData = [
     "title": "Definite integral",
     "answer": "Represents signed accumulation.",
     "note": "Represents signed accumulation.",
-    "trap": "Geometric area may require splitting at zeros.",
+    "trap": "A definite integral is signed; geometric area is nonnegative. Split at zeros where the sign changes.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1161,7 +1275,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/calculus-volume-1/pages/5-2-the-definite-integral",
     "phase2SourceTitle": "5.2 The Definite Integral - Calculus Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1170,7 +1286,7 @@ const vaultData = [
     "title": "L’Hôpital’s rule",
     "answer": "Applicable to qualifying 0/0 or infinity/infinity limits.",
     "note": "Applicable to qualifying 0/0 or infinity/infinity limits.",
-    "trap": "Check differentiability and derivative-ratio limit conditions.",
+    "trap": "Check 0/0 or ∞/∞ first and the derivative-ratio conditions; do not apply L’Hôpital to arbitrary quotient limits.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1179,7 +1295,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule",
     "phase2SourceTitle": "4.8 L’Hôpital’s Rule - Calculus Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1188,7 +1306,7 @@ const vaultData = [
     "title": "Order and degree",
     "answer": "Order is highest derivative; degree is its polynomial power when defined.",
     "note": "Order is highest derivative; degree is its polynomial power when defined.",
-    "trap": "Degree may be undefined.",
+    "trap": "Order uses the highest derivative; degree uses its polynomial exponent only when defined. Do not confuse the two.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1201,7 +1319,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://www.uou.ac.in/sites/default/files/2023-05/MAT504.pdf#page=31"
     ],
-    "phase2QualificationAudit": "Order and polynomial-in-derivatives restriction for degree."
+    "phase2QualificationAudit": "Order and polynomial-in-derivatives restriction for degree.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1210,7 +1330,7 @@ const vaultData = [
     "title": "Homogeneous linear equation",
     "answer": "Superposition applies to solutions of homogeneous linear equations.",
     "note": "Superposition applies to solutions of homogeneous linear equations.",
-    "trap": "Not generally to nonlinear equations.",
+    "trap": "Adding solutions or multiplying them by constants works for homogeneous linear equations, not generally nonlinear ones.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1219,7 +1339,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_%28Lebl%29/3%3A_Systems_of_ODEs/3.3%3A_Linear_systems_of_ODEs",
     "phase2SourceTitle": "3.3: Linear systems of ODEs - Mathematics LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1228,7 +1350,7 @@ const vaultData = [
     "title": "Laplace final value theorem",
     "answer": "For a rational Laplace transform F(s), if all poles of sF(s) after cancellation are strictly in the left half-plane, the finite final value equals lim sF(s) as s tends to zero.",
     "note": "For a rational Laplace transform F(s), if all poles of sF(s) after cancellation are strictly in the left half-plane, the finite final value equals lim sF(s) as s tends to zero.",
-    "trap": "Do not use the theorem to assign a finite value to an undamped oscillation or divergent response.",
+    "trap": "Inspect the poles of sF(s) before taking s → 0. An undamped oscillation does not have a finite final value just because substitution gives a number.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1241,7 +1363,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Signal_Processing_and_Modeling/Introduction_to_Linear_Time-Invariant_Dynamic_Systems_for_Students_of_Engineering_%28Hallauer%29/15%3A_Input-Error_Operations/15.03%3A_Derivation_of_the_Final-Value_Theorem"
     ],
-    "phase2QualificationAudit": "Sufficient rational-transform pole condition after cancellation."
+    "phase2QualificationAudit": "Sufficient rational-transform pole condition after cancellation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1250,7 +1374,7 @@ const vaultData = [
     "title": "Fourier symmetry",
     "answer": "On a symmetric interval, even functions have cosine terms and possibly a constant term; odd functions have sine terms only.",
     "note": "On a symmetric interval, even functions have cosine terms and possibly a constant term; odd functions have sine terms only.",
-    "trap": "The symmetry must be about the chosen origin.",
+    "trap": "On a symmetric interval about the chosen origin: even → cosine/constant; odd → sine. Shifting the origin can change the symmetry.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1259,7 +1383,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://math.libretexts.org/Bookshelves/Differential_Equations/Differential_Equations_for_Engineers_%28Lebl%29/4%3A_Fourier_series_and_PDEs/4.04%3A_Sine_and_cosine_series",
     "phase2SourceTitle": "4.4: Sine and Cosine Series - Mathematics LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1268,7 +1394,7 @@ const vaultData = [
     "title": "Matrix rank",
     "answer": "A finite linear system Ax=b is consistent exactly when the coefficient and augmented matrices have the same rank.",
     "note": "A finite linear system Ax=b is consistent exactly when the coefficient and augmented matrices have the same rank.",
-    "trap": "A consistent system has a unique solution when this rank equals the number of unknowns.",
+    "trap": "First compare coefficient and augmented ranks for consistency. A consistent system is unique only when rank equals the number of unknowns.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1282,7 +1408,9 @@ const vaultData = [
       "https://www.cs.bsu.edu/homepages/kjones/kjones/MatrixTutorial2#page=37",
       "https://math.libretexts.org/Courses/Coastline_College/Math_C285%3A_Linear_Algebra_and_Diffrential_Equations_%28Tran%29/02%3A_Systems_of_Equations/2.05%3A_Rank_and_Homogeneous_Systems"
     ],
-    "phase2QualificationAudit": "Rouché–Capelli theorem and full-column-rank uniqueness."
+    "phase2QualificationAudit": "Rouché–Capelli theorem and full-column-rank uniqueness.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1291,7 +1419,7 @@ const vaultData = [
     "title": "Eigenvalues",
     "answer": "An eigenvector v is a nonzero vector satisfying Av=λv, with λ its eigenvalue.",
     "note": "An eigenvector v is a nonzero vector satisfying Av=λv, with λ its eigenvalue.",
-    "trap": "Zero may be an eigenvalue; the zero vector is never an eigenvector.",
+    "trap": "Zero is allowed as an eigenvalue, never as an eigenvector. Always check Av = λv with a nonzero vector.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1300,7 +1428,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://math.libretexts.org/Bookshelves/Linear_Algebra/Book%3A_Linear_Algebra_%28Schilling_Nachtergaele_and_Lankham%29/07%3A_Eigenvalues_and_Eigenvectors/7.02%3A_Eigenvalues",
     "phase2SourceTitle": "7.2: Eigenvalues - Mathematics LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1309,7 +1439,7 @@ const vaultData = [
     "title": "Independent events",
     "answer": "Joint probability equals product of probabilities.",
     "note": "Joint probability equals product of probabilities.",
-    "trap": "Not the same as mutually exclusive.",
+    "trap": "Independent means the joint probability equals the product; mutually exclusive means the joint probability is zero. They are not interchangeable.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1318,7 +1448,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
     "phase2SourceTitle": "3.3 Two Basic Rules of Probability - Introductory Statistics 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1327,7 +1459,7 @@ const vaultData = [
     "title": "Conditional probability",
     "answer": "Probability of A given B equals P(A∩B)/P(B).",
     "note": "Probability of A given B equals P(A∩B)/P(B).",
-    "trap": "Requires P(B)>0.",
+    "trap": "The conditioning event B is in the denominator; P(B) must be positive. P(A|B) is not generally P(B|A).",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1336,7 +1468,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/introductory-statistics-2e/pages/3-3-two-basic-rules-of-probability",
     "phase2SourceTitle": "3.3 Two Basic Rules of Probability - Introductory Statistics 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1345,7 +1479,7 @@ const vaultData = [
     "title": "Standard deviation",
     "answer": "Measures dispersion about the mean.",
     "note": "Measures dispersion about the mean.",
-    "trap": "Variance has squared units.",
+    "trap": "Standard deviation has the original data units; variance has squared units. Take the square root of variance, not of the mean.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1354,7 +1488,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
     "phase2SourceTitle": "2.7 Measures of the Spread of the Data - Introductory Statistics 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1363,7 +1499,7 @@ const vaultData = [
     "title": "Central limit theorem",
     "answer": "For independent identically distributed observations with finite positive variance, the standardized sample mean approaches a standard normal distribution as sample size increases.",
     "note": "For independent identically distributed observations with finite positive variance, the standardized sample mean approaches a standard normal distribution as sample size increases.",
-    "trap": "There is no universal sample-size cutoff.",
+    "trap": "The sample mean's standardized distribution approaches normality under the stated conditions, not necessarily the original observations. No universal n cutoff.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1377,7 +1513,9 @@ const vaultData = [
       "https://dept.stat.lsa.umich.edu/~jasoneg/Stat406/lab6.pdf#page=1",
       "https://assets.openstax.org/oscms-prodcms/media/documents/IntroductoryStatistics-OP_i6tAI7e.pdf#page=409"
     ],
-    "phase2QualificationAudit": "IID finite-variance theorem and distribution-dependent sample-size note."
+    "phase2QualificationAudit": "IID finite-variance theorem and distribution-dependent sample-size note.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1386,7 +1524,7 @@ const vaultData = [
     "title": "Geometric series",
     "answer": "A geometric series with nonzero first term converges precisely when the magnitude of its common ratio is less than one.",
     "note": "A geometric series with nonzero first term converges precisely when the magnitude of its common ratio is less than one.",
-    "trap": "A zero first term gives the identically zero series; do not apply a finite-sum rule as an infinite sum.",
+    "trap": "For a nonzero first term, an infinite geometric series requires |r| < 1. A finite sum does not need that convergence condition.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1395,7 +1533,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/calculus-volume-2/pages/5-2-infinite-series",
     "phase2SourceTitle": "5.2 Infinite Series - Calculus Volume 2 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1404,7 +1544,7 @@ const vaultData = [
     "title": "Newton method",
     "answer": "Newton's method estimates a root by repeatedly using the tangent-line intercept, x_next = x − f(x)/f′(x).",
     "note": "Newton's method estimates a root by repeatedly using the tangent-line intercept, x_next = x − f(x)/f′(x).",
-    "trap": "The derivative must be nonzero at each step; convergence is not guaranteed.",
+    "trap": "Use the derivative at the current iterate and a valid starting value; a zero derivative blocks the Newton step, and convergence is not guaranteed.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1413,7 +1553,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/calculus-volume-1/pages/4-9-newtons-method",
     "phase2SourceTitle": "4.9 Newton’s Method - Calculus Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1422,7 +1564,7 @@ const vaultData = [
     "title": "RA 7920",
     "answer": "New Electrical Engineering Law of the Philippines.",
     "note": "New Electrical Engineering Law of the Philippines.",
-    "trap": "RA 7920, Section 1. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "trap": "Match the law number to its title: RA 7920 is the New Electrical Engineering Law. See Section 1 in the reference.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1431,7 +1573,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1440,7 +1584,7 @@ const vaultData = [
     "title": "Signing and sealing",
     "answer": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
     "note": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
-    "trap": "See Sections 31(a), 33–34 for scope and conditions. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "trap": "Distinguish sealing authority from preparation and supervision requirements; read Sections 31(a), 33–34 together.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1449,7 +1593,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1458,7 +1604,7 @@ const vaultData = [
     "title": "Grounding versus bonding",
     "answer": "Grounding connects a system or conductor to earth or an equivalent grounding reference; bonding joins conductive parts to establish electrical continuity.",
     "note": "Grounding connects a system or conductor to earth or an equivalent grounding reference; bonding joins conductive parts to establish electrical continuity.",
-    "trap": "The earth alone is not a reliable fault-current return path; exact installation requirements remain subject to PEC.",
+    "trap": "Distinguish earth reference from conductive continuity; earth alone is not a reliable fault-current return path. Exact PEC requirements remain pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -1467,7 +1613,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://www.osha.gov/etools/construction/electrical-incidents/grounding",
     "phase2SourceTitle": "eTool : Construction - Electrical Incidents - Grounding | Occupational Safety and Health Administration",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1476,7 +1624,7 @@ const vaultData = [
     "title": "Overcurrent protection",
     "answer": "Protects conductors and equipment against excessive current.",
     "note": "Protects conductors and equipment against excessive current.",
-    "trap": "Sizing depends on applicable PEC provisions and exceptions.",
+    "trap": "Do not equate protection rating with conductor ampacity without checking the applicable provisions and exceptions. PEC-specific verification pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -1485,7 +1633,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://www.osha.gov/sites/default/files/2020-11/Train-the-Trainer_Electrical_binder-English.pdf#page=42",
     "phase2SourceTitle": "Electrical Hazards for Non-Electricians",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1494,7 +1644,7 @@ const vaultData = [
     "title": "Ampacity",
     "answer": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.",
     "note": "Maximum current a conductor can carry under specified conditions without exceeding temperature rating.",
-    "trap": "Ambient temperature and grouping affect allowable current.",
+    "trap": "Ampacity is conditional, not a fixed current for every installation. Temperature and grouping can alter it; exact PEC tables pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -1503,7 +1653,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://www.osha.gov/sites/default/files/enforcement/directives/CPL_2-1_38.pdf#page=21",
     "phase2SourceTitle": ".",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1512,7 +1664,7 @@ const vaultData = [
     "title": "Ground-fault protection",
     "answer": "Ground-fault protection responds to unintended current paths involving ground or grounded parts.",
     "note": "Ground-fault protection responds to unintended current paths involving ground or grounded parts.",
-    "trap": "Personnel and equipment protection have distinct purposes and requirements; verify applicable PEC.",
+    "trap": "Distinguish personnel protection from equipment protection. Do not assume identical requirements; applicable PEC verification pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -1521,7 +1673,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://www.osha.gov/etools/construction/electrical-incidents/ground-fault-circuit-interrupters",
     "phase2SourceTitle": "eTool : Construction - Electrical Incidents - Ground-Fault Circuit Interrupters (GFCI) | Occupational Safety and Health Administration",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1530,7 +1684,7 @@ const vaultData = [
     "title": "Isolation",
     "answer": "Electrical isolation alone does not establish that equipment is safe to touch. De-energization must be confirmed under an applicable qualified-person safety procedure.",
     "note": "Electrical isolation alone does not establish that equipment is safe to touch. De-energization must be confirmed under an applicable qualified-person safety procedure.",
-    "trap": "An open switch is not proof of absence of voltage. This is a general safety concept, not PEC compliance guidance.",
+    "trap": "An open switch is not proof of absence of voltage. General safety concept only; qualified-person procedures and applicable requirements govern.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1544,7 +1698,9 @@ const vaultData = [
       "https://www.osha.gov/sites/default/files/enforcement/directives/CPL_02-00-147.pdf#page=102",
       "https://www.osha.gov/sites/default/files/2018-12/fy2007_SH-16625-07_elecglossary.pdf#page=2"
     ],
-    "phase2QualificationAudit": "General safety confirmation using US OSHA source only; not Philippine code approval."
+    "phase2QualificationAudit": "General safety confirmation using US OSHA source only; not Philippine code approval.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1553,7 +1709,7 @@ const vaultData = [
     "title": "Newton’s second law",
     "answer": "Net force equals mass times acceleration in an inertial frame for constant mass.",
     "note": "Net force equals mass times acceleration in an inertial frame for constant mass.",
-    "trap": "Use net force, not a single applied force.",
+    "trap": "Use the vector sum of all forces, not the largest individual force. For constant mass in an inertial frame, that net force determines acceleration.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1562,7 +1718,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law",
     "phase2SourceTitle": "5.3 Newton's Second Law - University Physics Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1571,7 +1729,7 @@ const vaultData = [
     "title": "Static equilibrium",
     "answer": "For rigid-body static equilibrium, the body is at rest and the resultant force and moment are zero.",
     "note": "For rigid-body static equilibrium, the body is at rest and the resultant force and moment are zero.",
-    "trap": "Zero net force alone does not rule out rotation.",
+    "trap": "Check both force and moment balance. Zero resultant force alone does not exclude a turning effect.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1580,7 +1738,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/12-summary",
     "phase2SourceTitle": "Ch. 12 Summary - University Physics Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1589,7 +1749,7 @@ const vaultData = [
     "title": "Work and energy",
     "answer": "The net work on a particle equals its change in kinetic energy.",
     "note": "The net work on a particle equals its change in kinetic energy.",
-    "trap": "Work can be negative and is scalar; account for the system boundary for extended bodies.",
+    "trap": "Use net work for a particle's kinetic-energy change; work may be negative. For an extended system, be clear about its boundary.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1598,7 +1758,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/7-summary",
     "phase2SourceTitle": "OpenStax University Physics Vol. 1 Ch. 7 Summary",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1607,7 +1769,7 @@ const vaultData = [
     "title": "Momentum",
     "answer": "Total momentum is conserved when net external impulse on the system is zero.",
     "note": "Total momentum is conserved when net external impulse on the system is zero.",
-    "trap": "Kinetic energy is not conserved in every collision.",
+    "trap": "Momentum conservation requires zero net external impulse. Kinetic energy need not be conserved in a collision.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1616,7 +1778,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/9-summary",
     "phase2SourceTitle": "OpenStax University Physics Vol. 1 Ch. 9 Summary",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1625,7 +1789,7 @@ const vaultData = [
     "title": "First law",
     "answer": "Energy is conserved.",
     "note": "Energy is conserved.",
-    "trap": "Heat and work are transfers, not stored properties.",
+    "trap": "Energy is conserved; heat and work are energy transfers, not quantities stored in a system. Keep the sign convention consistent.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1634,7 +1798,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://assets.openstax.org/oscms-prodcms/media/documents/University_Physics_Volume_2_-_WEB.pdf#page=138",
     "phase2SourceTitle": "University Physics",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1643,7 +1809,7 @@ const vaultData = [
     "title": "Second law",
     "answer": "Entropy of an isolated system cannot decrease.",
     "note": "Entropy of an isolated system cannot decrease.",
-    "trap": "Local entropy may decrease with transfer.",
+    "trap": "Apply the no-decrease statement to an isolated system; local entropy can decrease by transfer.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1656,7 +1822,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://openstax.org/books/college-physics-ap-courses-2e/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated"
     ],
-    "phase2QualificationAudit": "Isolated-system entropy law and local decrease with energy transfer."
+    "phase2QualificationAudit": "Isolated-system entropy law and local decrease with energy transfer.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1665,7 +1833,7 @@ const vaultData = [
     "title": "Carnot efficiency",
     "answer": "The reversible Carnot efficiency is the upper bound for a heat engine operating between two fixed thermal reservoirs.",
     "note": "The reversible Carnot efficiency is the upper bound for a heat engine operating between two fixed thermal reservoirs.",
-    "trap": "Temperatures must be absolute; the bound does not describe actual engine efficiency.",
+    "trap": "Use absolute reservoir temperatures, not Celsius values. Carnot efficiency is an upper bound, not the actual engine efficiency.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1674,7 +1842,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/college-physics-ap-courses-2e/pages/15-4-carnots-perfect-heat-engine-the-second-law-of-thermodynamics-restated",
     "phase2SourceTitle": "15.4 Carnot’s Perfect Heat Engine: The Second Law of Thermodynamics Restated - College Physics for AP® Courses 2e | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1683,7 +1853,7 @@ const vaultData = [
     "title": "Isothermal versus adiabatic",
     "answer": "Isothermal means constant temperature; adiabatic means no heat transfer.",
     "note": "Isothermal means constant temperature; adiabatic means no heat transfer.",
-    "trap": "Neither implies the other generally.",
+    "trap": "Isothermal fixes temperature; adiabatic prohibits heat transfer. One does not generally guarantee the other.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1692,7 +1862,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://assets.openstax.org/oscms-prodcms/media/documents/University_Physics_Volume_2_-_WEB.pdf#page=138",
     "phase2SourceTitle": "University Physics",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1701,7 +1873,7 @@ const vaultData = [
     "title": "Continuity",
     "answer": "In steady flow without accumulation, total mass inflow equals total mass outflow.",
     "note": "In steady flow without accumulation, total mass inflow equals total mass outflow.",
-    "trap": "Volume flow is conserved along a single flow path when density is constant.",
+    "trap": "Conserve mass flow. Volume flow is conserved along a single steady path only when density stays constant.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1714,7 +1886,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://openstax.org/books/university-physics-volume-1/pages/14-summary"
     ],
-    "phase2QualificationAudit": "Conservation of mass; constant-density single-stream volume-flow relation."
+    "phase2QualificationAudit": "Conservation of mass; constant-density single-stream volume-flow relation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1723,7 +1897,7 @@ const vaultData = [
     "title": "Bernoulli principle",
     "answer": "Relates pressure, velocity and elevation along a streamline.",
     "note": "Relates pressure, velocity and elevation along a streamline.",
-    "trap": "Basic form assumes steady incompressible inviscid flow without added work.",
+    "trap": "Check steady, incompressible, inviscid flow along a streamline with no added work before using the basic Bernoulli form.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1732,7 +1906,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/university-physics-volume-1/pages/14-6-bernoullis-equation",
     "phase2SourceTitle": "14.6 Bernoulli’s Equation - University Physics Volume 1 | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1741,7 +1917,7 @@ const vaultData = [
     "title": "Present worth",
     "answer": "Discounts future cash flows to a common present date.",
     "note": "Discounts future cash flows to a common present date.",
-    "trap": "Use consistent interest period.",
+    "trap": "Match the interest rate period to the cash-flow period and discount to the same reference date.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1750,7 +1926,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/principles-finance/pages/7-4-applications-of-tvm-in-finance",
     "phase2SourceTitle": "7.4 Applications of TVM in Finance - Principles of Finance | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1759,7 +1937,7 @@ const vaultData = [
     "title": "Sunk cost",
     "answer": "Past unrecoverable expenditure.",
     "note": "Past unrecoverable expenditure.",
-    "trap": "Exclude from incremental future decisions.",
+    "trap": "Past unrecoverable costs are sunk; focus incremental comparisons on future costs and benefits that differ.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1768,7 +1946,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/principles-managerial-accounting/pages/10-1-identify-relevant-information-for-decision-making",
     "phase2SourceTitle": "10.1 Identify Relevant Information for Decision-Making - Principles of Accounting, Volume 2: Managerial Accounting | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1777,7 +1957,7 @@ const vaultData = [
     "title": "Depreciation",
     "answer": "Depreciation allocates the depreciable cost of an asset over its useful life according to the selected method.",
     "note": "Depreciation allocates the depreciable cost of an asset over its useful life according to the selected method.",
-    "trap": "Depreciable cost normally accounts for residual value; book value is not market value.",
+    "trap": "Depreciable cost normally excludes residual value. Calculated book value is not necessarily market value.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1786,7 +1966,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://assets.openstax.org/oscms-prodcms/media/documents/PrinciplesofFinance-WEB.pdf?7Cck1=GBpf3p0JzoT#page=129",
     "phase2SourceTitle": "Principles of Finance",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1795,7 +1977,7 @@ const vaultData = [
     "title": "Break-even",
     "answer": "Total revenue equals total cost.",
     "note": "Total revenue equals total cost.",
-    "trap": "Assumes stated cost and revenue model.",
+    "trap": "Break-even equates total revenue and total cost under the stated model; do not confuse it with maximum profit.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1804,7 +1986,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/principles-managerial-accounting/pages/3-3-perform-break-even-sensitivity-analysis-for-a-single-product-under-changing-business-situations",
     "phase2SourceTitle": "3.3 Perform Break-Even Sensitivity Analysis for a Single Product Under Changing Business Situations - Principles of Accounting, Volume 2: Managerial Accounting | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1813,7 +1997,7 @@ const vaultData = [
     "title": "Ductility",
     "answer": "Ductility describes how much plastic deformation a material can sustain before fracture, commonly assessed in tension.",
     "note": "Ductility describes how much plastic deformation a material can sustain before fracture, commonly assessed in tension.",
-    "trap": "Hardness measures resistance to localized indentation; it is not ductility.",
+    "trap": "Ductility is plastic deformation before fracture; hardness is resistance to localized indentation. They measure different properties.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1826,7 +2010,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Aerospace_Engineering/Fundamentals_of_Aerospace_Engineering_%28Arnedo%29/04%3A_Aircraft_structures/4.02%3A_Materials/4.2.01%3A_Properties"
     ],
-    "phase2QualificationAudit": "Plastic deformation before tensile fracture; distinguished from indentation."
+    "phase2QualificationAudit": "Plastic deformation before tensile fracture; distinguished from indentation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1835,7 +2021,7 @@ const vaultData = [
     "title": "Fatigue",
     "answer": "Damage from repeated cyclic loading.",
     "note": "Damage from repeated cyclic loading.",
-    "trap": "Can occur below static yield strength.",
+    "trap": "Fatigue depends on repeated loading and can occur below static yield strength; do not rely on a static strength comparison alone.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1844,7 +2030,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Mechanics_of_Materials_%28Roylance%29/06%3A_Yield_and_Fracture/6.05%3A_Fatigue",
     "phase2SourceTitle": "6.5: Fatigue - Engineering LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1853,7 +2041,7 @@ const vaultData = [
     "title": "Oxidation and reduction",
     "answer": "Oxidation loses electrons; reduction gains electrons.",
     "note": "Oxidation loses electrons; reduction gains electrons.",
-    "trap": "Both occur together in redox reactions.",
+    "trap": "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons. Both occur together in a redox reaction.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1862,7 +2050,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://openstax.org/books/chemistry-atoms-first/pages/16-summary",
     "phase2SourceTitle": "Ch. 16 Summary - Chemistry: Atoms First | OpenStax",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -1871,7 +2061,7 @@ const vaultData = [
     "title": "Diode bias",
     "answer": "A typical junction diode conducts strongly under sufficient forward bias and has small reverse leakage before breakdown.",
     "note": "A typical junction diode conducts strongly under sufficient forward bias and has small reverse leakage before breakdown.",
-    "trap": "Forward drop is not a universal constant; controlled breakdown is permitted only for suitable rated devices.",
+    "trap": "Forward drop is not universal; distinguish forward conduction, reverse leakage and controlled breakdown in a suitable rated device.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -1884,7 +2074,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Laboratory_Manual_-_Semiconductor_Devices_-_Theory_and_Application_%28Fiore%29/03%3A_Diode_Curves/3.1%3A_Theory_Overview"
     ],
-    "phase2QualificationAudit": "Reverse breakdown and material-dependent forward characteristic."
+    "phase2QualificationAudit": "Reverse breakdown and material-dependent forward characteristic.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "FORMULA",
@@ -4239,7 +4431,7 @@ const vaultData = [
     "title": "Lighting design methods",
     "answer": "The point method estimates illuminance at individual locations. Lumen-based methods estimate average illuminance using utilization and light-loss allowances.",
     "note": "The point method estimates illuminance at individual locations. Lumen-based methods estimate average illuminance using utilization and light-loss allowances.",
-    "trap": "An average does not determine local uniformity.",
+    "trap": "Point method answers illuminance at a location; lumen method estimates average illuminance. Average alone cannot establish uniformity.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4253,7 +4445,9 @@ const vaultData = [
       "https://ies.org/definitions/point-method/",
       "https://ies.org/definitions/light-loss-factor-llf/"
     ],
-    "phase2QualificationAudit": "IES point and lumen methods and loss factors; average cannot establish distribution."
+    "phase2QualificationAudit": "IES point and lumen methods and loss factors; average cannot establish distribution.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4262,7 +4456,7 @@ const vaultData = [
     "title": "General and task lighting",
     "answer": "General lighting illuminates a wider area; task lighting illuminates a specific visual task; supplementary lighting adds to existing lighting.",
     "note": "General lighting illuminates a wider area; task lighting illuminates a specific visual task; supplementary lighting adds to existing lighting.",
-    "trap": "The required level and distribution depend on the intended task.",
+    "trap": "General lighting serves the area; task lighting serves the work; supplementary adds to existing light. Select by purpose, not just lamp type.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4277,7 +4471,9 @@ const vaultData = [
       "https://ies.org/definitions/supplementary-lighting/",
       "https://ies.org/definitions/general-lighting/"
     ],
-    "phase2QualificationAudit": "IES terminology for three types of lighting; unrelated spacing claim removed."
+    "phase2QualificationAudit": "IES terminology for three types of lighting; unrelated spacing claim removed.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4286,7 +4482,7 @@ const vaultData = [
     "title": "Fluorescent and incandescent lamps",
     "answer": "Conventional fluorescent lamps typically produce more light per watt than incandescent lamps. A fluorescent ballast regulates lamp current; incandescent light is generated by a heated filament.",
     "note": "Conventional fluorescent lamps typically produce more light per watt than incandescent lamps. A fluorescent ballast regulates lamp current; incandescent light is generated by a heated filament.",
-    "trap": "Compare complete lamp-system efficacy and actual ratings.",
+    "trap": "Compare complete lamp-system efficacy and ratings, not wattage alone. Fluorescent ballast and incandescent filament serve different functions.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4299,7 +4495,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://www.energy.gov/sites/prod/files/2020/04/f74/omguide_complete_w-eo-disclaimer.pdf#page=262"
     ],
-    "phase2QualificationAudit": "DOE efficacy table and fluorescent ballast context."
+    "phase2QualificationAudit": "DOE efficacy table and fluorescent ballast context.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4308,7 +4506,7 @@ const vaultData = [
     "title": "Grounding and bonding distinctions",
     "answer": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
     "note": "Grounding electrode conductor connects the system to the electrode system; equipment grounding conductor provides a fault-current path; bonding jumper establishes continuity.",
-    "trap": "Sizing bases differ; verify applicable PEC edition and tables. Not a substitute for code-compliant design.",
+    "trap": "Identify electrode conductor, equipment grounding conductor and bonding jumper by function, not one common sizing rule. Exact PEC tables pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -4317,7 +4515,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://www.osha.gov/sites/default/files/publications/SHIB011609.pdf#page=6",
     "phase2SourceTitle": "Cable Tray SHIB.FINAL.pmd",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4326,7 +4526,7 @@ const vaultData = [
     "title": "Load calculation conventions",
     "answer": "Use load densities and demand factors supplied in the problem or confirmed in the applicable electrical code.",
     "note": "Use load densities and demand factors supplied in the problem or confirmed in the applicable electrical code.",
-    "trap": "Do not memorize unverified load densities as PEC requirements.",
+    "trap": "Use stated or officially confirmed demand factors and load densities; do not memorize an illustrative value as a PEC requirement. Code check pending.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "code-scope-pending",
@@ -4335,7 +4535,9 @@ const vaultData = [
     "phase2SourceCheck": "general-source-code-pending",
     "phase2SourceUrl": "https://prc.gov.ph/sites/default/files/Board%20of%20Electrical%20Engineering%20-%20Syllabi_0.pdf#page=2",
     "phase2SourceTitle": "Microsoft Word - Board of Electrical Engineering-SB",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4344,7 +4546,7 @@ const vaultData = [
     "title": "Transmission line model selection",
     "answer": "The short-line model neglects shunt admittance, the medium-line model represents it with lumped elements, and the long-line model uses distributed parameters.",
     "note": "The short-line model neglects shunt admittance, the medium-line model represents it with lumped elements, and the long-line model uses distributed parameters.",
-    "trap": "Approximate length bands such as 80 km and 240–250 km vary with the model, voltage and required accuracy.",
+    "trap": "Choose the model by treatment of shunt admittance: neglected, lumped, or distributed. Approximate length bands are not universal boundaries.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4357,7 +4559,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.01%3A_Transmission_Lines"
     ],
-    "phase2QualificationAudit": "UTK short/medium/long approximations and model-dependent thresholds."
+    "phase2QualificationAudit": "UTK short/medium/long approximations and model-dependent thresholds.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4366,7 +4570,7 @@ const vaultData = [
     "title": "Bundled conductors",
     "answer": "Bundled conductors generally increase equivalent conductor radius, reducing inductive reactance and surface electric gradient.",
     "note": "Bundled conductors generally increase equivalent conductor radius, reducing inductive reactance and surface electric gradient.",
-    "trap": "Use the bundle's appropriate equivalent radius: inductance uses subconductor GMR, capacitance uses physical subconductor radius combined with spacing.",
+    "trap": "Inductance uses the bundle equivalent based on subconductor GMR; capacitance uses the physical radius with spacing. Do not substitute one for the other.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4379,7 +4583,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://web.ecs.baylor.edu/faculty/lee/ELC4340/Lecture%20note/Chapter4_GSO5.pdf#page=34"
     ],
-    "phase2QualificationAudit": "Baylor bundle inductance and capacitance formulas distinguish effective radii."
+    "phase2QualificationAudit": "Baylor bundle inductance and capacitance formulas distinguish effective radii.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4388,7 +4594,7 @@ const vaultData = [
     "title": "Surge termination",
     "answer": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
     "note": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
-    "trap": "Current reflection has opposite sign under incident-current reference.",
+    "trap": "Open: positive voltage reflection; short: negative; matched: none. Current reflection sign is opposite under the incident-current reference.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4397,7 +4603,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/02%3A_AC_power_flow_in_linear_networks/2.01%3A_Transmission_Lines",
     "phase2SourceTitle": "2.1: Transmission Lines - Engineering LibreTexts",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4406,7 +4614,7 @@ const vaultData = [
     "title": "Distribution arrangements",
     "answer": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
     "note": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
-    "trap": "Actual reliability depends on protection and topology.",
+    "trap": "Compare available supply paths and switching flexibility, not just topology names; actual reliability depends on protection and arrangement.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4415,7 +4623,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://www.energy.gov/sites/default/files/2017/01/f34/Electricity%20Distribution%20System%20Baseline%20Report.pdf#page=50",
     "phase2SourceTitle": "Electricity Distribution System Baseline Report",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4424,7 +4634,7 @@ const vaultData = [
     "title": "Plant dispatch and reserves",
     "answer": "Base-load, peaking and regulating resources address different demand and balancing needs. In the conventional spinning-reserve concept, synchronized available capacity can increase output.",
     "note": "Base-load, peaking and regulating resources address different demand and balancing needs. In the conventional spinning-reserve concept, synchronized available capacity can increase output.",
-    "trap": "The exact reserve product, qualification and response obligations depend on applicable grid and market rules.",
+    "trap": "Distinguish base-load, peak and regulating needs from synchronized available reserve. Exact reserve qualifications are governed by applicable rules.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4438,7 +4648,9 @@ const vaultData = [
       "https://www.iea.org/files/299ae982-eead-46e2-b40b-f4fb4bbdaae3/EnergyTransitionReviewforEnhancingCo-operation_ThePhilippinespowersector.pdf#page=56",
       "https://www.energy.gov/sites/prod/files/2013/08/f2/ElecStorageHndbk2013.pdf#page=193"
     ],
-    "phase2QualificationAudit": "Philippine grid reference and reserve taxonomy; exact product rules not asserted."
+    "phase2QualificationAudit": "Philippine grid reference and reserve taxonomy; exact product rules not asserted.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4447,7 +4659,7 @@ const vaultData = [
     "title": "Generation and turbine types",
     "answer": "Pelton is generally an impulse turbine for high head; Francis is a reaction turbine often used at intermediate head; Kaplan is a reaction turbine often selected for lower head and high flow.",
     "note": "Pelton is generally an impulse turbine for high head; Francis is a reaction turbine often used at intermediate head; Kaplan is a reaction turbine often selected for lower head and high flow.",
-    "trap": "Actual turbine selection depends on available head, flow and other site conditions.",
+    "trap": "Recall the typical choices: Pelton high head, Francis intermediate, Kaplan lower head/high flow. Actual selection depends on site conditions.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4461,7 +4673,9 @@ const vaultData = [
       "https://www.energy.gov/sites/prod/files/2016/07/f33/Hydropower%20Vision_Ch-2_07-25-2016.pdf#page=92",
       "https://www.energy.gov/cmei/water/types-hydropower-turbines"
     ],
-    "phase2QualificationAudit": "DOE turbine classification and head/flow selection; unrelated PV statement removed."
+    "phase2QualificationAudit": "DOE turbine classification and head/flow selection; unrelated PV statement removed.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4470,7 +4684,7 @@ const vaultData = [
     "title": "Rankine and Carnot cycles",
     "answer": "Rankine thermal efficiency is net cycle work divided by heat input. Carnot efficiency sets the reversible upper bound for two fixed reservoir temperatures.",
     "note": "Rankine thermal efficiency is net cycle work divided by heat input. Carnot efficiency sets the reversible upper bound for two fixed reservoir temperatures.",
-    "trap": "Do not substitute the Carnot limit for a real steam plant's efficiency.",
+    "trap": "Rankine uses net work/heat input; Carnot is a reversible two-reservoir upper bound. Do not treat Carnot as actual steam-cycle efficiency.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4483,7 +4697,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://eng.libretexts.org/Bookshelves/Mechanical_Engineering/Introduction_to_Engineering_Thermodynamics_%28Yan%29/06%3A_Entropy_and_the_Second_Law_of_Thermodynamics/6.05%3A_Carnot_cycles"
     ],
-    "phase2QualificationAudit": "Rankine net-work/heat-input and reversible Carnot limit."
+    "phase2QualificationAudit": "Rankine net-work/heat-input and reversible Carnot limit.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4492,7 +4708,7 @@ const vaultData = [
     "title": "Kelvin economic conductor principle",
     "answer": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
     "note": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
-    "trap": "Check thermal, voltage and mechanical constraints separately.",
+    "trap": "Kelvin's optimum balances the two area-dependent annual costs in its simple model; it does not override thermal, voltage or mechanical constraints.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4501,7 +4717,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://sripc.edu.in/data/uploads/eee/Notes/5%20Sem/5%20GTS.pdf#page=47",
     "phase2SourceTitle": "Microsoft Word - FINAL GTS _1_",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4510,7 +4728,7 @@ const vaultData = [
     "title": "Bus configurations",
     "answer": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
     "note": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
-    "trap": "No arrangement is universally best.",
+    "trap": "Compare bus arrangements by equipment cost and outage flexibility; a more complex arrangement is not universally best.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4524,7 +4742,9 @@ const vaultData = [
       "https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM_1110-2-3006.pdf#page=38",
       "https://www.publications.usace.army.mil/Portals/76/Publications/EngineerManuals/EM%201110-2-3006_2024Apr22.pdf#page=45"
     ],
-    "phase2QualificationAudit": "USACE engineering manual bus topology tradeoffs; not Philippine installation approval."
+    "phase2QualificationAudit": "USACE engineering manual bus topology tradeoffs; not Philippine installation approval.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4533,7 +4753,7 @@ const vaultData = [
     "title": "Switchgear and instrument transformers",
     "answer": "Circuit breakers are designed to interrupt specified load and fault currents; disconnectors provide isolation; CTs and VTs provide scaled signals for measurement and protection.",
     "note": "Circuit breakers are designed to interrupt specified load and fault currents; disconnectors provide isolation; CTs and VTs provide scaled signals for measurement and protection.",
-    "trap": "A conventional disconnector is not a fault-current interrupter. This is study terminology, not equipment selection or switching guidance.",
+    "trap": "Breaker interrupts specified current; disconnector isolates; CT/VT provide scaled signals. Do not confuse the functions; study terminology only.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4547,7 +4767,9 @@ const vaultData = [
       "https://www.hitachienergy.com/products-and-solutions/high-voltage-switchgear-and-breakers/air-insulated-switchgear/disconnecting-circuit-breaker-dcb-72-5-550-kv",
       "https://www.hitachienergy.com/content/dam/documents/external/application_guide_iga_1hc0151157_ad_en.pdf#page=10"
     ],
-    "phase2QualificationAudit": "Manufacturer instrument transformers and interrupt/isolate distinction; educational only."
+    "phase2QualificationAudit": "Manufacturer instrument transformers and interrupt/isolate distinction; educational only.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4556,7 +4778,7 @@ const vaultData = [
     "title": "Source models and superposition",
     "answer": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
     "note": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
-    "trap": "Keep dependent sources active; do not superpose power directly.",
+    "trap": "Superpose voltages or currents in linear circuits, not power. Keep dependent sources active; ideal voltage/current sources have zero/infinite internal resistance.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4570,7 +4792,9 @@ const vaultData = [
       "https://courses.egr.uh.edu/ECE/ECE2202/Trombetta%20Lecture%20Notes/Notes.TheveninNortonReview.pdf#page=9",
       "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/04%3A_Analysis_Theorems_and_Techniques/4.03%3A_Superposition_Theorem"
     ],
-    "phase2QualificationAudit": "Linear superposition excludes power; dependent-source example; ideal model definitions."
+    "phase2QualificationAudit": "Linear superposition excludes power; dependent-source example; ideal model definitions.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4579,7 +4803,7 @@ const vaultData = [
     "title": "Transient continuity",
     "answer": "Without impulsive excitation, inductor current and capacitor voltage remain continuous at switching. A first-order exponential response completes 1−e⁻¹ of the total change in one time constant.",
     "note": "Without impulsive excitation, inductor current and capacitor voltage remain continuous at switching. A first-order exponential response completes 1−e⁻¹ of the total change in one time constant.",
-    "trap": "This is about the change from the initial value toward the final value, not always 63.2% of the final numerical value.",
+    "trap": "Inductor current and capacitor voltage remain continuous without impulses. One time constant is 63.2% of the total change, not necessarily of the final value.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4593,7 +4817,9 @@ const vaultData = [
       "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Introduction_to_Control_Systems_%28Iqbal%29/01%3A_Mathematical_Models_of_Physical_Systems/1.02%3A_First-Order_ODE_Models",
       "https://eng.libretexts.org/Workbench/Introduction_to_Circuit_Analysis/07%3A_1st_Order_RC_RL_Circuit/7.05%3A_Transient_Response_of_RL_Circuits"
     ],
-    "phase2QualificationAudit": "Constitutive continuity laws and 1−exp(−1) exponential response."
+    "phase2QualificationAudit": "Constitutive continuity laws and 1−exp(−1) exponential response.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4602,7 +4828,7 @@ const vaultData = [
     "title": "Harmonic sequences",
     "answer": "For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative and zero sequences; all multiples of three are triplen harmonics.",
     "note": "For balanced phase-shifted waveforms, harmonic orders modulo three determine positive, negative and zero sequences; all multiples of three are triplen harmonics.",
-    "trap": "When half-wave symmetry excludes even harmonics, triplen orders are 3, 9, 15, …; zero-sequence currents may add in a neutral.",
+    "trap": "Triplen means multiples of three; with half-wave symmetry the odd triplens remain. Balanced zero-sequence currents can add in a neutral.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4616,7 +4842,9 @@ const vaultData = [
       "https://info.ornl.gov/sites/publications/Files/Pub171346.pdf#page=41",
       "https://media.fluke.com/b0661e12-3084-45ae-a177-b10600664b88_original%20file.pdf#page=3"
     ],
-    "phase2QualificationAudit": "Harmonic phase shift modulo 3 and balanced triplen sequence; half-wave symmetry restricts to odd harmonics."
+    "phase2QualificationAudit": "Harmonic phase shift modulo 3 and balanced triplen sequence; half-wave symmetry restricts to odd harmonics.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4625,7 +4853,7 @@ const vaultData = [
     "title": "Blondel theorem",
     "answer": "For a closed n-wire system with one conductor as voltage reference, Blondel's theorem permits total power measurement with n−1 wattmeter elements.",
     "note": "For a closed n-wire system with one conductor as voltage reference, Blondel's theorem permits total power measurement with n−1 wattmeter elements.",
-    "trap": "The two-wattmeter sum applies to three-wire balanced or unbalanced loads; the standard power-factor angle formula requires balanced sinusoidal operation.",
+    "trap": "Total power from two wattmeters works for balanced or unbalanced three-wire loads; the usual PF-angle formula needs balanced sinusoidal operation.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4639,7 +4867,9 @@ const vaultData = [
       "https://www.philadelphia.edu.jo/academics/fobeidat/uploads/Electric%20Circuits%20II%20Course2/13%20Power%20Measurement.pdf#page=7",
       "https://tmi.yokogawa.com/library/resources/white-papers/electrical-motor-and-variable-speed-drive-testing/"
     ],
-    "phase2QualificationAudit": "Blondel conductor-reference condition and balanced PF derivation."
+    "phase2QualificationAudit": "Blondel conductor-reference condition and balanced PF derivation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4648,7 +4878,7 @@ const vaultData = [
     "title": "Double-cage rotor",
     "answer": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
     "note": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
-    "trap": "Actual characteristics depend on design.",
+    "trap": "Outer cage favors starting; inner cage favors running. Do not swap the roles; actual characteristics vary with design.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4657,7 +4887,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=827",
     "phase2SourceTitle": "Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4666,7 +4898,7 @@ const vaultData = [
     "title": "No-load and blocked-rotor tests",
     "answer": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
     "note": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
-    "trap": "Subtract stator copper loss when estimating rotational/core loss.",
+    "trap": "No-load input includes more than core loss; blocked-rotor input is mainly copper loss in the approximate model. Account for stator copper loss.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4675,7 +4907,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://academics.su.edu.krd/public/profiles/Hilmi.Ameen/teaching/teaching-502-46741-1704872242-5.pdf#page=1",
     "phase2SourceTitle": "Ac Machine I Lab/Exp.No.5                                                                                 Prepared by: Tavga Abdulla Ibrahim",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4684,7 +4918,7 @@ const vaultData = [
     "title": "Part-winding starting",
     "answer": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
     "note": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
-    "trap": "Not suitable for every dual-voltage motor.",
+    "trap": "Part-winding starting requires a suitable designated winding; do not assume any dual-voltage motor supports it.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4693,7 +4927,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=AEM&PDF=AE-102#page=51",
     "phase2SourceTitle": "1. Part Winding Start",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4702,7 +4938,7 @@ const vaultData = [
     "title": "Single-phase motor categories",
     "answer": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
     "note": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
-    "trap": "Starting torque and switch arrangements vary by design.",
+    "trap": "Compare the way each type creates starting asymmetry; do not assign identical starting torque or switching arrangements to every category.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4716,7 +4952,9 @@ const vaultData = [
       "https://ftp.idu.ac.id/wp-content/uploads/ebook/tdg/DESIGN%20SISTEM%20DAYA%20GERAK/Machine%20Elements%20in%20Mechanical%20Design.pdf#page=749",
       "https://sde.uoc.ac.in/sites/default/files/sde_videos/ELECTRICAL%20DRIVES%20AND%20CONTROL%20NOTES.pdf#page=50"
     ],
-    "phase2QualificationAudit": "Motor starting and switching categories and design variation."
+    "phase2QualificationAudit": "Motor starting and switching categories and design variation.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4725,7 +4963,7 @@ const vaultData = [
     "title": "Synchronous condenser",
     "answer": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
     "note": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
-    "trap": "It consumes real power to cover losses.",
+    "trap": "A synchronous condenser supplies reactive compensation while consuming real power for losses. It is not a source of useful mechanical power.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4740,7 +4978,9 @@ const vaultData = [
       "https://new.abb.com/motors-generators/synchronous-condensers/technical-data",
       "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/09%3A_Synchronous_machine_and_winding_models/9.09%3A_Normal_Operation"
     ],
-    "phase2QualificationAudit": "Manufacturer reactive power control and operating loss figures."
+    "phase2QualificationAudit": "Manufacturer reactive power control and operating loss figures.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4749,7 +4989,7 @@ const vaultData = [
     "title": "Alternator rotor construction",
     "answer": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
     "note": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
-    "trap": "Pole count and frequency determine synchronous speed.",
+    "trap": "Relate speed to frequency and pole count before choosing the typical rotor construction. Lower-speed salient and high-speed cylindrical are typical, not absolute.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4758,7 +4998,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://rngpit.ac.in/wp-content/uploads/2024/04/Electrical-Machine.pdf#page=18",
     "phase2SourceTitle": "4 Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4767,7 +5009,7 @@ const vaultData = [
     "title": "Long and short shunt compound connections",
     "answer": "A long-shunt compound field is connected across the armature-plus-series-field combination; a short-shunt field is across the armature only.",
     "note": "A long-shunt compound field is connected across the armature-plus-series-field combination; a short-shunt field is across the armature only.",
-    "trap": "Current relationships depend on the motor/generator configuration.",
+    "trap": "Long shunt spans armature plus series field; short shunt spans armature alone. Current relations depend on motor/generator configuration.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4781,7 +5023,9 @@ const vaultData = [
       "https://cdnx.uobabylon.edu.iq/lectures/EmVMf7YUO2xPGOvaIPA.pdf#page=14",
       "https://engineering.uodiyala.edu.iq/uploads/%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D9%82%D8%B3%D8%A7%D9%85/%D9%82%D8%B3%D9%85%20%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D9%83/%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A7%D8%AA/%D8%A7%D9%84%D9%85%D8%B1%D8%AD%D9%84%D8%A9%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9/02_ElectricalPowerAndMachines/ELECTRICAL%20MACHINES-3.pdf#page=6"
     ],
-    "phase2QualificationAudit": "Compound winding diagrams; branch equations depend on topology and mode."
+    "phase2QualificationAudit": "Compound winding diagrams; branch equations depend on topology and mode.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4790,7 +5034,7 @@ const vaultData = [
     "title": "Motor and generator power balance",
     "answer": "In the standard DC-machine model, converted electromagnetic power has magnitude E_a I_a, where E_a is internal generated or back EMF and I_a is armature current.",
     "note": "In the standard DC-machine model, converted electromagnetic power has magnitude E_a I_a, where E_a is internal generated or back EMF and I_a is armature current.",
-    "trap": "Motor and generator power-flow directions differ; converted power is not generally the shaft or terminal power because of losses.",
+    "trap": "EₐIₐ is converted electromagnetic power, not automatically shaft or terminal power. Follow the motor/generator power-flow direction and losses.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4803,7 +5047,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=411"
     ],
-    "phase2QualificationAudit": "Electromechanical power conversion relation independent of direction; losses separate."
+    "phase2QualificationAudit": "Electromechanical power conversion relation independent of direction; losses separate.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4812,7 +5058,7 @@ const vaultData = [
     "title": "Maximum efficiency assumptions",
     "answer": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
     "note": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
-    "trap": "Exact shunt current and brush losses can change the optimum.",
+    "trap": "Equality of variable copper and constant loss is a simplified maximum-efficiency condition; exact shunt current and brush losses can change the optimum.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4821,7 +5067,9 @@ const vaultData = [
     "phase2SourceCheck": "main-concept-corroborated",
     "phase2SourceUrl": "https://fenix.ciencias.ulisboa.pt/downloadFile/563087392380180/ElectricalMachinesbyS.K.Sahdev-1.pdf#page=411",
     "phase2SourceTitle": "Electrical Machines",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4830,7 +5078,7 @@ const vaultData = [
     "title": "Lenz law and magnetic polarity",
     "answer": "Lenz's law gives the induced EMF direction that opposes the change in linked magnetic flux.",
     "note": "Lenz's law gives the induced EMF direction that opposes the change in linked magnetic flux.",
-    "trap": "It is the change in flux, not necessarily the existing field, that is opposed. Coupled-coil terminal polarity is addressed separately under mutual inductance.",
+    "trap": "Lenz opposes the change in linked flux, not necessarily the existing field itself. Do not substitute it for the coupled-coil polarity convention.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4843,7 +5091,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law"
     ],
-    "phase2QualificationAudit": "Lenz law flux-change direction; dot convention removed to separate linked entry."
+    "phase2QualificationAudit": "Lenz law flux-change direction; dot convention removed to separate linked entry.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4852,7 +5102,7 @@ const vaultData = [
     "title": "Magnetic material and energy",
     "answer": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
     "note": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
-    "trap": "Saturation and hysteresis invalidate constant-permeability assumptions.",
+    "trap": "The constant-permeability reluctance and B²/(2μ) model is linear; saturation and hysteresis invalidate that simplification.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4866,7 +5116,9 @@ const vaultData = [
       "https://bitsavers.trailing-edge.com/pdf/santaClaraUniversity/IIST/Data_Storage_Tutorial_on_Magnetic_and_Optical_Recording_199203.pdf#page=83",
       "https://openstax.org/books/university-physics-volume-2/pages/14-3-energy-in-a-magnetic-field"
     ],
-    "phase2QualificationAudit": "CERN linear reluctance, B-H nonlinearity; previous magnetic energy source retained."
+    "phase2QualificationAudit": "CERN linear reluctance, B-H nonlinearity; previous magnetic energy source retained.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "THEORY",
@@ -4875,7 +5127,7 @@ const vaultData = [
     "title": "Field and potential distinctions",
     "answer": "Electric field is a vector and electrostatic potential is scalar. Magnetic flux is the surface integral of magnetic flux density B; in magnetostatics the circulation of H equals enclosed free current.",
     "note": "Electric field is a vector and electrostatic potential is scalar. Magnetic flux is the surface integral of magnetic flux density B; in magnetostatics the circulation of H equals enclosed free current.",
-    "trap": "A surface integral and a line integral are different operations.",
+    "trap": "Flux through a surface uses B; circulation along a closed path uses H in magnetostatics. Do not confuse the surface and line integrals.",
     "formula": "",
     "calc": "",
     "phase2TheoryReview": "study-reviewed",
@@ -4888,7 +5140,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://openstax.org/books/physics/pages/18-4-electric-potential"
     ],
-    "phase2QualificationAudit": "Electric potential/field reference retained; added Ampère relation for magnetostatics."
+    "phase2QualificationAudit": "Electric potential/field reference retained; added Ampère relation for magnetostatics.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -4897,7 +5151,7 @@ const vaultData = [
     "title": "RA 7832 — Anti-electricity pilferage",
     "answer": "Penalizes electricity pilferage and theft of electric transmission lines or materials.",
     "note": "Source: Philippine statute, https://issuances-library.senate.gov.ph/legislative%2Bissuances/Republic%20Act%20No.%207832; title and stated purpose checked 2026-12-10.",
-    "trap": "Distinguish theft (RA 7832) from obstruction (RA 11361).",
+    "trap": "Remember pilferage/theft versus obstruction: RA 7832 addresses the former; RA 11361 the latter.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -4907,7 +5161,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1994/ra_7832_1994.html",
     "phase2SourceTitle": "R.A. 7832",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -4916,7 +5172,7 @@ const vaultData = [
     "title": "RA 10968 — Philippine Qualifications Framework Act",
     "answer": "Institutionalizes the Philippine Qualifications Framework and establishes its National Coordinating Council.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Qualifications and learning outcomes, not energy conservation.",
+    "trap": "PQF concerns qualifications and learning outcomes. Do not confuse it with an energy conservation statute.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -4926,7 +5182,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2018/pdf/ra_10968_2018.pdf#page=1",
     "phase2SourceTitle": "H. No. 6572",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -4935,7 +5193,7 @@ const vaultData = [
     "title": "RA 11285 — Energy Efficiency and Conservation Act",
     "answer": "RA 11285 establishes the national energy-efficiency and conservation framework, including incentives for qualifying projects.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2019/ra_11285_2019.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Do not confuse it with RA 9513, the Renewable Energy Act.",
+    "trap": "Distinguish energy efficiency and conservation (RA 11285) from renewable energy (RA 9513).",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -4949,7 +5207,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://lawphil.net/statutes/repacts/ra2019/pdf/ra_11285_2019.pdf#page=4"
     ],
-    "phase2QualificationAudit": "Law text confirms statutory scope; incentive eligibility not generalized."
+    "phase2QualificationAudit": "Law text confirms statutory scope; incentive eligibility not generalized.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -4958,7 +5218,7 @@ const vaultData = [
     "title": "RA 11361 — Anti-Obstruction of Power Lines Act",
     "answer": "Protects reliable and uninterrupted electricity transmission and distribution by addressing power line obstructions.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Section 5 provides the legal basis for corridor clearance requirements. DOE DC2020-02-0002 implements the law; Annex A addresses overhead-line clearances. No numerical clearance is asserted here.",
+    "trap": "Remember obstruction and corridor clearance, not electricity theft. Section 5 and applicable official implementing provisions govern; no universal distance.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -4972,7 +5232,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://doe.gov.ph/circular-no-dc-2020-02-0002",
       "https://legacy.doe.gov.ph/sites/default/files/pdf/issuances/dc2020-02-0002.pdf#page=9"
-    ]
+    ],
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -4981,7 +5243,7 @@ const vaultData = [
     "title": "RA 11371 — Murang Kuryente Act",
     "answer": "Allocates a portion of the national government's net Malampaya share toward stranded contract costs and stranded debts to reduce electricity rates.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2019/ra_11371_2019.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Distinguish from RA 11285 and RA 11361.",
+    "trap": "Associate Murang Kuryente with Malampaya share and stranded costs/debts, not the energy-efficiency or obstruction statutes.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -4991,7 +5253,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2019/pdf/ra_11371_2019.pdf#page=3",
     "phase2SourceTitle": "3\n\ngovernment share pursuant to Section 290 of Rep",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "FORMULA",
@@ -5126,7 +5390,7 @@ const vaultData = [
     "title": "Board powers — administrative",
     "answer": "Implementation and enforcement of professional regulation are administrative functions of the Board under RA 7920 Section 4.",
     "note": "Source: RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "These categories explain functions; they are not separate boards or exhaustive statutory labels.",
+    "trap": "Administrative = implementation/enforcement; distinguish from adjudication and rule-making. These are functional categories, not separate boards.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5136,7 +5400,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5145,7 +5411,7 @@ const vaultData = [
     "title": "Board powers — quasi-judicial",
     "answer": "Investigating and deciding administrative cases within the Board's legal authority are quasi-judicial functions.",
     "note": "Source: RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Applicable notice, hearing and appeal requirements remain relevant.",
+    "trap": "Quasi-judicial = investigating and deciding administrative cases; distinguish from making rules. Applicable notice, hearing and appeal requirements remain relevant.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5155,7 +5421,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5164,7 +5432,7 @@ const vaultData = [
     "title": "Board powers — quasi-legislative",
     "answer": "Issuing rules and regulations within delegated statutory authority is a quasi-legislative function.",
     "note": "Source: RA 7920, Article II, Section 4. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Distinguish rule-making from enforcement and case adjudication.",
+    "trap": "Quasi-legislative = delegated rule-making; not enforcing rules or adjudicating individual cases.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5174,7 +5442,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5183,7 +5453,7 @@ const vaultData = [
     "title": "RA 8981 — PRC Modernization Act of 2000",
     "answer": "RA 8981 modernizes the Professional Regulation Commission.",
     "note": "Source: RA 8981, Section 1. https://lawphil.net/statutes/repacts/ra2000/ra_8981_2000.html (checked 2026-12-10).",
-    "trap": "Do not confuse this with RA 7920.",
+    "trap": "PRC modernization is RA 8981; the Electrical Engineering Law is RA 7920.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5193,7 +5463,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2000/pdf/ra_8981_2000.pdf#page=1",
     "phase2SourceTitle": "RA08981.p65",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5202,7 +5474,7 @@ const vaultData = [
     "title": "Electrical system design — statutory definition",
     "answer": "Selection of electrical systems and planning their protection, control, monitoring, coordination and interlocking.",
     "note": "Source: RA 7920, Article I, Section 2(f). https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Power plant design is separately defined in Section 2(d).",
+    "trap": "Distinguish electrical system design from the separately defined power plant design in Section 2(d).",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5212,7 +5484,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5221,7 +5495,7 @@ const vaultData = [
     "title": "RA 7920 final provisions versus penalty clause",
     "answer": "Final provisions are Sections 43–45: repealing, separability and effectivity. Penalties belong to Section 40, Article IV.",
     "note": "Source: RA 7920, Sections 40, 43–45, https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Penalty is not in Article VI.",
+    "trap": "Remember the grouping: Sections 43–45 are final provisions; penalties appear in Section 40, not Article VI.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5231,7 +5505,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5240,7 +5516,7 @@ const vaultData = [
     "title": "Foreign reciprocity — RA 7920",
     "answer": "Reciprocal professional practice rights for Filipino engineers are a condition under the statute for foreign engineers.",
     "note": "Source: RA 7920, Article IV, Section 38. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Reciprocity does not by itself replace licensing or permit requirements.",
+    "trap": "Reciprocity is a condition, not an automatic license or permit. Check the applicable statutory requirements.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5250,7 +5526,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5259,7 +5537,7 @@ const vaultData = [
     "title": "Certificate of specialty — RA 7920",
     "answer": "The Board issues specialty certificates to qualified PEEs recommended by the accredited association, with Commission approval.",
     "note": "Source: RA 7920, Article IV, Section 37. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Section 37 is specialty; Section 38 is reciprocity.",
+    "trap": "Section 37 = specialty certificate; Section 38 = foreign reciprocity. Do not swap the adjacent sections.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5269,7 +5547,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5278,7 +5558,7 @@ const vaultData = [
     "title": "PRBEE acronym",
     "answer": "PRBEE is a shorthand used here for the Professional Regulatory Board of Electrical Engineering; the PRC also uses PRB-OEE in official documents.",
     "note": "Source: PRC official terminology, https://prc.gov.ph/node/4589 (checked 2026-12-10).",
-    "trap": "The Board regulates the EE profession; the Professional Regulation Commission is the supervising commission.",
+    "trap": "Distinguish the regulatory Board for EE from its supervising PRC; do not confuse Board and Commission.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5293,7 +5573,9 @@ const vaultData = [
       "https://prc.gov.ph/article/prc-pays-tribute-late-chairman-professional-regulatory-board-electrical-engineering",
       "https://prc.gov.ph/Pages/PRBv4/ElectricalEngineering.htm"
     ],
-    "phase2QualificationAudit": "PRC official resolution confirms board name; PRB-OEE official usage noted."
+    "phase2QualificationAudit": "PRC official resolution confirms board name; PRB-OEE official usage noted.",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5302,7 +5584,7 @@ const vaultData = [
     "title": "Disciplinary grounds — RA 7920 Section 29",
     "answer": "Signing or sealing work neither prepared by the engineer nor performed under immediate supervision can be grounds for discipline.",
     "note": "Source: RA 7920, Section 29, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3041. Philippine statutory or agency source checked.",
-    "trap": "Fraud in obtaining registration is separately a disciplinary ground. Signing or sealing requires compliance with statutory supervision requirements.",
+    "trap": "Improper signing/sealing and fraudulent registration are distinct disciplinary grounds. Observe statutory supervision requirements.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5312,7 +5594,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
     "phase2SourceTitle": "Republic Act No. 7920",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5321,7 +5605,7 @@ const vaultData = [
     "title": "Electrical Safety Month — Proclamation 193",
     "answer": "May of every year is Electrical Safety Month.",
     "note": "Source: Proclamation No. 193 s. 2011, https://ldr.senate.gov.ph/executive-issuance/proclamation-no-193-s-2011. Philippine statutory or agency source checked.",
-    "trap": "Do not confuse proclamation number with RA 7920.",
+    "trap": "Remember May and Proclamation 193; do not confuse the proclamation with the electrical engineering law.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5331,7 +5615,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/7/36493",
     "phase2SourceTitle": "PROCLAMATION NO. 193 - DECLARING THE MONTH OF MAY OF EVERY YEAR AS THE ELECTRICAL SAFETY MONTH - Supreme Court E-Library",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5340,7 +5626,7 @@ const vaultData = [
     "title": "PSALM Corporation",
     "answer": "Power Sector Assets and Liabilities Management Corporation.",
     "note": "Source: RA 9136, https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html; Section 49. Philippine statutory or agency source checked.",
-    "trap": "Sector, not System; Corporation, not Commission.",
+    "trap": "PSALM: Power Sector (not System), Assets and Liabilities Management, Corporation (not Commission).",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5350,7 +5636,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
     "phase2SourceTitle": "Republic Act No. 9136",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5359,7 +5647,7 @@ const vaultData = [
     "title": "SPUG — missionary electrification",
     "answer": "Small Power Utilities Group of NPC; serves areas not connected to main grids.",
     "note": "Source: RA 9136 Section 70; https://spug.napocor.gov.ph/index.php/transparency/mandate-and-functions. Philippine statutory or agency source checked.",
-    "trap": "Small Power Utilities Group, not System Power Users Group.",
+    "trap": "SPUG: Small Power Utilities Group, not System Power Users Group. Associate it with missionary electrification.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5369,7 +5657,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html",
     "phase2SourceTitle": "Republic Act No. 9136",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5378,7 +5668,7 @@ const vaultData = [
     "title": "Supplier of Last Resort (SoLR)",
     "answer": "The Supplier of Last Resort provides temporary last-resort electricity supply to eligible contestable customers who lose their retail electricity supplier.",
     "note": "Source: ERC, https://erc.gov.ph/SectorPage/Supply. Philippine statutory or agency source checked.",
-    "trap": "Eligibility and supply conditions are governed by applicable ERC rules.",
+    "trap": "SoLR is conditional temporary supply when an eligible customer loses its supplier; it is not an unconditional retail choice. Check applicable ERC rules.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5388,7 +5678,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://erc.gov.ph/SectorPage/Supply/2026/32",
     "phase2SourceTitle": "Energy Regulatory Commission — Supplier of Last Resort",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5397,7 +5689,7 @@ const vaultData = [
     "title": "Transmission lines — RA 11361 definition",
     "answer": "Wires or lines forming the relevant portion of the transmission system.",
     "note": "Source: RA 11361, Section 4(u), https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html; statute checked 2026-12-10.",
-    "trap": "Distinguish the lines from the complete system, which includes substations and associated facilities.",
+    "trap": "Transmission lines are the wires/lines; a transmission system also includes substations and associated facilities.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5407,7 +5699,9 @@ const vaultData = [
     "phase2SourceCheck": "statute-or-agency-reviewed",
     "phase2SourceUrl": "https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html",
     "phase2SourceTitle": "Republic Act No. 11361",
-    "phase2SourceDate": "2026-12-21"
+    "phase2SourceDate": "2026-12-21",
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "cat": "ESAS",
@@ -5416,7 +5710,7 @@ const vaultData = [
     "title": "Power line corridor — BEE and DOE",
     "answer": "The Board of Electrical Engineering determines corridor requirements under the PEC; the Department of Energy approves them.",
     "note": "Source: RA 11361, Section 5, https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html; statute checked 2026-12-10.",
-    "trap": "DOE DC2020-02-0002, Rule II, identifies the clearance requirements in Annex A and a process for future amendments. Do not apply one universal distance; check the applicable official provisions.",
+    "trap": "Remember Board determines, DOE approves. Consult the applicable official PEC and implementing provisions; no single universal clearance distance.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked",
@@ -5430,7 +5724,9 @@ const vaultData = [
     "phase2SupportingSources": [
       "https://doe.gov.ph/circular-no-dc-2020-02-0002",
       "https://legacy.doe.gov.ph/sites/default/files/pdf/issuances/dc2020-02-0002.pdf#page=9"
-    ]
+    ],
+    "hintEditorialReviewDate": "2026-12-29",
+    "hintEditorialScope": "Board-review wording and concept distinction; existing source-review status unchanged."
   },
   {
     "type": "FORMULA",

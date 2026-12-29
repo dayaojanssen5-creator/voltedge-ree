@@ -6136,7 +6136,7 @@ function veAnswersAgree(question,a,b) {
             </div>
           ` : ''}
 
-          ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
+          ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam hint:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
           ${itemType==='FORMULA'?veFormulaApplicationsHtml(item,user):''}
           ${veVaultRelatedHtml(item)}
           ${veCompactFormulaReference(item)}

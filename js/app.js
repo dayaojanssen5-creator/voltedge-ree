@@ -249,6 +249,15 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
     }
 
     function veCompactFormulaReference(item) {
+      if(item.type==='THEORY'&&item.phase2TheoryReview){
+        const isHold=item.phase2TheoryReview==='code-scope-pending';
+        const source=String(item.note||'').startsWith('Source:')?item.note:'';
+        const inlineSource=String(item.trap||'').match(/Source:\s*(https:\/\/[^\s]+)/);
+        const urls=[...new Set((source.match(/https:\/\/[^\s;]+/g)||[]).concat(inlineSource?[inlineSource[1]]:[],item.phase2SourceUrl?[item.phase2SourceUrl]:[],Array.isArray(item.phase2SupportingSources)?item.phase2SupportingSources:[]))];
+        const links=urls.map(raw=>{try{const u=new URL(raw===item.phase2SourceUrl||item.phase2SupportingSources?.includes(raw)?raw:raw.replace(/[.,)]$/,''));return u.protocol==='https:'?'<p><a class="text-sky-300 underline break-words" href="'+escapeHtml(u.href)+'" target="_blank" rel="noopener noreferrer">Open source · '+escapeHtml(u.hostname)+'</a></p>':'';}catch{return '';}}).join('');
+        const scope=item.phase2SourceCheck==='statute-or-agency-reviewed'?'Statute or agency reference reviewed; exam study only.':item.phase2SourceCheck==='statute-reviewed-code-pending'?'Statutory concept reviewed; precise PEC requirements remain unconfirmed.':item.phase2SourceCheck==='existing-source-retained'?'Existing reference retained; no new independent source confirmation.':item.phase2SourceCheck==='main-concept-corroborated'?'Independent study reference corroborates the main concept and stated model qualifications where reviewed; not a code or installation approval.':item.phase2SourceCheck==='topic-source-partial'?'Independent topic reference located; some qualifications require further corroboration.':item.phase2SourceCheck==='general-source-code-pending'?'General electrical safety reference only; this is not Philippine Electrical Code verification.':'Study-level concept review; independent source confirmation pending.';
+        return (isHold?'<p class="text-amber-300 text-xs">PEC-specific requirements pending official confirmation.</p>':'')+'<details class="ve-vault-reference text-slate-400"><summary class="cursor-pointer">Reference · '+(isHold?'Code check pending':'Study review')+'</summary><div class="mt-1 space-y-1"><p>'+escapeHtml(scope)+'</p>'+links+(source?'<p>'+escapeHtml(source)+'</p>':'')+'</div></details>';
+      }
       const labels={"equation-crosschecked":"Equations cross-checked","partial-source-check":"Partial source check","pec-secondary-crosscheck":"PEC secondary source · official check pending","external-check-pending":"Source check pending"};
       const evidence=String(item.formulaEvidence||'').trim();
       let evidenceHtml='';
@@ -5532,7 +5541,7 @@ function veAnswersAgree(question,a,b) {
             </div>
           ` : ''}
 
-          ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam trap / condition:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
+          ${itemType === 'THEORY' && item.answer ? `<p class="ve-theory-answer text-slate-200 leading-relaxed">${escapeHtml(item.answer)}</p>${item.trap?`<div class="ve-theory-trap text-slate-300 leading-relaxed"><span class="text-amber-300 font-semibold">Exam hint:</span> ${escapeHtml(item.trap)}</div>`:''}` : ((itemType !== 'FORMULA' || !isApplicableField(item.formula) || (item.condition && veFormulaConditionText(item,item.condition).trim() !== veFormulaConditionText(item,item.note).trim())) && veFormulaConditionText(item,item.note).trim() ? `<div class="ve-vault-study-copy text-[11px] text-slate-300 leading-relaxed">${formatSolutionText(veFormulaConditionText(item,item.note))}</div>` : '')}
           ${itemType==='FORMULA'?veFormulaApplicationsHtml(item,user):''}
           ${veVaultRelatedHtml(item)}
           ${veCompactFormulaReference(item)}
