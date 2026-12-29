@@ -17,7 +17,7 @@ const vaultData = [
     "title": "Core lamination",
     "answer": "Insulated steel laminations reduce eddy current losses.",
     "note": "Insulated steel laminations reduce eddy current losses.",
-    "trap": "They do not eliminate hysteresis.",
+    "trap": "Lamination targets eddy currents; low-hysteresis core material targets hysteresis. Do not interchange the two losses.",
     "formula": "",
     "calc": ""
   },
@@ -28,7 +28,7 @@ const vaultData = [
     "title": "Maximum efficiency",
     "answer": "Variable copper loss equals constant core loss.",
     "note": "Variable copper loss equals constant core loss.",
-    "trap": "Assumes fixed voltage, frequency and power factor with the usual loss model.",
+    "trap": "Compare variable copper loss with constant core loss at the actual load, not full-load copper loss. Assumes the usual fixed voltage, frequency and PF model.",
     "formula": "",
     "calc": ""
   },
@@ -61,7 +61,7 @@ const vaultData = [
     "title": "Autotransformer",
     "answer": "Shares a winding between input and output.",
     "note": "Shares a winding between input and output.",
-    "trap": "No galvanic isolation.",
+    "trap": "One shared winding means no galvanic isolation. Do not confuse an autotransformer with an isolating two-winding transformer.",
     "formula": "",
     "calc": ""
   },
@@ -94,7 +94,7 @@ const vaultData = [
     "title": "Wye-wye harmonics",
     "answer": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
     "note": "Triplen harmonics may distort voltage without a suitable neutral or delta path.",
-    "trap": "Grounding and core construction matter.",
+    "trap": "Triplen harmonics are the concern, not all harmonics. A suitable neutral or delta path, grounding and core construction affect the result.",
     "formula": "",
     "calc": ""
   },
@@ -116,7 +116,7 @@ const vaultData = [
     "title": "No-load current",
     "answer": "Usually small and lagging with low power factor.",
     "note": "Usually small and lagging with low power factor.",
-    "trap": "Contains magnetizing and core-loss components.",
+    "trap": "No-load current is not zero or purely reactive in a real transformer: distinguish magnetizing current from the core-loss component.",
     "formula": "",
     "calc": ""
   },
@@ -127,7 +127,7 @@ const vaultData = [
     "title": "Breather",
     "answer": "Silica gel absorbs moisture from incoming air.",
     "note": "Silica gel absorbs moisture from incoming air.",
-    "trap": "Applies to breathing conservator systems.",
+    "trap": "Breather → moisture control of entering air; not internal fault detection. Applies to breathing conservator systems.",
     "formula": "",
     "calc": ""
   },
@@ -138,7 +138,7 @@ const vaultData = [
     "title": "Buchholz relay",
     "answer": "Detects gas accumulation and oil surge from internal faults.",
     "note": "Detects gas accumulation and oil surge from internal faults.",
-    "trap": "Used on suitable conservator-type oil transformers.",
+    "trap": "Buchholz → internal gas or oil-surge indication in suitable conservator oil transformers; not a universal relay for every transformer.",
     "formula": "",
     "calc": ""
   },
@@ -160,7 +160,7 @@ const vaultData = [
     "title": "Simplex lap winding",
     "answer": "Parallel paths equal pole count.",
     "note": "Parallel paths equal pole count.",
-    "trap": "Simplex wave winding has two paths.",
+    "trap": "Simplex lap: paths = poles. Simplex wave: two paths. The number of poles is not the wave-winding path count.",
     "formula": "",
     "calc": ""
   },
@@ -182,7 +182,7 @@ const vaultData = [
     "title": "Interpoles",
     "answer": "Improve commutation by counteracting local armature reaction and reactance voltage.",
     "note": "Improve commutation by counteracting local armature reaction and reactance voltage.",
-    "trap": "Not intended to strengthen main flux.",
+    "trap": "Interpoles help commutation; do not confuse them with the main field poles.",
     "formula": "",
     "calc": ""
   },
@@ -215,7 +215,7 @@ const vaultData = [
     "title": "Armature torque",
     "answer": "Torque is proportional to flux times armature current.",
     "note": "Torque is proportional to flux times armature current.",
-    "trap": "Current alone is proportional to torque only at constant flux.",
+    "trap": "Use the product of flux and armature current; torque is proportional to current alone only when flux stays constant.",
     "formula": "",
     "calc": ""
   },
@@ -270,7 +270,7 @@ const vaultData = [
     "title": "Squirrel-cage rotor",
     "answer": "Rotor bars are shorted by end rings.",
     "note": "Rotor bars are shorted by end rings.",
-    "trap": "External rotor resistance cannot normally be inserted.",
+    "trap": "Cage rotor bars end in shorting rings; unlike wound rotors, external rotor resistance is not normally accessible.",
     "formula": "",
     "calc": ""
   },
@@ -281,7 +281,7 @@ const vaultData = [
     "title": "Wound rotor starting",
     "answer": "Suitable external rotor resistance improves starting torque and limits current.",
     "note": "Suitable external rotor resistance improves starting torque and limits current.",
-    "trap": "Excess resistance can reduce torque.",
+    "trap": "Increasing rotor resistance is not an unlimited increase in starting torque. Excess resistance can reduce torque.",
     "formula": "",
     "calc": ""
   },
@@ -314,7 +314,7 @@ const vaultData = [
     "title": "Single-phase starting",
     "answer": "Capacitor-start motors generally offer high starting torque.",
     "note": "Capacitor-start motors generally offer high starting torque.",
-    "trap": "Compare actual designs and ratings.",
+    "trap": "Capacitor-start is generally the high-starting-torque choice; do not assume all single-phase motor designs have the same rating.",
     "formula": "",
     "calc": ""
   },
@@ -325,7 +325,7 @@ const vaultData = [
     "title": "Crawling and cogging",
     "answer": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
     "note": "Crawling is low-speed harmonic operation; cogging is magnetic locking.",
-    "trap": "Skewed slots can help mitigate cogging.",
+    "trap": "Crawling means running slowly due to harmonics; cogging means magnetic locking. Do not use the terms interchangeably.",
     "formula": "",
     "calc": ""
   },
@@ -347,7 +347,7 @@ const vaultData = [
     "title": "Over-excitation",
     "answer": "Over-excited motor generally draws leading current and supplies reactive power.",
     "note": "Over-excited motor generally draws leading current and supplies reactive power.",
-    "trap": "A synchronous condenser runs with no useful mechanical load.",
+    "trap": "Over-excitation is associated with leading current and reactive supply; distinguish it from mechanical loading. A condenser has no useful mechanical load.",
     "formula": "",
     "calc": ""
   },
@@ -358,7 +358,7 @@ const vaultData = [
     "title": "Damper winding",
     "answer": "Provides induction starting torque and damps hunting.",
     "note": "Provides induction starting torque and damps hunting.",
-    "trap": "Not the main DC excitation winding.",
+    "trap": "Damper winding helps starting and damping hunting; it is not the main DC field winding.",
     "formula": "",
     "calc": ""
   },
@@ -369,7 +369,7 @@ const vaultData = [
     "title": "Hunting",
     "answer": "Rotor oscillations about equilibrium torque angle.",
     "note": "Rotor oscillations about equilibrium torque angle.",
-    "trap": "Periodic load changes can excite oscillations.",
+    "trap": "Hunting is oscillation around the torque-angle equilibrium, not continuous loss of synchronism. Periodic load changes can excite it.",
     "formula": "",
     "calc": ""
   },
@@ -402,7 +402,7 @@ const vaultData = [
     "title": "Electrical angle",
     "answer": "Electrical angle equals mechanical angle times pole pairs.",
     "note": "Electrical angle equals mechanical angle times pole pairs.",
-    "trap": "Equal only for two poles.",
+    "trap": "Multiply mechanical angle by pole pairs (P/2), not by total poles. Electrical and mechanical degrees coincide for two poles.",
     "formula": "",
     "calc": ""
   },
@@ -446,7 +446,7 @@ const vaultData = [
     "title": "Kirchhoff voltage law",
     "answer": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
     "note": "Algebraic sum of voltage changes around a lumped circuit loop is zero.",
-    "trap": "Account for induced EMF where applicable.",
+    "trap": "Use algebraic voltage rises and drops around the loop; reversing the traversal reverses all signs. Account for induced EMF where applicable.",
     "formula": "",
     "calc": ""
   },
@@ -457,7 +457,7 @@ const vaultData = [
     "title": "Thevenin equivalent",
     "answer": "Linear two-terminal network can be represented by voltage source and series impedance.",
     "note": "Linear two-terminal network can be represented by voltage source and series impedance.",
-    "trap": "Keep dependent sources active when finding impedance.",
+    "trap": "Use open-circuit terminal voltage and equivalent impedance; keep dependent sources active when finding impedance.",
     "formula": "",
     "calc": ""
   },
@@ -468,7 +468,7 @@ const vaultData = [
     "title": "AC resonance",
     "answer": "Inductive and capacitive reactances cancel in a series RLC circuit.",
     "note": "Inductive and capacitive reactances cancel in a series RLC circuit.",
-    "trap": "Series impedance is minimum at resonance for fixed resistance.",
+    "trap": "Series resonance cancels reactances, not resistance. In the fixed-resistance model, impedance is minimum and power factor is unity.",
     "formula": "",
     "calc": ""
   },
@@ -490,7 +490,7 @@ const vaultData = [
     "title": "Ferranti effect",
     "answer": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
     "note": "Receiving voltage may exceed sending voltage on lightly loaded long AC lines.",
-    "trap": "Caused by distributed capacitance and inductance.",
+    "trap": "Ferranti effect is the lightly loaded long-line voltage rise at the receiving end, not a normal resistive voltage drop.",
     "formula": "",
     "calc": ""
   },
@@ -501,7 +501,7 @@ const vaultData = [
     "title": "Corona",
     "answer": "Ionization of air near high-field conductors.",
     "note": "Ionization of air near high-field conductors.",
-    "trap": "Larger or bundled conductors can reduce surface field.",
+    "trap": "Corona is air ionization from high surface field, not the same phenomenon as skin effect inside the conductor.",
     "formula": "",
     "calc": ""
   },
@@ -523,7 +523,7 @@ const vaultData = [
     "title": "Distance relay",
     "answer": "Uses apparent impedance to estimate fault location.",
     "note": "Uses apparent impedance to estimate fault location.",
-    "trap": "Settings depend on line and system conditions.",
+    "trap": "A distance relay uses apparent impedance, not physical distance measured directly. Settings depend on line and system conditions.",
     "formula": "",
     "calc": ""
   },
@@ -534,7 +534,7 @@ const vaultData = [
     "title": "Transposition",
     "answer": "Exchanges phase conductor positions to balance average line parameters.",
     "note": "Exchanges phase conductor positions to balance average line parameters.",
-    "trap": "Does not eliminate all imbalance.",
+    "trap": "Transposition averages phase parameters over exchanged positions; it does not promise perfect balance under every condition.",
     "formula": "",
     "calc": ""
   },
@@ -545,7 +545,7 @@ const vaultData = [
     "title": "Skin effect",
     "answer": "AC current tends toward conductor surface as frequency rises.",
     "note": "AC current tends toward conductor surface as frequency rises.",
-    "trap": "Increases effective resistance.",
+    "trap": "Skin effect redistributes AC current toward the surface, increasing effective resistance. Do not confuse it with corona in surrounding air.",
     "formula": "",
     "calc": ""
   },
@@ -556,7 +556,7 @@ const vaultData = [
     "title": "Open delta",
     "answer": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
     "note": "Two equal transformers supply balanced three-phase load at √3 times one unit kVA.",
-    "trap": "57.7% of equivalent three-unit closed-delta capacity.",
+    "trap": "Use √3 × one transformer's kVA for open delta; 57.7% is relative to three identical units in closed delta, not two-unit nameplate total.",
     "formula": "",
     "calc": ""
   },
@@ -567,7 +567,7 @@ const vaultData = [
     "title": "Extraneous roots",
     "answer": "Squaring or clearing denominators can introduce invalid roots.",
     "note": "Squaring or clearing denominators can introduce invalid roots.",
-    "trap": "Check original equation and domain.",
+    "trap": "A candidate obtained after squaring or clearing denominators is not automatically a solution. Substitute into the original equation and check its domain.",
     "formula": "",
     "calc": ""
   },
@@ -578,7 +578,7 @@ const vaultData = [
     "title": "Logarithm domain",
     "answer": "Real logarithm argument must be positive.",
     "note": "Real logarithm argument must be positive.",
-    "trap": "Base positive and not one.",
+    "trap": "For real logs check both conditions: argument > 0; base > 0 and base ≠ 1. A negative argument is invalid even with a valid base.",
     "formula": "",
     "calc": ""
   },
@@ -589,7 +589,7 @@ const vaultData = [
     "title": "Inverse trigonometric functions",
     "answer": "Inverse functions return principal values.",
     "note": "Inverse functions return principal values.",
-    "trap": "Other solutions require quadrant and periodicity checks.",
+    "trap": "The inverse-trig key returns a principal value, not every solution. Check the requested interval, quadrants and periodicity.",
     "formula": "",
     "calc": ""
   },
@@ -611,7 +611,7 @@ const vaultData = [
     "title": "Rolle’s theorem",
     "answer": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
     "note": "Continuous on closed interval, differentiable inside, equal endpoint values imply a stationary point.",
-    "trap": "All conditions required.",
+    "trap": "Check all three before using Rolle: continuity on [a,b], differentiability on (a,b), and equal endpoint values.",
     "formula": "",
     "calc": ""
   },
@@ -633,7 +633,7 @@ const vaultData = [
     "title": "Definite integral",
     "answer": "Represents signed accumulation.",
     "note": "Represents signed accumulation.",
-    "trap": "Geometric area may require splitting at zeros.",
+    "trap": "A definite integral is signed; geometric area is nonnegative. Split at zeros where the sign changes.",
     "formula": "",
     "calc": ""
   },
@@ -644,7 +644,7 @@ const vaultData = [
     "title": "L’Hôpital’s rule",
     "answer": "Applicable to qualifying 0/0 or infinity/infinity limits.",
     "note": "Applicable to qualifying 0/0 or infinity/infinity limits.",
-    "trap": "Check differentiability and derivative-ratio limit conditions.",
+    "trap": "Check 0/0 or ∞/∞ first and the derivative-ratio conditions; do not apply L’Hôpital to arbitrary quotient limits.",
     "formula": "",
     "calc": ""
   },
@@ -655,7 +655,7 @@ const vaultData = [
     "title": "Order and degree",
     "answer": "Order is highest derivative; degree is its polynomial power when defined.",
     "note": "Order is highest derivative; degree is its polynomial power when defined.",
-    "trap": "Degree may be undefined.",
+    "trap": "Order uses the highest derivative; degree uses its polynomial exponent only when defined. Do not confuse the two.",
     "formula": "",
     "calc": ""
   },
@@ -666,7 +666,7 @@ const vaultData = [
     "title": "Homogeneous linear equation",
     "answer": "Superposition applies to solutions of homogeneous linear equations.",
     "note": "Superposition applies to solutions of homogeneous linear equations.",
-    "trap": "Not generally to nonlinear equations.",
+    "trap": "Adding solutions or multiplying them by constants works for homogeneous linear equations, not generally nonlinear ones.",
     "formula": "",
     "calc": ""
   },
@@ -721,7 +721,7 @@ const vaultData = [
     "title": "Independent events",
     "answer": "Joint probability equals product of probabilities.",
     "note": "Joint probability equals product of probabilities.",
-    "trap": "Not the same as mutually exclusive.",
+    "trap": "Independent means the joint probability equals the product; mutually exclusive means the joint probability is zero. They are not interchangeable.",
     "formula": "",
     "calc": ""
   },
@@ -732,7 +732,7 @@ const vaultData = [
     "title": "Conditional probability",
     "answer": "Probability of A given B equals P(A∩B)/P(B).",
     "note": "Probability of A given B equals P(A∩B)/P(B).",
-    "trap": "Requires P(B)>0.",
+    "trap": "The conditioning event B is in the denominator; P(B) must be positive. P(A|B) is not generally P(B|A).",
     "formula": "",
     "calc": ""
   },
@@ -743,7 +743,7 @@ const vaultData = [
     "title": "Standard deviation",
     "answer": "Measures dispersion about the mean.",
     "note": "Measures dispersion about the mean.",
-    "trap": "Variance has squared units.",
+    "trap": "Standard deviation has the original data units; variance has squared units. Take the square root of variance, not of the mean.",
     "formula": "",
     "calc": ""
   },
@@ -787,7 +787,7 @@ const vaultData = [
     "title": "RA 7920",
     "answer": "New Electrical Engineering Law of the Philippines.",
     "note": "New Electrical Engineering Law of the Philippines.",
-    "trap": "RA 7920, Section 1. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "trap": "Match the law number to its title: RA 7920 is the New Electrical Engineering Law. See Section 1 in the reference.",
     "formula": "",
     "calc": ""
   },
@@ -798,7 +798,7 @@ const vaultData = [
     "title": "Signing and sealing",
     "answer": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
     "note": "RA 7920 Section 31(a) gives PEEs sole authority to seal electrical plans; Section 34 addresses preparation, supervision, signature and seal requirements.",
-    "trap": "See Sections 31(a), 33–34 for scope and conditions. Source: https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html",
+    "trap": "Distinguish sealing authority from preparation and supervision requirements; read Sections 31(a), 33–34 together.",
     "formula": "",
     "calc": ""
   },
@@ -864,7 +864,7 @@ const vaultData = [
     "title": "Newton’s second law",
     "answer": "Net force equals mass times acceleration in an inertial frame for constant mass.",
     "note": "Net force equals mass times acceleration in an inertial frame for constant mass.",
-    "trap": "Use net force, not a single applied force.",
+    "trap": "Use the vector sum of all forces, not the largest individual force. For constant mass in an inertial frame, that net force determines acceleration.",
     "formula": "",
     "calc": ""
   },
@@ -908,7 +908,7 @@ const vaultData = [
     "title": "First law",
     "answer": "Energy is conserved.",
     "note": "Energy is conserved.",
-    "trap": "Heat and work are transfers, not stored properties.",
+    "trap": "Energy is conserved; heat and work are energy transfers, not quantities stored in a system. Keep the sign convention consistent.",
     "formula": "",
     "calc": ""
   },
@@ -919,7 +919,7 @@ const vaultData = [
     "title": "Second law",
     "answer": "Entropy of an isolated system cannot decrease.",
     "note": "Entropy of an isolated system cannot decrease.",
-    "trap": "Local entropy may decrease with transfer.",
+    "trap": "Apply the no-decrease statement to an isolated system; local entropy can decrease by transfer.",
     "formula": "",
     "calc": ""
   },
@@ -941,7 +941,7 @@ const vaultData = [
     "title": "Isothermal versus adiabatic",
     "answer": "Isothermal means constant temperature; adiabatic means no heat transfer.",
     "note": "Isothermal means constant temperature; adiabatic means no heat transfer.",
-    "trap": "Neither implies the other generally.",
+    "trap": "Isothermal fixes temperature; adiabatic prohibits heat transfer. One does not generally guarantee the other.",
     "formula": "",
     "calc": ""
   },
@@ -963,7 +963,7 @@ const vaultData = [
     "title": "Bernoulli principle",
     "answer": "Relates pressure, velocity and elevation along a streamline.",
     "note": "Relates pressure, velocity and elevation along a streamline.",
-    "trap": "Basic form assumes steady incompressible inviscid flow without added work.",
+    "trap": "Check steady, incompressible, inviscid flow along a streamline with no added work before using the basic Bernoulli form.",
     "formula": "",
     "calc": ""
   },
@@ -974,7 +974,7 @@ const vaultData = [
     "title": "Present worth",
     "answer": "Discounts future cash flows to a common present date.",
     "note": "Discounts future cash flows to a common present date.",
-    "trap": "Use consistent interest period.",
+    "trap": "Match the interest rate period to the cash-flow period and discount to the same reference date.",
     "formula": "",
     "calc": ""
   },
@@ -985,7 +985,7 @@ const vaultData = [
     "title": "Sunk cost",
     "answer": "Past unrecoverable expenditure.",
     "note": "Past unrecoverable expenditure.",
-    "trap": "Exclude from incremental future decisions.",
+    "trap": "Past unrecoverable costs are sunk; focus incremental comparisons on future costs and benefits that differ.",
     "formula": "",
     "calc": ""
   },
@@ -1007,7 +1007,7 @@ const vaultData = [
     "title": "Break-even",
     "answer": "Total revenue equals total cost.",
     "note": "Total revenue equals total cost.",
-    "trap": "Assumes stated cost and revenue model.",
+    "trap": "Break-even equates total revenue and total cost under the stated model; do not confuse it with maximum profit.",
     "formula": "",
     "calc": ""
   },
@@ -1029,7 +1029,7 @@ const vaultData = [
     "title": "Fatigue",
     "answer": "Damage from repeated cyclic loading.",
     "note": "Damage from repeated cyclic loading.",
-    "trap": "Can occur below static yield strength.",
+    "trap": "Fatigue depends on repeated loading and can occur below static yield strength; do not rely on a static strength comparison alone.",
     "formula": "",
     "calc": ""
   },
@@ -1040,7 +1040,7 @@ const vaultData = [
     "title": "Oxidation and reduction",
     "answer": "Oxidation loses electrons; reduction gains electrons.",
     "note": "Oxidation loses electrons; reduction gains electrons.",
-    "trap": "Both occur together in redox reactions.",
+    "trap": "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain of electrons. Both occur together in a redox reaction.",
     "formula": "",
     "calc": ""
   },
@@ -1123,8 +1123,7 @@ const vaultData = [
       "guess": 50,
       "result": "50.3292 Hz",
       "condition": "Find positive resonant frequency; the negative mathematical root is not a physical frequency.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
   },
@@ -1164,8 +1163,7 @@ const vaultData = [
       "guess": 150,
       "result": "200 turns",
       "condition": "Ideal transformer; X is secondary turns, and the practical winding must use an integer turn count.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
   },
@@ -2469,8 +2467,7 @@ const vaultData = [
       "guess": 25,
       "result": "30 °C temperature rise",
       "condition": "Assume constant linear coefficient over the range.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
@@ -2493,8 +2490,7 @@ const vaultData = [
       "guess": 10,
       "result": "12 Ω",
       "condition": "Find the unknown positive resistor when Rp=4 Ω and R1=6 Ω; exclude X=−6.",
-      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50",
-      "casioReference": "https://support.casio.com/global/en/calc/manual/fx-100MS_570MS_991MS_en/function_calculations/using_solve.html"
+      "canonReference": "https://www.manualslib.com/manual/753778/Canon-F-789sga.html?page=50"
     },
     "technicalReview": "2026-12-11: equation/reference and original numerical example reviewed; independent technical review remains pending.",
     "auditReference": "Ling, Moebs and Sanny, University Physics Volume 2 (OpenStax)"
@@ -2951,7 +2947,7 @@ const vaultData = [
     "title": "Surge termination",
     "answer": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
     "note": "Open termination reflects voltage positively; short reflects negatively; matched termination has no reflection.",
-    "trap": "Current reflection has opposite sign under incident-current reference.",
+    "trap": "Open: positive voltage reflection; short: negative; matched: none. Current reflection sign is opposite under the incident-current reference.",
     "formula": "",
     "calc": ""
   },
@@ -2962,7 +2958,7 @@ const vaultData = [
     "title": "Distribution arrangements",
     "answer": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
     "note": "Radial, ring and interconnected networks differ in redundancy and switching flexibility.",
-    "trap": "Actual reliability depends on protection and topology.",
+    "trap": "Compare available supply paths and switching flexibility, not just topology names; actual reliability depends on protection and arrangement.",
     "formula": "",
     "calc": ""
   },
@@ -3006,7 +3002,7 @@ const vaultData = [
     "title": "Kelvin economic conductor principle",
     "answer": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
     "note": "Under the simple cost model, optimum area balances annual area-proportional capital cost with annual resistive loss cost.",
-    "trap": "Check thermal, voltage and mechanical constraints separately.",
+    "trap": "Kelvin's optimum balances the two area-dependent annual costs in its simple model; it does not override thermal, voltage or mechanical constraints.",
     "formula": "",
     "calc": ""
   },
@@ -3017,7 +3013,7 @@ const vaultData = [
     "title": "Bus configurations",
     "answer": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
     "note": "Single, sectionalized, main-transfer, ring, breaker-and-a-half and double-breaker double-bus arrangements trade cost against outage flexibility.",
-    "trap": "No arrangement is universally best.",
+    "trap": "Compare bus arrangements by equipment cost and outage flexibility; a more complex arrangement is not universally best.",
     "formula": "",
     "calc": ""
   },
@@ -3039,7 +3035,7 @@ const vaultData = [
     "title": "Source models and superposition",
     "answer": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
     "note": "Ideal voltage source has zero internal resistance; ideal current source infinite. Linear superposition applies to voltage/current.",
-    "trap": "Keep dependent sources active; do not superpose power directly.",
+    "trap": "Superpose voltages or currents in linear circuits, not power. Keep dependent sources active; ideal voltage/current sources have zero/infinite internal resistance.",
     "formula": "",
     "calc": ""
   },
@@ -3083,7 +3079,7 @@ const vaultData = [
     "title": "Double-cage rotor",
     "answer": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
     "note": "Outer cage favors starting with higher resistance and lower leakage reactance; inner cage favors efficient running.",
-    "trap": "Actual characteristics depend on design.",
+    "trap": "Outer cage favors starting; inner cage favors running. Do not swap the roles; actual characteristics vary with design.",
     "formula": "",
     "calc": ""
   },
@@ -3094,7 +3090,7 @@ const vaultData = [
     "title": "No-load and blocked-rotor tests",
     "answer": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
     "note": "No-load input includes core, friction, windage and copper losses; blocked-rotor input is mainly copper loss in the approximate model.",
-    "trap": "Subtract stator copper loss when estimating rotational/core loss.",
+    "trap": "No-load input includes more than core loss; blocked-rotor input is mainly copper loss in the approximate model. Account for stator copper loss.",
     "formula": "",
     "calc": ""
   },
@@ -3105,7 +3101,7 @@ const vaultData = [
     "title": "Part-winding starting",
     "answer": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
     "note": "A designated winding portion is energized first in a suitable motor, followed by full winding connection.",
-    "trap": "Not suitable for every dual-voltage motor.",
+    "trap": "Part-winding starting requires a suitable designated winding; do not assume any dual-voltage motor supports it.",
     "formula": "",
     "calc": ""
   },
@@ -3116,7 +3112,7 @@ const vaultData = [
     "title": "Single-phase motor categories",
     "answer": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
     "note": "Split-phase, capacitor-start, permanent-split-capacitor and shaded-pole designs provide starting asymmetry.",
-    "trap": "Starting torque and switch arrangements vary by design.",
+    "trap": "Compare the way each type creates starting asymmetry; do not assign identical starting torque or switching arrangements to every category.",
     "formula": "",
     "calc": ""
   },
@@ -3127,7 +3123,7 @@ const vaultData = [
     "title": "Synchronous condenser",
     "answer": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
     "note": "An appropriately overexcited unloaded synchronous motor supplies reactive power for compensation.",
-    "trap": "It consumes real power to cover losses.",
+    "trap": "A synchronous condenser supplies reactive compensation while consuming real power for losses. It is not a source of useful mechanical power.",
     "formula": "",
     "calc": ""
   },
@@ -3138,7 +3134,7 @@ const vaultData = [
     "title": "Alternator rotor construction",
     "answer": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
     "note": "Salient-pole rotors are typical for lower speed; cylindrical rotors for high speed turbine-driven machines.",
-    "trap": "Pole count and frequency determine synchronous speed.",
+    "trap": "Relate speed to frequency and pole count before choosing the typical rotor construction. Lower-speed salient and high-speed cylindrical are typical, not absolute.",
     "formula": "",
     "calc": ""
   },
@@ -3171,7 +3167,7 @@ const vaultData = [
     "title": "Maximum efficiency assumptions",
     "answer": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
     "note": "Equality of variable copper loss and constant losses is a common simplified optimum condition.",
-    "trap": "Exact shunt current and brush losses can change the optimum.",
+    "trap": "Equality of variable copper and constant loss is a simplified maximum-efficiency condition; exact shunt current and brush losses can change the optimum.",
     "formula": "",
     "calc": ""
   },
@@ -3193,7 +3189,7 @@ const vaultData = [
     "title": "Magnetic material and energy",
     "answer": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
     "note": "Linear reluctance uses permeability and geometry; magnetic energy density is B²/(2μ) for linear medium.",
-    "trap": "Saturation and hysteresis invalidate constant-permeability assumptions.",
+    "trap": "The constant-permeability reluctance and B²/(2μ) model is linear; saturation and hysteresis invalidate that simplification.",
     "formula": "",
     "calc": ""
   },
@@ -3215,7 +3211,7 @@ const vaultData = [
     "title": "RA 7832 — Anti-electricity pilferage",
     "answer": "Penalizes electricity pilferage and theft of electric transmission lines or materials.",
     "note": "Source: Philippine statute, https://issuances-library.senate.gov.ph/legislative%2Bissuances/Republic%20Act%20No.%207832; title and stated purpose checked 2026-12-10.",
-    "trap": "Distinguish theft (RA 7832) from obstruction (RA 11361).",
+    "trap": "Remember pilferage/theft versus obstruction: RA 7832 addresses the former; RA 11361 the latter.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3227,7 +3223,7 @@ const vaultData = [
     "title": "RA 10968 — Philippine Qualifications Framework Act",
     "answer": "Institutionalizes the Philippine Qualifications Framework and establishes its National Coordinating Council.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2018/ra_10968_2018.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Qualifications and learning outcomes, not energy conservation.",
+    "trap": "PQF concerns qualifications and learning outcomes. Do not confuse it with an energy conservation statute.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3251,7 +3247,7 @@ const vaultData = [
     "title": "RA 11361 — Anti-Obstruction of Power Lines Act",
     "answer": "Protects reliable and uninterrupted electricity transmission and distribution by addressing power line obstructions.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Section 5 requires corridor clearances consistent with the current PEC.",
+    "trap": "Remember obstruction and corridor clearance, not electricity theft. Section 5 and applicable official implementing provisions govern; no universal distance.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3263,7 +3259,7 @@ const vaultData = [
     "title": "RA 11371 — Murang Kuryente Act",
     "answer": "Allocates a portion of the national government's net Malampaya share toward stranded contract costs and stranded debts to reduce electricity rates.",
     "note": "Source: Philippine statute, https://lawphil.net/statutes/repacts/ra2019/ra_11371_2019.html; title and stated purpose checked 2026-12-10.",
-    "trap": "Distinguish from RA 11285 and RA 11361.",
+    "trap": "Associate Murang Kuryente with Malampaya share and stranded costs/debts, not the energy-efficiency or obstruction statutes.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3381,7 +3377,7 @@ const vaultData = [
     "title": "RA 8981 — PRC Modernization Act of 2000",
     "answer": "RA 8981 modernizes the Professional Regulation Commission.",
     "note": "Source: RA 8981, Section 1. https://lawphil.net/statutes/repacts/ra2000/ra_8981_2000.html (checked 2026-12-10).",
-    "trap": "Do not confuse this with RA 7920.",
+    "trap": "PRC modernization is RA 8981; the Electrical Engineering Law is RA 7920.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3393,7 +3389,7 @@ const vaultData = [
     "title": "Electrical system design — statutory definition",
     "answer": "Selection of electrical systems and planning their protection, control, monitoring, coordination and interlocking.",
     "note": "Source: RA 7920, Article I, Section 2(f). https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Power plant design is separately defined in Section 2(d).",
+    "trap": "Distinguish electrical system design from the separately defined power plant design in Section 2(d).",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3405,7 +3401,7 @@ const vaultData = [
     "title": "RA 7920 final provisions versus penalty clause",
     "answer": "Final provisions are Sections 43–45: repealing, separability and effectivity. Penalties belong to Section 40, Article IV.",
     "note": "Source: RA 7920, Sections 40, 43–45, https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Penalty is not in Article VI.",
+    "trap": "Remember the grouping: Sections 43–45 are final provisions; penalties appear in Section 40, not Article VI.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3417,7 +3413,7 @@ const vaultData = [
     "title": "Foreign reciprocity — RA 7920",
     "answer": "Reciprocal professional practice rights for Filipino engineers are a condition under the statute for foreign engineers.",
     "note": "Source: RA 7920, Article IV, Section 38. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Reciprocity does not by itself replace licensing or permit requirements.",
+    "trap": "Reciprocity is a condition, not an automatic license or permit. Check the applicable statutory requirements.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3429,7 +3425,7 @@ const vaultData = [
     "title": "Certificate of specialty — RA 7920",
     "answer": "The Board issues specialty certificates to qualified PEEs recommended by the accredited association, with Commission approval.",
     "note": "Source: RA 7920, Article IV, Section 37. https://lawphil.net/statutes/repacts/ra1995/ra_7920_1995.html (checked 2026-12-10).",
-    "trap": "Section 37 is specialty; Section 38 is reciprocity.",
+    "trap": "Section 37 = specialty certificate; Section 38 = foreign reciprocity. Do not swap the adjacent sections.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3453,7 +3449,7 @@ const vaultData = [
     "title": "Disciplinary grounds — RA 7920 Section 29",
     "answer": "Signing or sealing work neither prepared by the engineer nor performed under immediate supervision can be grounds for discipline.",
     "note": "Source: RA 7920, Section 29, https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/2/3041. Philippine statutory or agency source checked.",
-    "trap": "Fraud in obtaining registration is separately a disciplinary ground. Signing or sealing requires compliance with statutory supervision requirements.",
+    "trap": "Improper signing/sealing and fraudulent registration are distinct disciplinary grounds. Observe statutory supervision requirements.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3465,7 +3461,7 @@ const vaultData = [
     "title": "Electrical Safety Month — Proclamation 193",
     "answer": "May of every year is Electrical Safety Month.",
     "note": "Source: Proclamation No. 193 s. 2011, https://ldr.senate.gov.ph/executive-issuance/proclamation-no-193-s-2011. Philippine statutory or agency source checked.",
-    "trap": "Do not confuse proclamation number with RA 7920.",
+    "trap": "Remember May and Proclamation 193; do not confuse the proclamation with the electrical engineering law.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3477,7 +3473,7 @@ const vaultData = [
     "title": "PSALM Corporation",
     "answer": "Power Sector Assets and Liabilities Management Corporation.",
     "note": "Source: RA 9136, https://lawphil.net/statutes/repacts/ra2001/ra_9136_2001.html; Section 49. Philippine statutory or agency source checked.",
-    "trap": "Sector, not System; Corporation, not Commission.",
+    "trap": "PSALM: Power Sector (not System), Assets and Liabilities Management, Corporation (not Commission).",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3489,7 +3485,7 @@ const vaultData = [
     "title": "SPUG — missionary electrification",
     "answer": "Small Power Utilities Group of NPC; serves areas not connected to main grids.",
     "note": "Source: RA 9136 Section 70; https://spug.napocor.gov.ph/index.php/transparency/mandate-and-functions. Philippine statutory or agency source checked.",
-    "trap": "Small Power Utilities Group, not System Power Users Group.",
+    "trap": "SPUG: Small Power Utilities Group, not System Power Users Group. Associate it with missionary electrification.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"
@@ -3513,7 +3509,7 @@ const vaultData = [
     "title": "Transmission lines — RA 11361 definition",
     "answer": "Wires or lines forming the relevant portion of the transmission system.",
     "note": "Source: RA 11361, Section 4(u), https://lawphil.net/statutes/repacts/ra2019/ra_11361_2019.html; statute checked 2026-12-10.",
-    "trap": "Distinguish the lines from the complete system, which includes substations and associated facilities.",
+    "trap": "Transmission lines are the wires/lines; a transmission system also includes substations and associated facilities.",
     "formula": "",
     "calc": "",
     "sourceStatus": "statute-source-checked"

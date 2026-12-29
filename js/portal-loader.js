@@ -15,7 +15,7 @@
   globalThis.veEnsureVault=()=>{
     if(vaultPromise)return vaultPromise;
     vaultPromise=Promise.all([
-      loadScript('/data/vault.js?v=release-vault-quiz-24h-1218'),
+      loadScript('/data/vault.js?v=public-vault-20261230'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
       loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/vault-practice.js?v=study-format-1')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
@@ -27,7 +27,7 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
-    await loadScript('/js/app.js?v=brand-greeting-v5');
+    await loadScript('/js/app.js?v=public-vault-20261230');
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
