@@ -1556,30 +1556,54 @@ const vaultData = [
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "PEC Voltage Drop (Single-Phase & Three-Phase)",
-    "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}, \\quad \\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$\\text{VD}_{1\\phi} = \\frac{2 K I L}{\\text{CM}}$$\n$$\\text{VD}_{3\\phi} = \\frac{\\sqrt{3} K I L}{\\text{CM}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Resistance-only approximation with unity power factor and balanced three-phase case; K depends on material/temperature and chosen units. VD is not a PEC limit. Use full impedance/power factor model when needed.",
     "formulaVerification": "external-check-pending",
-    "trap": "Use one-way length and matching K units; approximation neglects reactance."
+    "trap": "One-way length; do not mix metric area with circular-mil constants.",
+    "formulaUses": [
+      "VD: approximate voltage drop (V); K: resistivity constant matching circular-mil and length units; I: RMS current (A); L: one-way length; CM: conductor cross-section in circular mils."
+    ],
+    "calc": "Given the classroom voltage term KIL/CM = 2 V: single-phase result 4 V; balanced three-phase ≈3.464 V.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "PEC Motor Branch Circuit Conductor & OCPD",
-    "formula": "$$I_{\\text{cond}} \\ge 1.25\\, I_{\\text{FLC}}, \\quad I_{\\text{breaker (inv-time)}} \\le 2.50\\, I_{\\text{FLC}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{cond,calc}}=1.25 I_{\\mathrm{FLC}}$$\n$$I_{\\mathrm{CB,calc}}=2.50 I_{\\mathrm{FLC}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Use given classroom multipliers only when the problem explicitly specifies them. Official motor FLC tables, type of motor/protection, starting conditions, overload and rounding/exception rules require separate verification.",
     "formulaVerification": "external-check-pending",
-    "trap": "Do not confuse conductor minimum with protective-device maximum; confirm official code."
+    "trap": "Branch short-circuit protection is not motor overload protection; no device selection approval.",
+    "formulaUses": [
+      "I_FLC: stipulated full-load current (A); I_cond,calc: classroom minimum candidate; I_CB,calc: classroom upper bound under stipulated factor."
+    ],
+    "calc": "If stated FLC=10 and question provides factors 1.25 and 2.50, arithmetic gives 12.5 and 25.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "PEC Continuous vs. Non-Continuous Load Sizing",
-    "formula": "$$I_{\\text{OCPD/cond}} \\ge 1.25\\, I_{\\text{continuous}} + 1.00\\, I_{\\text{non-continuous}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{calc}}=1.25 I_{\\mathrm{cont}}+I_{\\mathrm{noncont}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Only evaluate the given 125% and 100% classroom factors when explicitly stipulated. Conductor ampacity and OCPD are different selection processes; exceptions, equipment ratings and other requirements may apply.",
     "formulaVerification": "external-check-pending",
-    "trap": "Do not apply multiplier to all loads indiscriminately; verify code and exceptions."
+    "trap": "Do not treat calculated value as a conductor or breaker rating.",
+    "formulaUses": [
+      "I_cont,I_noncont: assumed continuous and noncontinuous loads (A); I_calc: classroom calculated current (A)."
+    ],
+    "calc": "For abstract given values 10 and 5, expression 1.25×10+5=17.5.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
@@ -3269,70 +3293,126 @@ const vaultData = [
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Hermetic motor-compressor disconnect",
-    "formula": "$$I_D\\geq1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{D,\\mathrm{calc}}=1.15\\max(I_{\\mathrm{rated-load}},I_{\\mathrm{branch-selection}})$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Evaluate greater-of-two expression only if supplied by problem; applicability and equipment/disconnect ratings require official code review.",
     "formulaVerification": "external-check-pending",
-    "trap": "Use greater of stated currents only under applicable code case; not installation approval."
+    "trap": "Do not identify this as a verified disconnect size.",
+    "formulaUses": [
+      "I_D,calc: classroom disconnect current result; I_rated-load, I_branch-selection: given currents (A)."
+    ],
+    "calc": "Given numbers 10 and 12 and stated multiplier 1.15: 13.8.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Multiple motor feeder minimum ampacity",
-    "formula": "$$I_f\\geq1.25I_{max}+\\sum I_{other}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{f,\\mathrm{calc}}=1.25I_{\\max}+\\sum I_{\\mathrm{other}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Isolated all-motor classroom case with stated multiplier. Actual feeder may include other loads, demand exceptions and applicable FLC basis.",
     "formulaVerification": "external-check-pending",
-    "trap": "Apply 125% to largest applicable motor FLC only; official code review required."
+    "trap": "Not a protective-device size or universal feeder design rule.",
+    "formulaUses": [
+      "I_f,calc: classroom feeder calculation; I_max: largest applicable given current; I_other: other given motor currents (A)."
+    ],
+    "calc": "Given 20,10,5 and stipulated largest-current factor 1.25: 25+10+5=40.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Multiple motor feeder non-time-delay fuse study method",
-    "formula": "$$I_{\\mathrm{feeder,OCPD}}\\leq I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{feeder,calc}}=I_{\\mathrm{largest,branch\\,SCPD}}+\\sum I_{\\mathrm{other,FLC}}$$\n$$I_{\\mathrm{classroom}}=3I_{\\max}+\\sum I_{\\mathrm{other}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Distinguish largest branch protective-device value from largest FLC; they need not refer to the same motor. Second expression is only an explicitly given classroom assumption for a 3× factor. Official PEC sizing and permitted exceptions unconfirmed.",
     "formulaVerification": "external-check-pending",
-    "trap": "Largest permitted branch SCPD may not equal 3× largest FLC; verify code."
+    "trap": "Do not infer branch device rating from FLC alone.",
+    "formulaUses": [
+      "I_feeder,calc: classroom feeder protection result; I_largest,branch SCPD: given largest applicable branch short-circuit protective-device value; I_other,FLC: remaining motor currents."
+    ],
+    "calc": "If largest given branch value=30 and other currents total=15, first expression yields 45.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Generator conductor minimum ampacity",
-    "formula": "$$I_{cond}\\geq1.15I_{nameplate}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{cond,calc}}=1.15I_{\\mathrm{nameplate}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Evaluate only for stipulated factor and nameplate basis. Generator connection, conductor location and other case-specific code provisions require independent verification.",
     "formulaVerification": "external-check-pending",
-    "trap": "Use nameplate current only under stated rule; verify code and installation."
+    "trap": "Not a verified universal generator-conductor minimum.",
+    "formulaUses": [
+      "I_cond,calc: classroom current expression; I_nameplate: specified nameplate current (A)."
+    ],
+    "calc": "Given nameplate current=10 and factor=1.15, expression yields 11.5.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Supervised transformer protection classroom case",
-    "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P},\\quad I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{fuse,max}=3I_P,\\quad I_{CB,max}=2.5I_S$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_P=\\frac{S}{\\sqrt3 V_P}$$\n$$I_S=\\frac{S}{\\sqrt3 V_S}$$\n$$I_{\\mathrm{fuse,calc}}=3I_P$$\n$$I_{\\mathrm{CB,calc}}=2.5I_S$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. First expressions are balanced three-phase rating identities. The 3 and 2.5 protection factors apply only when explicitly assumed by a classroom problem; transformer voltage, impedance, supervision, winding and protection arrangement require code check.",
     "formulaVerification": "external-check-pending",
-    "trap": "Do not treat classroom multipliers as universal transformer protection limits."
+    "trap": "Not a universal transformer protection limit; use total VA and line-line voltage.",
+    "formulaUses": [
+      "S: total three-phase VA; V_P,V_S: line-line RMS volts; I_P,I_S: ideal rated line current (A); I_fuse,calc,I_CB,calc: classroom factor results."
+    ],
+    "calc": "If given rated line currents 10 and 20 A and stipulated factors 3 and 2.5, expressions yield 30 and 50.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Capacitor circuit conductor minimum ampacity",
-    "formula": "$$I_{cond}\\geq1.35I_{rated}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{cond,calc}}=1.35I_{\\mathrm{rated}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. Use supplied factor as an arithmetic exercise. Harmonics, capacitor bank arrangement and code provisions must be verified for real equipment.",
     "formulaVerification": "external-check-pending",
-    "trap": "Rated current differs from kVAR; check harmonic effects and official code."
+    "trap": "Rated current differs from kVAR; not a general capacitor installation rule.",
+    "formulaUses": [
+      "I_cond,calc: classroom current calculation; I_rated: given capacitor rated current (A)."
+    ],
+    "calc": "Given rated current 10 and stated factor 1.35: 13.5.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "type": "FORMULA",
     "cat": "ESAS",
     "topic": "PEC formulas",
     "title": "Solar photovoltaic conductor sizing study rule",
-    "formula": "$$I_{cond}\\geq1.25I_{computed}$$",
-    "note": "Study reference only. Check the official PEC for applicability, exceptions and limits before applying it.",
+    "formula": "$$I_{\\mathrm{cond,calc}}=1.25I_{\\mathrm{computed}}$$",
+    "note": "Official PEC verification pending — classroom study only, not a verified code requirement or installation instruction. A single factor is a conditional classroom expression only; PV maximum-current calculation, continuous operation, conductor adjustments and protection can involve additional distinct factors. Verify applicable official provisions.",
     "formulaVerification": "external-check-pending",
-    "trap": "A single 125% factor may not cover actual PV sizing; verify all code factors."
+    "trap": "Do not collapse separate PV current and ampacity factors into one multiplier.",
+    "formulaUses": [
+      "I_cond,calc: classroom current result; I_computed: specified computed current (A)."
+    ],
+    "calc": "If question supplies computed current=10 and factor=1.25, expression yields 12.5.",
+    "technicalReview": "2026-12-20: official PEC confirmation required; do not use this entry for field design or installation approval.",
+    "formulaVerificationDate": "2026-12-20",
+    "phase1StudyReview": "official-code-hold",
+    "formulaEvidenceScope": "Arithmetic reviewed using explicitly supplied classroom assumptions only; Philippine Electrical Code provision, edition, applicability and exceptions not independently confirmed."
   },
   {
     "cat": "ESAS",
