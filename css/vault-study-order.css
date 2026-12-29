@@ -1,0 +1,39 @@
+/* Shared Vault reader refinement. No effect outside the formula handbook. */
+#tab-vault #vault-list .ve-handbook-section{border-top:1px solid rgba(111,145,188,.25);margin:0;min-width:0}
+#tab-vault #vault-list .ve-handbook-section>summary{min-height:44px;box-sizing:border-box;padding:10px 2px!important;line-height:1.4!important;cursor:pointer}
+#tab-vault #vault-list .ve-handbook-section-body{min-width:0;padding:4px 3px 13px!important;overflow-wrap:anywhere}
+#tab-vault #vault-list .ve-handbook-essentials .ve-formula-condition{margin:0 0 12px;line-height:1.55}
+#tab-vault #vault-list .ve-variable-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:6px 12px}
+#tab-vault #vault-list .ve-variable-list li{border-left:2px solid #4e789a;background:#0b2035;border-radius:3px;padding:6px 9px;min-width:0;line-height:1.45;color:#d3e3f5}
+#tab-vault #vault-list .ve-handbook-technique .ve-handbook-calc,
+#tab-vault #vault-list .ve-solve-compact,
+#tab-vault #vault-list .ve-caltech-example{display:grid;gap:11px;min-width:0}
+#tab-vault #vault-list .ve-caltech-block{margin:0;min-width:0}
+#tab-vault #vault-list .ve-caltech-block p,
+#tab-vault #vault-list .ve-caltech-mode,
+#tab-vault #vault-list .ve-caltech-steps{margin:0!important;line-height:1.55!important}
+#tab-vault #vault-list .ve-caltech-block .ve-computation-label{margin:0 0 4px!important;color:#b9d4ed}
+#tab-vault #vault-list .ve-caltech-mode{color:#9ddcfa;border-left:3px solid #2597bd;padding:5px 10px;background:#0b2035;border-radius:4px}
+#tab-vault #vault-list .ve-caltech-steps{padding-left:1.45rem!important;display:grid;gap:7px}
+#tab-vault #vault-list .ve-caltech-steps li{padding-left:3px}
+#tab-vault #vault-list .ve-handbook-input{margin:0!important;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#tab-vault #vault-list .ve-handbook-input .ve-calculator-input{white-space:normal;overflow-wrap:anywhere}
+#tab-vault #vault-list .ve-caltech-answer{border:1px solid #2e8067;background:#103b35;border-radius:9px;padding:10px 12px;color:#a7efc6}
+#tab-vault #vault-list .ve-caltech-answer .ve-computation-label{color:#91d9bb!important}
+#tab-vault #vault-list .ve-caltech-answer p{font-weight:700;color:#abf0c8}
+#tab-vault #vault-list .ve-caltech-check,
+#tab-vault #vault-list .ve-caltech-practice{border-top:1px solid rgba(111,145,188,.24);min-width:0}
+#tab-vault #vault-list .ve-caltech-practice>summary{min-height:44px;box-sizing:border-box;padding:9px 2px;cursor:pointer;color:#f5cf80;font-weight:650}
+#tab-vault #vault-list .ve-caltech-practice[open]>*:not(summary){margin:7px 0}
+#tab-vault #vault-list .ve-vault-practice-actions{margin:10px 0!important}
+#tab-vault #vault-list .ve-vault-practice-actions>div:first-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#tab-vault #vault-list .ve-vault-practice-actions button{min-height:44px;text-align:center;white-space:normal;line-height:1.35}
+#tab-vault #vault-list .ve-handbook-support .ve-selection-tip{margin:0 0 10px;line-height:1.55}
+@media(max-width:767px){
+ #tab-vault #vault-list .ve-formula-pair{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;min-width:0}
+ #tab-vault #vault-list .ve-formula-pair>*{min-width:0;max-width:100%;width:100%}
+ #tab-vault #vault-list .ve-handbook-section>summary{font-size:16px!important}
+ #tab-vault #vault-list .ve-caltech-block p,#tab-vault #vault-list .ve-caltech-steps li,#tab-vault #vault-list .ve-caltech-mode,#tab-vault #vault-list .ve-formula-condition,#tab-vault #vault-list .ve-variable-list li{font-size:15px!important;line-height:1.55!important}
+ #tab-vault #vault-list .ve-caltech-block .ve-computation-label{font-size:13px!important}
+}
+@media(max-width:345px){#tab-vault #vault-list .ve-vault-practice-actions>div:first-child{grid-template-columns:1fr}}

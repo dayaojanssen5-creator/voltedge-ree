@@ -1,5 +1,5 @@
 /* Static formula learning guides. */
-    function veHandbookVisual(item){
+    function veHandbookVisual(item,part='all'){
       const key=String(item.title||'').toLowerCase();
       const guides={
         "ohm's law and basic dc power":["One closed path: read source voltage and resistance; use I=V/R for current, V=IR for voltage, R=V/I for resistance. For power, choose P=VI when V and I are known, I²R when I and R are known, or V²/R when V and R are known.","<path d='M65 65V25H240V58m0 84v35H165m-32 0H65V105 M240 58l-9 7 18 10-18 10 18 10-18 10 18 10-18 10 9 7v10 M48 65h34 M55 77h20 M48 93h34 M55 105h20'/><circle cx='149' cy='177' r='16'/><text x='149' y='182' text-anchor='middle'>A</text><text x='22' y='90'>24 V</text><text x='258' y='103'>6 Ω</text><text x='110' y='48'>I →</text>"],
@@ -21,7 +21,21 @@
       const study=globalThis.VE_FORMULA_STUDY?.[item.cat]?.[item.title];
       if(!entry&&!custom.length&&!study)return '';
       const svg=entry?.[1]?'<svg class="ve-study-diagram" viewBox="0 0 320 200" role="img" aria-label="'+escapeHtml(item.title)+' example diagram" xmlns="http://www.w3.org/2000/svg">'+entry[1]+'</svg>':'';
-      return (study?'<p>'+escapeHtml(study)+'</p>':entry?'<p>'+escapeHtml(entry[0])+'</p>':'')+custom.map(v=>'<p>'+escapeHtml(v)+'</p>').join('')+svg+veAdvancedDiagramHtml(item);
+      const cue=study||entry?.[0]||'';
+      // Detailed variable definitions replace the older abbreviated list in the essentials.
+      const variableMarkup=custom.length?'<ul class="ve-variable-list">'+custom.flatMap(v=>{
+        const items=v.split(/;\s*/).filter(Boolean);
+        return items.length>1&&items.every(x=>/[:=]/.test(x))?items:[v];
+      }).map(v=>'<li>'+escapeHtml(v)+'</li>').join('')+'</ul>':'';
+      const basic=variableMarkup|| (cue?'<p>'+escapeHtml(cue)+'</p>':'');
+      if(part==='essentials')return basic;
+      if(part==='support'){
+        // Keep specialized selection guidance accessible without repeating it in the core reading flow.
+        const distinctCue=item.title==='Series RLC Resonance & Quality Factor'?'Higher Q means narrower bandwidth for a fixed resonant frequency.':item.title==="Ohm's law and basic DC power"?'For power, choose P=VI when V and I are known, P=I²R when I and R are known, or P=V²/R when V and R are known.':cue;
+        const tips=custom.length&&distinctCue?'<p class="ve-selection-tip">'+escapeHtml(distinctCue)+'</p>':'';
+        return tips+svg+veAdvancedDiagramHtml(item);
+      }
+      return (cue?'<p>'+escapeHtml(cue)+'</p>':'')+variableMarkup+svg+veAdvancedDiagramHtml(item);
     }
 
 // Advanced diagrams are optional study aids, not a source of numerical givens.

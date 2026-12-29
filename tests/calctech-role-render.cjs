@@ -22,7 +22,25 @@ for(const prefix of ['', 'experimental/']){
    if(h.includes('Calculator Technique · Canon'))counts.techniques++;
    if(h.includes('Shortcut formula'))counts.shortcuts++;
    if(h.includes('SOLVE Calculator Shortcut'))counts.solve++;
-   if(h.includes('data-ve-practice-root'))counts.practice++;
+   if(h.includes('data-ve-practice-root')){
+    counts.practice++;
+    assert(h.indexOf('data-ve-practice-action="sample"')<h.indexOf('data-ve-practice-action="'+(prefix&&h.includes('data-ve-practice-action="train"')?'train':'start')+'"'),item.title+' worked example before practice');
+    assert(h.indexOf('data-ve-practice-root')<h.indexOf('Common Mistakes'),item.title+' practice before supporting mistakes');
+   }
+   if(item.phase1StudyReview!=='official-code-hold'){
+    const essentials=h.indexOf('When to use &amp; variables');
+    assert(essentials>=0,item.title+' essentials');
+    for(const heading of ['Calculator Technique · Canon','SOLVE Calculator Shortcut']){
+      if(h.includes(heading))assert(essentials<h.indexOf(heading),item.title+' essentials before calculator');
+    }
+    const support=h.indexOf('ve-handbook-support');
+    if(support>=0)assert(h.indexOf('Common Mistakes')<support,item.title+' supporting tips last');
+    if(item.title==='Series RLC Resonance & Quality Factor'&&prefix){
+      const start=h.indexOf('ve-handbook-essentials'),end=h.indexOf('SOLVE Calculator Shortcut');
+      assert(h.slice(start,end).includes('ve-variable-list'));
+      assert(!h.slice(start,end).includes('L H, C F, R Ω; fr locates'), 'redundant abbreviated RLC variable list');
+    }
+   }
    if(h.includes('Official PEC verification pending'))counts.holds++;
    if(role==='regular')assert(!h.includes('data-ve-practice-root')&&!h.includes('ve-advanced-diagram'),item.title);
    if(item.phase1StudyReview==='official-code-hold')assert(!h.includes('data-ve-practice-root')&&!h.includes('Calculator Technique · Canon'));

@@ -58,9 +58,9 @@ function attach(item,card){
  for(const i of inputs)i.addEventListener('input',paint);
  const reset=document.createElement('button');reset.type='button';reset.className='ve-illustration-reset';reset.textContent='Reset values';reset.addEventListener('click',()=>{inputs.forEach((i,n)=>{i.value=model.fields[n].value;});paint();});
  d.append(fields,result,reset);paint();
- const guide=card.querySelector('.ve-handbook-visual'),staticDiagram=guide?.querySelector('svg.ve-study-diagram');
+ const guide=card.querySelector('.ve-handbook-visual'),staticDiagram=guide?.querySelector(':scope > .ve-handbook-section-body > svg.ve-study-diagram');
  // Preserve the original guide text; replace only the redundant static diagram.
- if(staticDiagram){d.open=true;staticDiagram.replaceWith(d);}else if(guide)guide.after(d);else card.append(d);return true;
+ if(staticDiagram){d.open=false;staticDiagram.replaceWith(d);}else if(guide){(guide.querySelector('.ve-handbook-section-body')||guide).append(d);}else card.append(d);return true;
 }
 const api={getModel,evaluate,attach,titles:Object.keys(models)};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.veVaultIllustrations=api;
