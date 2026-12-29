@@ -789,12 +789,6 @@
               </div>
 
               <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
-                <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Calculator settings <span class="text-slate-400 font-normal">· Optional</span></summary>
-                <label for="calculator-model" class="text-xs text-slate-300">Your calculator</label>
-                <select id="calculator-model" onchange="saveCalculatorPreference()" class="w-full bg-[#0A192F] border border-[#1E3A5F] rounded-lg p-2 text-xs text-white"><option value="auto">Automatic / model-neutral</option><option value="Canon F-789SGA">Canon F-789SGA (transparent casing)</option></select>
-                <p id="calculator-pref-status" class="text-[10px] text-slate-400" role="status">Optional: tailors calculator instructions in new guides. Quiz scores and saved solutions are unchanged.</p><p class="text-[10px] text-slate-400">Both supported models appear on the <a class="text-sky-300 underline" href="https://www.prc.gov.ph/node/6984" target="_blank" rel="noopener noreferrer">PRC general list</a>; check the applicable REE exam program. Canon F-789SGA requires transparent casing.</p>
-              </details>
-              <details class="border-t border-[#1E3A5F] pt-2 space-y-2">
                 <summary class="cursor-pointer text-xs font-semibold text-slate-200 py-1">Privacy &amp; Security</summary>
                 <div class="grid gap-2 text-xs pt-2">
                   <button type="button" onclick="openLegalModal('terms')" class="text-left text-sky-300 p-2">Terms of Use</button>
@@ -803,7 +797,7 @@
                   <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Privacy%20Request">Contact Privacy Support</a>
                   <a class="text-sky-300 p-2" href="mailto:voltedgeree11@gmail.com?subject=Copyright%20Concern">Report Copyright Concern</a>
                   <a class="text-rose-300 p-2 border-t border-[#1E3A5F]" href="mailto:voltedgeree11@gmail.com?subject=Account%20Deletion%20Request">Request Account Deletion</a>
-                  <p class="text-[10px] text-slate-400">Requests are handled by email, not automatically. Use your registered email; never send your password. Copyright reports should identify the affected material and your rights or authorization.</p>
+                  <p class="text-[10px] text-slate-400">Data access, correction and deletion requests are handled by email, not automatically. Use your registered email; identity verification may be needed. Never send your password. Clearing browser data does not delete your account. Copyright reports should identify the affected material and your rights or authorization.</p>
                 </div>
               </details>
               <p id="ve-account-role" class="text-[11px] text-slate-400 border-t border-[#1E3A5F] pt-2">Account: Regular</p>
@@ -1095,7 +1089,7 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/portal-loader.js?v=public-vault-20261230"></script>
+  <script src="/js/portal-loader.js?v=canon-privacy-20261230"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

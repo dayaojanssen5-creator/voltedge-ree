@@ -27,7 +27,7 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=quiz-paging-1');
-    await loadScript('/js/app.js?v=public-vault-20261230');
+    await loadScript('/js/app.js?v=canon-privacy-20261230');
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){

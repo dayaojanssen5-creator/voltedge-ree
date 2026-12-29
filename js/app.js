@@ -85,6 +85,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
     }
 
     const STORAGE_LAST_EMAIL_KEY = 'voltedge_ree_vercel_last_email_v4';
+    try { localStorage.removeItem(STORAGE_LAST_EMAIL_KEY); } catch {}
     const SCANNED_IMAGE_HASHES_KEY = 'voltedge_ree_scanned_image_hashes_v1';
     const EXERCISE_QUIZ_STATE_KEY = 'voltedge_exercise_quiz_state_v3_random_mix';
     const MAX_SCAN_IMAGES = 1; // Beta limit; restore multi-photo support after reliability testing.
@@ -2579,42 +2580,17 @@ function calculatorSymbols(value = '') {
       });
     }
 
-    const CALCULATOR_MODELS = new Set(["auto","Canon F-789SGA"]);
-    function normalizeCalculatorModel(value) {
-      return CALCULATOR_MODELS.has(value) ? value : 'auto';
-    }
-    async function saveCalculatorPreference() {
-      const select = document.getElementById('calculator-model');
-      const status = document.getElementById('calculator-pref-status');
-      if (!currentAuthUser || !supabaseClient?.auth) return;
-      const userId = currentAuthUser.id;
-      const previous = normalizeCalculatorModel(currentAuthUser.user_metadata?.calculator_model);
-      const model = normalizeCalculatorModel(select.value);
-      select.disabled = true;
-      status.textContent = 'Saving preference…';
-      try {
-        const { data, error } = await supabaseClient.auth.updateUser({ data: { calculator_model: model } });
-        if (error) throw error;
-        if (currentAuthUser?.id !== userId) return;
-        currentAuthUser = data.user;
-        status.textContent = 'Saved to your account. Used for new AI solutions.';
-      } catch (error) {
-        if (currentAuthUser?.id !== userId) return;
-        select.value = previous;
-        status.textContent = 'Could not save preference. Please retry.';
-      } finally { select.disabled = false; }
-    }
+    const VOLTEDGE_CALCULATOR_MODEL = 'Canon F-789SGA';
 
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
       await globalThis.veEnsureVault();
       if(!veCanScan())throw Error('Scan is temporarily under maintenance.');
       const headers = { 'Content-Type': 'application/json' };
-      let calculatorModel = 'auto';
+      const calculatorModel = VOLTEDGE_CALCULATOR_MODEL;
       if (supabaseClient?.auth) {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
-        calculatorModel = normalizeCalculatorModel(session?.user?.user_metadata?.calculator_model);
       }
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 65000);
@@ -3870,10 +3846,10 @@ function veAnswersAgree(question,a,b) {
 ];
 
     function restoreLastLoginEmail() {
-      const lastEmail = localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
+      try { localStorage.removeItem(STORAGE_LAST_EMAIL_KEY); } catch {}
       const emailInput = document.getElementById('login-email');
       const passwordInput = document.getElementById('login-password');
-      if (emailInput) emailInput.value = lastEmail;
+      if (emailInput) emailInput.value = '';
       if (passwordInput) passwordInput.value = '';
     }
 
@@ -3996,7 +3972,7 @@ function veAnswersAgree(question,a,b) {
       }
 
       currentAuthUser = data.user;
-      try { localStorage.setItem(STORAGE_LAST_EMAIL_KEY,email); } catch {}
+      try { localStorage.removeItem(STORAGE_LAST_EMAIL_KEY); } catch {}
       try {
         const profile = await fetchOrCreateProfile(data.user);
         await loadUserIntoPortal(profile);
@@ -4049,7 +4025,7 @@ function veAnswersAgree(question,a,b) {
       }
 
       pendingRegSignup = { name, email, password, batch, acceptedAt };
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, email);
+      try { localStorage.removeItem(STORAGE_LAST_EMAIL_KEY); } catch {}
       document.getElementById('reg-otp-target').textContent = email;
       document.getElementById('reg-otp-code').value = '';
       setRegStep(true);
@@ -4112,7 +4088,7 @@ function veAnswersAgree(question,a,b) {
       }
 
       currentAuthUser = data.user;
-      localStorage.setItem(STORAGE_LAST_EMAIL_KEY, pendingRegSignup.email);
+      try { localStorage.removeItem(STORAGE_LAST_EMAIL_KEY); } catch {}
       const regMeta = { ...pendingRegSignup };
       pendingRegSignup = null;
       setRegStep(false);
@@ -4304,8 +4280,6 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('profile-initials').textContent = initials;
       document.getElementById('profile-name').textContent = user.name;
       document.getElementById('profile-email').textContent = user.email;
-      document.getElementById('calculator-model').value = normalizeCalculatorModel(currentAuthUser?.user_metadata?.calculator_model);
-      document.getElementById('calculator-pref-status').textContent = 'Optional: tailors calculator instructions for new AI solutions. Quiz scores and saved solutions are unchanged.';
 
       document.getElementById('exam-schedule-select').value =
         String(user.batch || '').startsWith('September') ? '2027-09-03T08:00:00+08:00' : '2027-04-26T08:00:00+08:00';
