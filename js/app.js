@@ -2499,7 +2499,7 @@ function calculatorSymbols(value = '') {
     }
 
     function openScannerDirectly() {
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       switchTab('guide');
       setGuideSubView('scan');
     }
@@ -2585,7 +2585,7 @@ function calculatorSymbols(value = '') {
     // Backend owns model fallback; avoid duplicate paid requests.
     async function callSolveApi(payload) {
       await globalThis.veEnsureVault();
-      if(!veCanScan())throw Error('Scan is temporarily under maintenance.');
+      if(!veCanScan())throw Error('Scan is no longer available. Use Vault or Quiz.');
       const headers = { 'Content-Type': 'application/json' };
       const calculatorModel = VOLTEDGE_CALCULATOR_MODEL;
       if (supabaseClient?.auth) {
@@ -2707,7 +2707,7 @@ function veAnswersAgree(question,a,b) {
       return q;
     }
     async function veRecheckChoice(id) {
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if(scanBatchInProgress||textSolveInProgress||veDetailBusy) return showToast('Finish the active request first.');
       const context=veQuickContext.get(id), entry=veResults.find(x=>x.draftId===id);
       if(!context||!entry||context.owner!==currentAuthUser?.id)return;
@@ -2726,7 +2726,7 @@ function veAnswersAgree(question,a,b) {
       }catch(e){showToast(e.message||'Re-read failed.');}finally{veDetailBusy=false;}
     }
     async function veOpenSolution(id) {
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) { showToast('Answers are still arriving. Open this solution after the active request finishes.'); return; }
       const entry = veResults.find(x => x.draftId === id);
       const context = veQuickContext.get(id);
@@ -2759,7 +2759,7 @@ function veAnswersAgree(question,a,b) {
       } finally {clearTimeout(noticeTimer);veDetailBusy=false; if(button && button.isConnected){button.disabled=false;button.textContent='Solution';}}
     }
     async function veSaveDetail(id) {
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if (veDetailBusy || scanBatchInProgress || textSolveInProgress) {showToast('Finish the current request first.'); return;}
       const context=veQuickContext.get(id);
       if (!context || context.owner !== currentAuthUser?.id) return;
@@ -2819,7 +2819,7 @@ function veAnswersAgree(question,a,b) {
     let scanCooldownUntil = 0;
     const scanShouldPause = error => !error?.status || [401,403,429,500,502,503,504].includes(error.status);
     async function retryPendingScan() {
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy || !retryScanWork) return;
       if (Date.now() < scanCooldownUntil) { showToast(`AI cooldown: retry in ${Math.ceil((scanCooldownUntil-Date.now())/1000)} seconds.`); return; }
       veClearRetry();
@@ -2834,7 +2834,7 @@ function veAnswersAgree(question,a,b) {
     let veScanPhotoOverflow=null;
     let veScanPhotoFocus=null;
     function veOpenScanPhoto(){
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       const preview=document.getElementById('ocr-preview-img');
       const dialog=document.getElementById('ve-scan-photo-dialog');
       const photo=document.getElementById('ve-scan-photo-full');
@@ -2871,7 +2871,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function handleImageScanAndSolve(event) {
-      if(!veCanScan()){event.target.value='';showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){event.target.value='';showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if (scanBatchInProgress || textSolveInProgress || veDetailBusy) {
         showToast('A scan is already processing. Please wait for it to finish.');
         return;
@@ -3403,7 +3403,7 @@ function veAnswersAgree(question,a,b) {
 
     async function solveCurrentText() {
       try{await globalThis.veEnsureVault();}catch{showToast('Study references unavailable. Retry when your connection recovers.');return;}
-      if(!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if (textSolveInProgress || scanBatchInProgress || veDetailBusy) {
         showToast('A solve request is already running. Please wait.');
         return;
@@ -4246,7 +4246,7 @@ function veAnswersAgree(question,a,b) {
     async function veShowOwnerStats(){
       if(veAccountRole!=='owner')return;const uid=currentAuthUser?.id;const el=document.getElementById('ve-owner-stats');
       const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=k=>date.find(p=>p.type===k).value;const day=v('year')+'-'+v('month')+'-'+v('day');
-      try{const [g,u]=await Promise.all([supabaseClient.from('ve_ai_daily_global').select('attempts').eq('day',day).maybeSingle(),supabaseClient.from('ve_ai_daily_user').select('attempts,scans').eq('day',day).eq('user_id',uid).maybeSingle()]);if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(g.error||u.error)throw Error('Usage unavailable');const stats=veHybridStore('stats',uid)||{};el.textContent='Global provider attempts: '+(g.data?.attempts||0)+' / 300\nMy scan starts: '+(u.data?.scans||0)+' / 30\nMy provider attempts: '+(u.data?.attempts||0)+' / 360\nLocal solutions (browser): '+((Number(stats.localTyped)||0)+(Number(stats.localPhoto)||0));}catch{if(currentAuthUser?.id===uid)el.textContent='Could not load server usage. Refresh to retry.';}
+      try{const [g,u]=await Promise.all([supabaseClient.from('ve_ai_daily_global').select('attempts').eq('day',day).maybeSingle(),supabaseClient.from('ve_ai_daily_user').select('attempts').eq('day',day).eq('user_id',uid).maybeSingle()]);if(currentAuthUser?.id!==uid||veAccountRole!=='owner')return;if(g.error||u.error)throw Error('Usage unavailable');el.textContent='Global provider attempts today: '+(g.data?.attempts||0)+'\nMy provider attempts today: '+(u.data?.attempts||0);}catch{if(currentAuthUser?.id===uid)el.textContent='Could not load server usage. Refresh to retry.';}
     }
     // Nonessential views must not make a valid authenticated session unusable.
     function veRunPortalSection(label, render) {
@@ -4256,23 +4256,8 @@ function veAnswersAgree(question,a,b) {
         return false;
       }
     }
-    // Owner-only preview navigation; the preview still verifies its own role.
-    function veOpenOwnerPreview(uid) {
-      if (!uid || currentAuthUser?.id !== uid || veAccountRole !== 'owner') return false;
-      const stable = new URLSearchParams(window.location.search).get('stable') === '1';
-      const key = 've.ownerStable:' + uid;
-      if (stable) {
-        try { sessionStorage.setItem(key, '1'); } catch {}
-        return false;
-      }
-      try { if (sessionStorage.getItem(key) === '1') return false; } catch {}
-      window.location.replace('https://voltedge-6qxgqvlbl-voltedge-ree.vercel.app/');
-      return true;
-    }
     async function loadUserIntoPortal(user) {
-      const ownerRouteUid = currentAuthUser?.id;
       await veLoadRole();
-      if (veOpenOwnerPreview(ownerRouteUid)) return;
       if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
       const localState = readLocalExerciseQuizState(user);
@@ -4369,7 +4354,7 @@ function veAnswersAgree(question,a,b) {
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
       if(tabName==='scan')tabName='guide';
-      if(tabName==='guide'&&!veCanScan()){showToast('Scan is temporarily under maintenance.');return;}
+      if(tabName==='guide'&&!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
       if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
       ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');

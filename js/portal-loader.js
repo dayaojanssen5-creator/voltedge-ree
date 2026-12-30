@@ -23,11 +23,11 @@
   };
   try{
     await Promise.all([
-      loadScript('/js/scan-access.js?v=owner-scan-lock-1'),
+      loadScript('/js/scan-access.js?v=retired-scan-20261230'),
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=stats-coalesce-20261230');
-    await loadScript('/js/app.js?v=lazy-reads-20261230');
+    await loadScript('/js/app.js?v=retired-scan-20261230');
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
