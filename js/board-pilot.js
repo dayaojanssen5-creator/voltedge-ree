@@ -1,5 +1,6 @@
 (function(){
 let run=null,seq=0,statusSeq=0,timer=null;
+let statusRequest=null;
 function stopTimer(){if(timer!==null)clearInterval(timer);timer=null;}
 const $=id=>document.getElementById(id);
 function allowed(){return ['owner','beta','regular'].includes(veAccountRole)&&!!currentAuthUser?.id;}
@@ -32,7 +33,25 @@ async function loadReserve(){if(!owner())return;const token=++reserveSeq,uid=cur
 window.veShowBoardPilot=function(){if(allowed()){$('ve-board-pilot').hidden=false;$('ve-mock-access').hidden=true;if(!$('tab-mock').classList.contains('hidden'))window.veRefreshBoardStatus?.();}const panel=$('ve-owner-bank');if(panel){if(!owner()){clearReserve();return;}panel.dataset.ownerAccess='true';panel.hidden=false;if(location.hash==='#ve-owner-retired'){panel.open=true;$('ve-owner-retired').open=true;if(!retiredLoaded&&!retiredLoading)loadRetired();}else if(location.hash==='#ve-owner-bank'){panel.open=true;loadReserve();}}};
 function nextDate(data){return new Date(data.next_available_at).toLocaleString('en-PH',{timeZone:'Asia/Manila',dateStyle:'medium',timeStyle:'short'})+' (Philippine time)';}
 function setBoardStatus(data){const b=$('ve-board-start'),s=$('ve-board-status'),r=$('ve-board-reset');if(!b||!s||!r)return;const mode=data.status||'active';s.textContent=({available:'Available now',active:'Exam in progress',completed:'Exam completed',weekly_locked:'Next exam locked'})[mode]||'Available now';r.textContent=data.next_available_at?'Next reset: '+nextDate(data):'Resets 7 days after starting.';b.textContent=({available:'Start Exam',active:'Resume Exam',completed:'Review Exam',weekly_locked:'Not yet available'})[mode]||'Resume Exam';b.disabled=mode==='weekly_locked';}
-window.veRefreshBoardStatus=async function(){if(!allowed())return;const token=++statusSeq,uid=currentAuthUser.id,b=$('ve-board-start');if(!b)return;b.disabled=true;try{const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'status'});if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;if(error||!data)throw Error();setBoardStatus(data);}catch{if(token===statusSeq&&allowed()){$('ve-board-status').textContent='Availability unavailable';b.textContent='Start / Resume / Review';b.disabled=false;}}};
+window.veRefreshBoardStatus=function(){
+  if(!allowed())return Promise.resolve();
+  const uid=currentAuthUser.id,b=$('ve-board-start');if(!b)return Promise.resolve();
+  // Coalesce only simultaneous requests for the same user and generation.
+  // Never cache a status across an attempt transition, account switch or sequential refresh.
+  if(statusRequest&&statusRequest.uid===uid&&statusRequest.token===statusSeq)return statusRequest.promise;
+  const token=++statusSeq,record={uid,token,promise:null};statusRequest=record;b.disabled=true;
+  record.promise=Promise.resolve().then(async()=>{
+    if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;
+    try{
+      const {data,error}=await supabaseClient.rpc('ve_board_pilot',{p_action:'status'});
+      if(token!==statusSeq||!allowed()||currentAuthUser.id!==uid)return;
+      if(error||!data)throw Error();setBoardStatus(data);
+    }catch{
+      if(token===statusSeq&&allowed()&&currentAuthUser.id===uid){$('ve-board-status').textContent='Availability unavailable';b.textContent='Start / Resume / Review';b.disabled=false;}
+    }
+  }).finally(()=>{if(statusRequest===record)statusRequest=null;});
+  return record.promise;
+};
 const subjectLabel={EE:'EE Professional',ESAS:'ESAS & PEC',MATH:'Mathematics'};
 // Analytics history uses the existing verified, per-account read-only Mock review.
 let historyReviewToken=0;
