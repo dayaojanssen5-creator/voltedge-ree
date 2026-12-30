@@ -1,5 +1,5 @@
 (function(){
-  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
+  let generation=0,busy=false,state=null,stats=null,statsAt=0,statsTask=null,statsTaskRevision=null,statsFollowup=null,statsRevision=0,expanded=new Set(),pickerOpen=false,lastSubject=null,lastType='MIXED';
   let expiryTimer=null;
   const expiryMessage='This quiz expired 24 hours after it started. You can start a new set.';
   function stopExpiryTimer(){if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}}
@@ -326,10 +326,18 @@
   async function refreshStats(force=false){
     if(!uid())return;
     const u=uid(),g=generation;
-    if(statsTask){if(!force)return statsTask;return statsTask.then(()=>{if(g===generation&&ownerMatches(u))return refreshStats(true);});}
+    if(statsTask){
+      if(!force&&statsTaskRevision===statsRevision)return statsTask;
+      if(statsFollowup)return statsFollowup;
+      const followup=statsTask.then(()=>{
+        if(statsFollowup===followup)statsFollowup=null;
+        if(g===generation&&ownerMatches(u))return refreshStats(true);
+      });
+      statsFollowup=followup;return followup;
+    }
     if(!force&&stats?.uid===u&&Date.now()-statsAt<30000){paintStats();return;}
-    const revision=statsRevision;
-    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u)||revision!==statsRevision)return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status','Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation)statsTask=null;});
+    const revision=statsRevision;statsTaskRevision=revision;
+    statsTask=request({action:'stats'},u).then(data=>{if(g!==generation||!ownerMatches(u)||revision!==statsRevision)return;stats={uid:u,data};statsAt=Date.now();set('ve-secure-stats-status','Based on completed server-graded quizzes. Legacy results are retained separately.');paintStats();syncRatingDisplay(getActiveUser());}).catch(()=>{if(g===generation&&ownerMatches(u))set('ve-secure-stats-status','Verified Quiz statistics unavailable. Legacy estimates are not certified.');}).finally(()=>{if(g===generation){statsTask=null;statsTaskRevision=null;}});
     return statsTask;
   }
   function subjectStats(u){
@@ -345,6 +353,6 @@
     return {bySubjMode,byTopic,totalSolving,totalTheory};
   }
   async function coachPool(subject,topic){const u=uid();const data=await request({action:'coach',subject,topic},u);if(!ownerMatches(u))return [];return data.questions||[];}
-  function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
+  function reset(){stopExpiryTimer();generation++;statsRevision++;busy=false;state=null;stats=null;statsAt=0;statsTask=null;statsTaskRevision=null;statsFollowup=null;pickerOpen=false;lastSubject=null;lastType='MIXED';expanded.clear();const list=$('exercise-questions-list');if(list)list.replaceChildren();}
   globalThis.veSecureQuiz={use,locked,render,enter,start,newSet,picker,refreshStats,subjectStats,breakdown,coachPool,reset,paintProgress};
 })();

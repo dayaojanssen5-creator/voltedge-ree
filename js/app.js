@@ -4152,7 +4152,32 @@ function veAnswersAgree(question,a,b) {
     function veCanUsePractice(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veCanUseEngineering(){return !!currentAuthUser?.id&&['owner','beta'].includes(veAccountRole);}
     function veEngAccessUI(){const ok=veCanUseEngineering(),tile=document.getElementById('ve-eng-tile'),label=document.getElementById('ve-eng-access');if(tile)tile.disabled=!ok;if(label)label.textContent=ok?'Beta / Owner':'🔒 Beta access';if(!ok){const panel=document.getElementById('ve-vault-engineering');if(panel&&!panel.classList.contains('hidden'))veVaultView('MENU');document.getElementById('ve-eng-fields')?.replaceChildren();const answer=document.getElementById('ve-eng-answer');if(answer)answer.textContent='';const extra=document.getElementById('ve-eng-power');if(extra){extra.hidden=true;extra.replaceChildren();}}}
+    // Account-management reads are deferred until their controls are visible.
+    let veAccountPanelGeneration=0,veAccountPanelFlight=null,veAccountPanelLast=null,veAccountPanelReady=false;
+    function veResetAccountPanelReads(){
+      veAccountPanelGeneration++;veAccountPanelFlight=null;veAccountPanelLast=null;veAccountPanelReady=false;
+      document.querySelectorAll('[data-ve-notify]').forEach(x=>{x.checked=false;x.disabled=true;});
+    }
+    function veMaybeLoadAccountPanel(){
+      const uid=currentAuthUser?.id,role=veAccountRole,generation=veAccountPanelGeneration;
+      const visible=()=>veAccountPanelReady&&currentAuthUser?.id===uid&&veAccountRole===role&&generation===veAccountPanelGeneration&&
+        !document.getElementById('main-app-shell')?.classList.contains('hidden')&&
+        !document.getElementById('tab-analytics')?.classList.contains('hidden')&&
+        (role==='regular'||(role==='owner'&&document.getElementById('ve-owner-center')?.open&&!document.getElementById('ve-owner-center')?.hidden));
+      if(!uid||!supabaseClient||!visible())return Promise.resolve();
+      if(veAccountPanelFlight)return veAccountPanelFlight;
+      if(veAccountPanelLast!==null&&Date.now()-veAccountPanelLast<30000)return Promise.resolve();
+      const task=Promise.resolve().then(()=>{
+        if(!visible())return;
+        veAccountPanelLast=Date.now();
+        return role==='owner'?Promise.all([veShowOwnerStats(),veLoadNotifications(),veLoadBetaRequests()]):veLoadBetaStatus();
+      }).catch(()=>{if(generation===veAccountPanelGeneration)veAccountPanelLast=null;})
+        .finally(()=>{if(veAccountPanelFlight===task)veAccountPanelFlight=null;});
+      veAccountPanelFlight=task;return task;
+    }
+    document.getElementById('ve-owner-center')?.addEventListener('toggle',veMaybeLoadAccountPanel);
     function veResetRole(preserveClock=false){
+      veResetAccountPanelReads();
       globalThis.veSecureQuiz?.reset();globalThis.veResetVaultPractice?.();veHistoryStates.clear();veVaultOrderCache.clear();veVaultRelatedTrail.length=0;vePaintVaultBack();
       veOwnerQuizReset();
       document.getElementById('ve-scan-diagnostics')?.remove();
@@ -4183,7 +4208,7 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('ve-account-role').textContent='Account: '+({owner:'Owner · Development',beta:'Beta · Experimental',regular:'Regular · Stable'}[veAccountRole]);
       document.getElementById('ve-owner-center').hidden=veAccountRole!=='owner';
       if(['owner','beta','regular'].includes(veAccountRole)){const ownerMockSwitch=document.getElementById('ve-owner-mock-switch');if(ownerMockSwitch)ownerMockSwitch.hidden=false;window.veShowBoardPilot?.();}
-      if(veAccountRole==='owner'){veShowOwnerStats();veLoadNotifications();veLoadBetaRequests();}else if(veAccountRole==='regular'){veLoadBetaStatus();}
+      veAccountPanelReady=true;veMaybeLoadAccountPanel();
       // Private Vault data is fetched only when the Vault is opened.
       }catch{if(currentAuthUser?.id===uid){veClockRoleRefresh=null;veSolveClockClear();document.getElementById('ve-account-role').textContent='Account: role unavailable';}}
     }
@@ -4367,9 +4392,10 @@ function veAnswersAgree(question,a,b) {
       if (tabName === 'mock') {const panel=document.getElementById('ve-board-pilot');if(panel&&!panel.hidden){panel.open=true;window.veShowBoardPilot?.();}}
       if (tabName === 'vault') {veVaultView('MENU');}
       else veVaultViewTicket++;
-      if(tabName==='guide'||tabName==='analytics'){globalThis.veEnsureVault().then(()=>{if(tabName==='analytics'&&getActiveUser()&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});}
+      if(tabName==='guide')globalThis.veEnsureVault().catch(()=>{});
       if (tabName === 'home'||tabName === 'analytics'){window.veRefreshMockMonitor?.();globalThis.veSecureQuiz?.refreshStats();}
       if (tabName === 'analytics') {
+        veMaybeLoadAccountPanel();
         renderAnalyticsBreakdown(getActiveUser());
         const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
       }
@@ -5221,13 +5247,24 @@ function veAnswersAgree(question,a,b) {
       if(/progression/.test(t))return 'Series';
       return item.cat==='MATH'?'Algebra':'General';
     }
+    const veVaultSearchNormalize=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const veVaultSearchAliases=[[/\bpf\b/g,'power factor'],[/\bgmd\b/g,'geometric mean distance gmd'],[/\bgmr\b/g,'geometric mean radius gmr'],[/\bcu\b/g,'coefficient utilization cu'],[/\bvr\b/g,'voltage regulation vr'],[/\bstar\b/g,'wye'],[/\bfoot candles?\b/g,'foot candle fc'],[/\bback emf\b/g,'back emf counter emf']];
+    const veVaultSearchExpand=x=>veVaultSearchAliases.reduce((v,[re,to])=>v.replace(re,to),veVaultSearchNormalize(x));
+    const veVaultSearchCache=new WeakMap();
+    let veVaultLastQuery=null,veVaultLastExpanded='';
     function veVaultSearchScore(item, query) {
-      const normalize=x=>String(x||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-      const aliases=[[/\bpf\b/g,'power factor'],[/\bgmd\b/g,'geometric mean distance gmd'],[/\bgmr\b/g,'geometric mean radius gmr'],[/\bcu\b/g,'coefficient utilization cu'],[/\bvr\b/g,'voltage regulation vr'],[/\bstar\b/g,'wye'],[/\bfoot candles?\b/g,'foot candle fc'],[/\bback emf\b/g,'back emf counter emf']];
-      const expand=x=>aliases.reduce((v,[re,to])=>v.replace(re,to),normalize(x));
-      const q=expand(query);if(!q)return 1;
-      const title=expand(item.title),topic=expand(veVaultTopic(item));
-      const hay=[title,topic,expand([item.answer,item.note,item.trap,item.formula,item.shortcut,item.practiceQ,item.calc,item.howToUse].join(' '))].join(' ');
+      // Reuse normalized search content, but detect changes to the source fields.
+      if(query!==veVaultLastQuery){veVaultLastQuery=query;veVaultLastExpanded=veVaultSearchExpand(query);}
+      const q=veVaultLastExpanded;if(!q)return 1;
+      const sourceTitle=String(item.title||''),sourceTopic=String(veVaultTopic(item)||'');
+      const sourceBody=[item.answer,item.note,item.trap,item.formula,item.shortcut,item.practiceQ,item.calc,item.howToUse].join(' ');
+      let entry=veVaultSearchCache.get(item);
+      if(!entry||entry.sourceTitle!==sourceTitle||entry.sourceTopic!==sourceTopic||entry.sourceBody!==sourceBody){
+        const title=veVaultSearchExpand(sourceTitle),topic=veVaultSearchExpand(sourceTopic);
+        entry={sourceTitle,sourceTopic,sourceBody,title,topic,hay:[title,topic,veVaultSearchExpand(sourceBody)].join(' ')};
+        veVaultSearchCache.set(item,entry);
+      }
+      const {title,topic,hay}=entry;
       const terms=q.split(' ').filter(x=>!['the','of','a','an','and','for','in','to'].includes(x));
       if(!terms.length)return 1;
       if(!terms.every(x=>hay.includes(x)))return 0;
