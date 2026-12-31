@@ -44,6 +44,11 @@
 
 
 <style>
+/* Native dialogs reserve focus in the active overlay and close with Escape. */
+dialog.ve-public-dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;box-sizing:border-box;border:0;overflow:hidden;color:inherit}
+dialog.ve-public-dialog:not([open]){display:none}
+dialog.ve-public-dialog[open]{display:flex}
+dialog.ve-public-dialog::backdrop{background:transparent}
 @media (max-width: 767px) {
 #tab-vault > :not([hidden]) ~ :not([hidden]), #tab-analytics > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
 #ve-vault-menu { gap: 6px; }
@@ -209,7 +214,7 @@
               ⚡ Try a sample REE problem
             </button>
             <p class="text-[11px] text-slate-400 mt-1.5">
-              See calculator keystrokes &amp; step-by-step output before signing up
+              See calculator input &amp; step-by-step solution before signing up
             </p>
           </div>
 
@@ -980,16 +985,16 @@
     </div>
 
     <!-- SAMPLE REE PROBLEM PREVIEW MODAL -->
-    <div id="sample-preview-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <dialog id="sample-preview-modal" aria-labelledby="sample-preview-title" class="ve-public-dialog fixed inset-0 bg-black/75 backdrop-blur-sm items-center justify-center p-4 z-50">
       <div class="w-full max-w-lg bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto animate-view">
         <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-[#1E3A5F]">
           <div>
             <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-amber-400/15 text-amber-400 border border-amber-400/30">
               EE PROFESSIONAL SUBJECTS • SAMPLE
             </span>
-            <h3 class="font-heading font-extrabold text-sm sm:text-base text-white mt-1">3-Phase Balanced Wye Load Current</h3>
+            <h3 id="sample-preview-title" class="font-heading font-extrabold text-sm sm:text-base text-white mt-1">3-Phase Balanced Wye Load Current</h3>
           </div>
-          <button type="button" onclick="toggleSamplePreview(false)"
+          <button type="button" aria-label="Close sample" autofocus onclick="toggleSamplePreview(false)"
             class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
             ✕
           </button>
@@ -997,32 +1002,39 @@
 
         <div class="bg-[#0A192F] border border-[#1E3A5F] rounded-xl p-3 text-xs text-slate-200 leading-relaxed">
           <strong class="text-white block mb-1">Problem:</strong>
-          A balanced 3-phase, 400 V (line-to-line) system supplies a Y-connected load with impedance \( Z = 12 + j16\ \Omega \) per phase. Find the line current \( I_L \).
+          A balanced 3-phase, 400 V (line-to-line) system supplies a Y-connected load with impedance \( Z = 12 + j16\ \Omega \) per phase. Find the line current \( I_L \), measured relative to its corresponding phase-to-neutral voltage.
         </div>
 
         <div class="bg-[#0A192F] border border-sky-400/30 rounded-xl p-3 space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-sky-400">Keypoints</div>
           <div class="text-xs text-slate-300 leading-relaxed">
-            In a balanced Wye load, \( V_\phi = \frac{V_L}{\sqrt{3}} \) and \( I_L = I_\phi = \frac{V_\phi}{|Z_\phi|} \).
+            In a balanced wye load, the line and phase currents are equal. Take the corresponding phase-to-neutral voltage as the angle reference: \( V_\phi = \frac{V_L}{\sqrt{3}}\angle 0^\circ \).
           </div>
         </div>
 
         <div class="space-y-1">
           <div class="text-[10px] font-heading font-bold uppercase text-amber-400">Formula</div>
           <div class="math-sheet-box text-xs">
-            $$V_\phi = \frac{V_L}{\sqrt{3}}, \quad I_L = \frac{V_\phi}{Z_\phi}$$
+            $$I_L = I_\phi = \frac{V_\phi}{Z_\phi}$$
+          </div>
+          <div class="text-xs text-slate-300 leading-relaxed">
+            \( V_\phi = 400/\sqrt{3} \approx 230.94\ \mathrm{V} \).<br>
+            \( |Z_\phi| = \sqrt{12^2+16^2} = 20\ \Omega \).<br>
+            \( \angle Z_\phi = \tan^{-1}(16/12) \approx 53.13^\circ \).<br>
+            \( |I_L| = 230.94/20 \approx 11.55\ \mathrm{A} \). The current lags the phase voltage by \(53.13^\circ\).
           </div>
         </div>
 
         <div class="bg-[#0A192F] border border-purple-400/30 rounded-xl p-3 space-y-1">
-          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator Input</div>
+          <div class="text-[10px] font-heading font-bold uppercase text-purple-300">Calculator input (standard arithmetic)</div>
           <div class="text-xs font-mono-code text-slate-200 leading-relaxed">
-            MENU → 2 (Complex): ( 400 ÷ √(3) ) ÷ ( 12 + 16i ) = → OPTN ▼ 1 (r∠θ) =
+            Magnitude: 400 ÷ (√3 × √(12² + 16²)) = 11.547… A<br>
+            Angle (degree mode): −tan⁻¹(16 ÷ 12) = −53.130…°
           </div>
         </div>
 
         <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-          <span class="font-bold text-emerald-300">${draft.reviewRequired ? "Provisional answer — review required" : "Final Answer:"}</span>
+          <span class="font-bold text-emerald-300">Final answer:</span>
           <span class="font-mono-code font-bold text-white">11.55 A &ang; &minus;53.13&deg;</span>
         </div>
 
@@ -1031,25 +1043,25 @@
           Got it — Back to Sign In
         </button>
       </div>
-    </div>
+    </dialog>
 
     <!-- TERMS & PRIVACY MODAL -->
-    <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <dialog id="legal-modal" aria-labelledby="legal-modal-title" class="ve-public-dialog fixed inset-0 bg-black/75 backdrop-blur-sm items-center justify-center p-4 z-50">
       <div class="w-full max-w-md bg-[#112240] border border-[#1E3A5F] rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col gap-3 min-h-0 animate-view" style="max-height:calc(100vh - 2rem);max-height:calc(100dvh - 2rem);overflow:hidden">
         <div class="flex items-center justify-between shrink-0 pb-2.5 border-b border-[#1E3A5F]">
           <h3 id="legal-modal-title" class="font-heading font-extrabold text-sm text-white">Terms of Use</h3>
-          <button type="button" onclick="closeLegalModal()"
+          <button type="button" aria-label="Close legal notice" onclick="closeLegalModal()"
             class="px-2.5 py-1 rounded-lg bg-[#0A192F] text-slate-300 hover:text-white text-xs font-bold">
             ✕
           </button>
         </div>
-        <p id="legal-modal-body" tabindex="0" class="text-xs text-slate-300 leading-relaxed min-h-0 flex-1 overflow-y-auto pr-2" style="overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;overflow-wrap:anywhere"></p>
+        <p id="legal-modal-body" tabindex="0" autofocus class="text-xs text-slate-300 leading-relaxed min-h-0 flex-1 overflow-y-auto pr-2" style="overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;overflow-wrap:anywhere"></p>
         <button type="button" onclick="closeLegalModal()"
           class="w-full shrink-0 py-2 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-white font-bold text-xs transition">
           Close
         </button>
       </div>
-    </div>
+    </dialog>
 
     <!-- LOG OUT CONFIRMATION MODAL -->
     <div id="logout-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
@@ -1087,7 +1099,7 @@
     </div>
   </dialog>
   <script src="/js/public-layout.js?v=20261230-1"></script>
-  <script src="/js/portal-loader.js?v=retired-scan-20261230"></script>
+  <script src="/js/portal-loader.js?v=public-dialogs-20261231"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>
