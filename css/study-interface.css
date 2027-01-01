@@ -1,0 +1,190 @@
+/* Student workspace: one accent, flat surfaces, readable labels.
+   Scope visual changes to the portal shell and existing study hubs. */
+:root {
+  --ve-study-bg: #0b1625;
+  --ve-study-panel: #142236;
+  --ve-study-line: #2c4055;
+  --ve-study-text: #f0f4f8;
+  --ve-study-muted: #b1c0d0;
+  --ve-study-accent: #ffbd19;
+}
+body { background: var(--ve-study-bg); }
+#main-app-shell {
+  --ve-bg: var(--ve-study-bg);
+  --ve-panel: var(--ve-study-panel);
+  --ve-border: var(--ve-study-line);
+  --ve-compact-surface: var(--ve-study-panel);
+  --ve-compact-inner: #0e1b2c;
+  --ve-compact-line: var(--ve-study-line);
+  --ve-compact-muted: var(--ve-study-muted);
+  color: var(--ve-study-text);
+}
+#main-app-shell :is(h1,h2,h3,.font-heading), #auth-screen .font-heading {
+  font-family: Inter, system-ui, sans-serif;
+  letter-spacing: -.015em;
+}
+#main-app-shell > header, #main-app-shell > nav {
+  background: var(--ve-study-bg);
+  border-color: var(--ve-study-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+#main-app-shell > nav > div {
+  display: flex;
+  gap: 4px;
+}
+#main-app-shell > nav > div > .nav-btn {
+  flex: 1 1 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ve-study-muted);
+}
+#main-app-shell > nav > div > .nav-btn.active {
+  background: #fbbf2414;
+  color: var(--ve-study-accent);
+  box-shadow: inset 0 -2px var(--ve-study-accent);
+}
+#main-app-shell > header button[aria-label="Log out"] { min-width: 44px; min-height: 44px; display: grid; place-items: center; border-radius: 8px; }
+#main-app-shell:has(#tab-home:not(.hidden)) #ve-header-streak-badge { display: none; }
+#main-app-shell #screen-container > div:first-child { max-width: 1060px; }
+#main-app-shell > :is(header,nav) > div { max-width: 1060px; }
+#main-app-shell .animate-view { animation: none; }
+
+/* Home: prioritize the next quiz, not the countdown. */
+#main-app-shell #tab-home:not(.hidden) {
+  grid-template-areas: "review" "goal" "count" "recommended" "ready" "weekly" "announcements" !important;
+  gap: 12px;
+}
+#main-app-shell #tab-home > .ve-home-card,
+#main-app-shell #tab-home .ve-home-column > .ve-home-card {
+  background: var(--ve-study-panel);
+  border: 1px solid var(--ve-study-line);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: none;
+}
+#main-app-shell #tab-home .ve-review {
+  background: var(--ve-study-panel);
+  border-color: #78602d;
+}
+#tab-home .ve-review::before { content: none; }
+#tab-home .ve-review-content { gap: 10px; max-width: none; }
+#tab-home .ve-review .ve-review-content h2 { font-size: clamp(22px,2.8vw,30px); line-height: 1.2; font-weight: 750; color: var(--ve-study-text); }
+#tab-home .ve-home-card h3 { font-size: 17px; line-height: 1.35; font-weight: 650; }
+#tab-home .ve-home-muted { font-size: 14px; color: var(--ve-study-muted); }
+#tab-home .ve-review .ve-resume { width: 100%; min-width: 0; min-height: 46px; margin: 2px 0 0; border-radius: 7px; }
+#tab-home .ve-home-track { height: 6px; margin: 8px 0 !important; background: #0a1421; }
+#tab-home #ve-home-goal-count { color: var(--ve-study-text) !important; font-size: 24px; white-space: nowrap; }
+#tab-home .ve-recommended .ve-home-action { display: block; width: 100%; text-align: left; border-top: 1px solid var(--ve-study-line); color: var(--ve-study-text); padding: 8px 0; font-weight: 550; min-height: 44px; }
+#tab-home .ve-recommended .ve-home-action:hover, #tab-home .ve-ready .ve-home-action:hover { color: var(--ve-study-accent); }
+#main-app-shell #tab-home .ve-weekly .ve-resume { align-self: flex-start; width: auto; background: transparent; color: var(--ve-study-accent); border-color: #78602d; min-height: 44px; border-radius: 7px; margin: 6px 0 0; }
+#main-app-shell #tab-home .ve-countdown {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "head" "clock" "meta" "streak";
+  gap: 10px;
+  align-items: start;
+}
+#tab-home .ve-countdown-heading { justify-content: space-between; }
+#tab-home .ve-countdown-heading > .ve-home-kicker { font-size: 16px; font-weight: 650; color: var(--ve-study-text); letter-spacing: 0; }
+#tab-home .ve-home-select { color: var(--ve-study-text); background: #0e1b2c; border-color: var(--ve-study-line); min-height: 44px; }
+#tab-home .ve-home-clock { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+#tab-home .ve-home-clock > div { background: transparent; border: 0; border-right: 1px solid var(--ve-study-line); padding: 6px 2px; border-radius: 0; }
+#tab-home .ve-home-clock > div:last-child { border-right: 0; }
+#tab-home .ve-home-clock .ve-home-number { font-size: clamp(22px, 2.8vw, 32px); font-weight: 650; line-height: 1.2; }
+#tab-home #cd-days { color: var(--ve-study-accent); }
+#tab-home #cd-secs { color: var(--ve-study-text); }
+#tab-home .ve-exam-meta { padding-top: 10px; gap: 8px; border-color: var(--ve-study-line); }
+#tab-home .ve-exam-meta-row svg { color: var(--ve-study-muted); }
+#tab-home .ve-countdown #ve-home-streak-card { padding: 8px 0 0; background: transparent; border: 0; border-top: 1px solid var(--ve-study-line); border-radius: 0; }
+#tab-home .ve-streak-bolt { filter: none; }
+#main-app-shell #tab-home .ve-ready {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 88px;
+  grid-template-areas: "heading ring" "note ring" "action ring";
+  align-items: center;
+  gap: 5px 12px;
+  text-align: left;
+}
+#tab-home .ve-ready .ve-home-top { grid-area: heading; display: block; text-align: left; }
+#tab-home .ve-ready .ve-home-top > span { display: block; margin-top: 3px; color: var(--ve-study-muted); font-weight: 400; line-height: 1.4; }
+#tab-home .ve-ready > p { grid-area: note; font-size: 12px; margin: 0 !important; }
+#tab-home .ve-ready > .ve-readiness-ring { grid-area: ring; width: 82px; height: 82px; margin: 0; }
+#tab-home .ve-ready > .ve-readiness-ring > div { width: 70px; height: 70px; background: var(--ve-study-panel); }
+#tab-home .ve-ready .ve-home-action { grid-area: action; justify-self: start; min-height: 44px; }
+@media (min-width:900px) {
+  #main-app-shell #tab-home:not(.hidden) { grid-template-columns: minmax(0, 3fr) minmax(0,2fr); grid-template-areas: "review count" "goal count" "recommended ready" "weekly ready" !important; }
+  #main-app-shell #tab-home.ve-compact-columns:not(.hidden) { display: block; }
+  #tab-home .ve-home-columns { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 16px; }
+  #tab-home .ve-home-column { gap: 12px; }
+  #main-app-shell #tab-home .ve-home-column > .ve-home-card { padding: 18px; }
+  #tab-home .ve-review .ve-resume { align-self: stretch; }
+}
+@media (max-width:359px) {
+  #main-app-shell #tab-home .ve-home-card { padding: 12px; }
+  #tab-home .ve-countdown-heading { gap: 5px; }
+  #tab-home .ve-countdown-heading > .ve-home-kicker { font-size: 14px; }
+  #tab-home .ve-home-select { font-size: 12px; }
+}
+
+/* Practice picker: visible selected state, simple labels, no decorative number/chip. */
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch {
+  background: var(--ve-study-panel);
+  border: 1px solid var(--ve-study-line);
+  border-radius: 8px;
+  min-height: 52px;
+  box-shadow: none;
+}
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch.is-active { background: #332a19; border-color: #c79b37; color: var(--ve-study-accent); }
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch[hidden] { display: none !important; }
+#main-app-shell #tab-quiz #exercise-level-gate { background: var(--ve-study-panel); border-color: var(--ve-study-line); border-radius: 10px; padding: 16px; }
+#main-app-shell #tab-quiz #exercise-level-gate .gate-subj-card {
+  padding: 12px !important;
+  min-height: 74px !important;
+  border: 1px solid var(--ve-study-line) !important;
+  background: #0e1b2c !important;
+  border-radius: 8px !important;
+  box-shadow: none;
+}
+#main-app-shell #tab-quiz #exercise-level-gate .gate-subj-card[aria-pressed="true"] {
+  border-color: var(--subject) !important;
+  background: #203245 !important;
+  box-shadow: inset 3px 0 var(--subject);
+}
+#exercise-level-gate .gate-subj-card > div { gap: 6px; flex-wrap: wrap; }
+#exercise-level-gate .gate-subj-card > div > span:first-child { color: var(--ve-study-text); font-size: 14px; font-weight: 650; }
+#exercise-level-gate .gate-subj-card[aria-pressed="true"] > div > span:first-child { color: var(--subject); }
+#exercise-level-gate .ve-regular-modes > button { min-height: 48px; }
+#exercise-level-gate .ve-regular-modes > button strong { font-size: 14px; }
+#exercise-level-gate .ve-regular-modes > button small { font-size: 12px; }
+#open-selected-exercise-btn:not(:disabled) { background: var(--ve-study-accent); box-shadow: none; color: #111827; }
+#open-selected-exercise-btn { min-height: 44px; text-transform: none; letter-spacing: 0; font-size: 14px; }
+#tab-quiz #exercise-level-gate p, #tab-quiz #ve-quiz-eval-note { font-size: 13px; line-height: 1.45; }
+
+/* Vault folders are a reference index, not a collection of marketing tiles. */
+#main-app-shell #tab-vault > .ve-page-heading { text-align: left; margin-block: 0; }
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-group > h3 { font-weight: 650; font-size: 16px; margin-top: 12px !important; }
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button:not([hidden]) {
+  background: var(--ve-study-panel);
+  border-color: var(--ve-study-line);
+  border-radius: 8px;
+  box-shadow: none;
+}
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button:not([hidden]):not(:disabled):hover { border-color: var(--ve-study-accent); }
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button > strong { color: var(--ve-study-text); font-weight: 650; }
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-top svg { color: #a8bad0; }
+#main-app-shell #tab-vault #ve-vault-exam-topics { border-color: var(--ve-study-line); background: var(--ve-study-panel); border-radius: 8px; }
+#tab-vault #ve-vault-review-notice > summary { min-height: 44px; display: flex; align-items: center; }
+
+/* Analytics: make data, not gradients, the visual emphasis. */
+#ve-analytics-panel { --vea-panel: var(--ve-study-panel); --vea-line: var(--ve-study-line); --vea-muted: var(--ve-study-muted); }
+#main-app-shell #ve-analytics-panel :is(.vea-box,.vea-rating) { background: var(--ve-study-panel); border: 1px solid var(--ve-study-line); border-radius: 10px; box-shadow: none; }
+#ve-analytics-panel .vea-bars li > div { background: var(--vea-mint); }
+#ve-analytics-panel .vea-title { font-size: 17px; font-weight: 650; }
+#ve-analytics-panel .vea-priority-button { font-weight: 550; }
+#auth-screen .shadow-2xl, #auth-screen .shadow-lg { box-shadow: none; }
+#auth-screen #login-submit-btn { background: var(--ve-study-accent); text-transform: none; font-size: 14px; letter-spacing: 0; }
+#auth-screen #reg-send-pin-btn { text-transform: none; font-size: 14px; letter-spacing: 0; }
+@media (prefers-reduced-motion: reduce) {
+  #main-app-shell .animate-view { animation: none; }
+}

@@ -405,6 +405,7 @@ globalThis.veAcceptVaultData=function(items){if(!veVaultDataReady&&Array.isArray
         const card = document.getElementById(`gate-subj-${s}`);
         if (card) {
           card.className = s === selectedGateSubject ? colors[s].active : colors[s].idle;
+          card.setAttribute('aria-pressed', String(s === selectedGateSubject));
         }
       });
 
@@ -4362,7 +4363,10 @@ function veAnswersAgree(question,a,b) {
       const activeSection = document.getElementById(`tab-${tabName}`);
       activeSection.classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === (tabName==='mock'?'quiz':tabName));
+        const current = btn.dataset.tab === (tabName==='mock'?'quiz':tabName);
+        btn.classList.toggle('active', current);
+        if (current) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
       const expiryUser=getActiveUser();if(expiryUser&&veExpireDeck(expiryUser)){persistUserProfile(expiryUser).catch(()=>{});updateExerciseProgressUI(expiryUser);}
       if (tabName === 'quiz') {
