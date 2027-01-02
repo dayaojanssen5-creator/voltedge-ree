@@ -28,7 +28,7 @@
     ]);
     await loadScript('/js/secure-quiz.js?v=stats-coalesce-20261230');
     await loadScript('/js/login-streak.js?v=1');
-    await loadScript('/js/app.js?v=streak-logout-20270102');
+    await loadScript('/js/app.js?v=streak-ended-20270103');
     // Load training only when opened.
     const train=document.getElementById('tab-train');
     if(train){

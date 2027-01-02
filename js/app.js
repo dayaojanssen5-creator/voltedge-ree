@@ -1470,7 +1470,7 @@ function calculatorSymbols(value = '') {
     function veRenderStreak(user){
       const state=veStreakSession?.id===user?.id?veStreakSession?.state:null;
       const days=state?.count,tier=veStreakTier(days),pending=days===0;
-      const label=days==null?'Streak unavailable. Reopen to retry.':state.broken?'Streak broken. Return after 24 hours to start Day 1.':pending?'Return after 24 hours to earn Day 1.':days+' consecutive login '+(days===1?'day':'days');
+      const label=days==null?'Streak unavailable. Reopen to retry.':state.broken?'Streak ended':pending?'Return after 24 hours to earn Day 1.':days+' consecutive login '+(days===1?'day':'days');
       const header=document.getElementById('header-streak'),home=document.getElementById('ve-home-streak');
       if(header)header.textContent=days==null?'—':days+'d';
       if(home)home.textContent=days==null?'—':days+(days===1?' day':' days');

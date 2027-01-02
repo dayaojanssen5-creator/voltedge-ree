@@ -75,7 +75,7 @@ test('cloud streak sync writes once per transition, avoids duplicate same-day aw
  assert.equal(writes,1);assert.equal(el('header-streak').textContent,'0d');
  time=T+D-1;await ctx.syncUserStreakOnLogin(profile);assert.equal(writes,1);
  time=T+D;await ctx.syncUserStreakOnLogin(profile);ctx.veRenderStreak(profile);assert.equal(writes,2);assert.equal(el('header-streak').textContent,'1d');
- time=T+3*D;await ctx.syncUserStreakOnLogin(profile);ctx.veRenderStreak(profile);assert.equal(writes,3);assert.equal(el('header-streak').textContent,'0d');assert.equal(el('ve-streak-notice').hidden,false);
+ time=T+3*D;await ctx.syncUserStreakOnLogin(profile);ctx.veRenderStreak(profile);assert.equal(writes,3);assert.equal(el('header-streak').textContent,'0d');assert.equal(el('ve-streak-notice').hidden,false);assert.equal(el('ve-home-streak-status').textContent,'Streak ended');
  ctx.veDismissStreakNotice();assert.equal(el('ve-streak-notice').hidden,true);
  time=T+4*D;await ctx.syncUserStreakOnLogin(profile);ctx.veRenderStreak(profile);assert.equal(writes,4);assert.equal(el('header-streak').textContent,'1d');assert.equal(el('ve-streak-notice').hidden,true);
 });
