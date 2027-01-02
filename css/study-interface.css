@@ -225,6 +225,15 @@ body { background: var(--ve-study-bg); }
 #main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button > strong { color: var(--ve-study-text); font-weight: 650; }
 #main-app-shell #tab-vault #ve-vault-menu .ve-hub-top svg { color: #a8bad0; }
 #main-app-shell #tab-vault #ve-vault-exam-topics { border-color: var(--ve-study-line); background: var(--ve-study-panel); border-radius: 8px; }
+/* Consistent neutral entry labels; reserve amber for actionable state or a locked tool. */
+#main-app-shell #tab-vault #ve-vault-exam-topics strong,
+#main-app-shell #tab-vault #ve-hub-caltech > summary { color:var(--ve-study-text);font-weight:650; }
+#main-app-shell #tab-vault #ve-vault-exam-topics > span[aria-hidden="true"] { color:var(--ve-study-muted); }
+#main-app-shell #tab-vault #ve-hub-caltech { border-color:var(--ve-study-line);background:var(--ve-study-panel);border-radius:8px; }
+#main-app-shell #tab-vault #ve-hub-caltech > summary::marker { color:var(--ve-study-muted); }
+#main-app-shell #tab-vault #ve-eng-tile:not(:disabled) #ve-eng-access { color:var(--ve-study-muted); }
+#main-app-shell #tab-vault :is(#ve-vault-exam-topics,#ve-hub-caltech):hover { border-color:var(--ve-study-accent); }
+
 #tab-vault #ve-vault-review-notice > summary { min-height: 44px; display: flex; align-items: center; }
 
 /* Analytics: make data, not gradients, the visual emphasis. */
