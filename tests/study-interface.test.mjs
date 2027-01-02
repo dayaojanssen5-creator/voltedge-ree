@@ -26,9 +26,7 @@ test('Home reflows using the same nodes and restores mobile reading order',()=>{
   const document={getElementById:()=>home,createElement:()=>makeNode('layout'),activeElement:null};
   vm.runInNewContext(src('js/public-layout.js'),{document,window:{matchMedia:()=>media}});
   media.matches=true;media.listener();
-  const [left,right]=home.children[0].children;
-  assert.deepEqual(left.children.map(x=>x.name),['review','goal','recommended','weekly']);
-  assert.deepEqual(right.children.map(x=>x.name),['countdown','ready']);
+  assert.deepEqual(home.children[0].children.map(x=>x.name),['review','countdown','goal','ready','recommended','weekly']);
   media.matches=false;media.listener();
   assert.deepEqual(home.children.map(x=>x.name),order);
   for(let i=0;i<order.length;i++)assert.equal(home.children[i],cards[order[i]]);
@@ -43,3 +41,5 @@ test('selected subject and current page expose accessible state',()=>{
 });
 
 test('navigation is balanced and follows the study workflow',()=>{const nav=src('index.html').match(/<nav\b[\s\S]*?<\/nav>/)[0];const buttons=[...nav.matchAll(/<button\b[\s\S]*?<\/button>/g)].map(x=>x[0]);assert.equal(buttons.length,5);for(const button of buttons){assert.doesNotMatch(button,/min-w-\[/);assert.match(button,/<svg aria-hidden="true" focusable="false"/);}const css=src('css/study-interface.css');assert.match(css,/grid-template-columns:\s*repeat\(5,minmax\(0,1fr\)\)/);assert.match(css,/flex-direction:\s*column/);});
+
+test('desktop home pairs equally sized columns and stretches both cards in each row',()=>{const css=src('css/study-interface.css');assert.match(css,/ve-home-columns \{ display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:12px;align-items:stretch/);});

@@ -1,5 +1,5 @@
 /* Reuse the existing Home cards without cloning or discarding their state.
- * The DOM order on phones prioritizes studying; desktops use two independent columns.
+ * The DOM order on phones prioritizes studying; desktops use three aligned rows.
  */
 (() => {
   'use strict';
@@ -17,11 +17,8 @@
       layout = document.createElement('div');
       layout.className = 've-home-columns';
       home.prepend(layout);
-      const left = document.createElement('div'), right = document.createElement('div');
-      left.className = right.className = 've-home-column';
-      for (const key of ['review', 'goal', 'recommended', 'weekly']) left.append(cards.get(key));
-      for (const key of ['countdown', 'ready']) right.append(cards.get(key));
-      layout.append(left, right);
+      // Row-major order follows the visible reading and keyboard focus order.
+      for (const key of ['review','countdown','goal','ready','recommended','weekly']) layout.append(cards.get(key));
       home.classList.add('ve-compact-columns');
     } else {
       for (const key of [...order].reverse()) home.prepend(cards.get(key));

@@ -8,29 +8,50 @@
     ['quiz','Quiz','Practice EE, ESAS and Mathematics questions or take the weekly mock exam to test your knowledge.'],
     ['analytics','Analytics','Track quiz and mock exam performance separately, identify weak topics and estimate your exam readiness.']
   ];
-  let context, account, dialog, index, initialFocus, saving = false;
+  let context, account, dialog, index, initialFocus, nav, target, saving = false;
+  const highlight = "data-ve-intro-highlight";
   const key = uid => 've-intro-v1:' + uid;
   const seen = uid => { try { return localStorage.getItem(key(uid)) === 'done'; } catch { return false; } };
+  function position(){
+    if(!dialog||!target)return;
+    const rect=target.getBoundingClientRect(), width=window.innerWidth, height=window.innerHeight;
+    const panelWidth=Math.min(400,width-24), left=Math.max(12,Math.min(width-panelWidth-12,rect.left+rect.width/2-panelWidth/2));
+    const below=height-rect.bottom-24, above=rect.top-24;
+    const available=Math.max(below,above);
+    const maxHeight=available>=180?available:height-24;
+    dialog.style.setProperty('--ve-intro-left',left+'px');
+    dialog.style.setProperty('--ve-intro-height',maxHeight+'px');
+    const panelHeight=Math.min(dialog.scrollHeight+2,maxHeight);
+    const top=available<180?Math.max(12,(height-panelHeight)/2):below>=180?rect.bottom+12:Math.max(12,rect.top-panelHeight-12);
+    dialog.style.setProperty('--ve-intro-top',top+'px');
+  }
+  function close(){
+    if(target)target.removeAttribute(highlight);
+    target=null;nav=null;
+    window.removeEventListener('resize',position);
+    window.removeEventListener('scroll',position);
+    if(dialog){dialog.close();dialog.remove();dialog=null;}
+  }
   function render() {
     const [tab,title,desc]=steps[index];
     dialog.querySelector('[data-intro-title]').textContent=title;
     dialog.querySelector('[data-intro-description]').textContent=desc;
     dialog.querySelector('[data-intro-count]').textContent=(index+1)+' / '+steps.length;
-    for(const b of dialog.querySelectorAll('[data-intro-tab]')){
-      if(b.dataset.introTab===tab)b.setAttribute('aria-current','step');
-      else b.removeAttribute('aria-current');
-    }
+    if(target)target.removeAttribute(highlight);
+    target=nav.querySelector('[data-tab="'+tab+'"]');
+    if(target)target.setAttribute(highlight,'');
     dialog.querySelector('[data-intro-back]').disabled=index===0;
     dialog.querySelector('[data-intro-next]').textContent=index===steps.length-1?'Finish':'Next';
+    if(dialog.open)position();
   }
   function reset(){
-    if(dialog){dialog.close();dialog.remove();dialog=null;}
+    close();
     account=null;context=null;saving=false;
   }
   function finish(){
     if(!dialog)return;
     const uid=account, ctx=context, user=ctx?.getUser();
-    dialog.close();dialog.remove();dialog=null;
+    close();
     if(initialFocus?.isConnected)initialFocus.focus({preventScroll:true});
     if(!uid||user?.id!==uid)return;
     try{localStorage.setItem(key(uid),'done');}catch{}
@@ -41,21 +62,18 @@
   function open(){
     const user=context?.getUser();
     if(!user?.id||dialog||!document.getElementById('main-app-shell')||document.getElementById('main-app-shell').classList.contains('hidden'))return;
+    nav=document.querySelector('nav[aria-label="Study navigation"]');
+    if(!nav)return;
     account=user.id;index=0;initialFocus=document.activeElement;
+    if(nav.getBoundingClientRect().bottom<0||nav.getBoundingClientRect().top>window.innerHeight)nav.scrollIntoView({block:'start',behavior:'instant'});
     dialog=document.createElement('dialog');dialog.id='ve-intro-dialog';dialog.setAttribute('aria-labelledby','ve-intro-heading');dialog.setAttribute('aria-describedby','ve-intro-description');
-    dialog.innerHTML='<div class="ve-intro-header"><h2 id="ve-intro-heading">Welcome to VoltEdge REE</h2><button type="button" data-intro-skip>Skip tour</button></div><p class="ve-intro-subtitle">Get to know your study tools.</p><div class="ve-intro-tabs" aria-label="Walkthrough steps"></div><div class="ve-intro-detail" aria-live="polite"><span data-intro-count></span><h3 data-intro-title></h3><p id="ve-intro-description" data-intro-description></p></div><div class="ve-intro-actions"><button type="button" data-intro-back>Back</button><button type="button" data-intro-next autofocus>Next</button></div>';
-    const nav=document.querySelector('nav[aria-label="Study navigation"]');
-    for(const [i,[tab,title]] of steps.entries()){
-      const b=document.createElement('button');b.type='button';b.dataset.introTab=tab;
-      const icon=nav?.querySelector('[data-tab="'+tab+'"] svg');if(icon)b.append(icon.cloneNode(true));
-      const label=document.createElement('span');label.textContent=title;b.append(label);
-      b.onclick=()=>{index=i;render();};dialog.querySelector('.ve-intro-tabs').append(b);
-    }
+    dialog.innerHTML='<div class="ve-intro-header"><h2 id="ve-intro-heading">Quick start guide</h2><button type="button" data-intro-skip>Skip tour</button></div><div class="ve-intro-detail" aria-live="polite"><span data-intro-count></span><h3 data-intro-title></h3><p id="ve-intro-description" data-intro-description></p></div><div class="ve-intro-actions"><button type="button" data-intro-back>Back</button><button type="button" data-intro-next autofocus>Next</button></div>';
     dialog.querySelector('[data-intro-back]').onclick=()=>{if(index>0){index--;render();}};
     dialog.querySelector('[data-intro-next]').onclick=()=>{if(index<steps.length-1){index++;render();}else finish();};
     dialog.querySelector('[data-intro-skip]').onclick=finish;
     dialog.addEventListener('cancel',event=>{event.preventDefault();finish();});
-    document.body.append(dialog);render();dialog.showModal();
+    document.body.append(dialog);render();dialog.showModal();position();
+    window.addEventListener("resize",position);window.addEventListener("scroll",position,{passive:true});
   }
   globalThis.veIntro={
     bind(ctx){
