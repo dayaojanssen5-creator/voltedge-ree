@@ -4013,7 +4013,7 @@ function veAnswersAgree(question,a,b) {
         email,
         options: {
           shouldCreateUser: true,
-          data: { name, batch, terms_version: VE_TERMS_VERSION, terms_accepted_at: acceptedAt, privacy_notice_version: VE_TERMS_VERSION }
+          data: { name, batch, terms_version: VE_TERMS_VERSION, terms_accepted_at: acceptedAt, privacy_notice_version: VE_TERMS_VERSION, ve_intro_v1: "pending" }
         }
       });
 
@@ -4192,7 +4192,8 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('ve-beta-request-status').textContent='';
       document.getElementById('ve-beta-request-button').disabled=true;
       document.getElementById('ve-beta-request-list').replaceChildren();document.getElementById('ve-beta-count').hidden=true;document.getElementById('ve-beta-count').textContent='';
-      const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;}
+      const panel=document.getElementById('ve-owner-center');if(panel){panel.hidden=true;panel.open=false;panel.querySelectorAll('details').forEach(d=>d.open=false);}
+      const privacy=document.getElementById('ve-privacy-settings');if(privacy)privacy.open=false;
       const label=document.getElementById('ve-account-role');if(label)label.textContent='Account: Regular · Stable';
       for(const id of ['ve-beta-email','ve-owner-status','ve-owner-stats','ve-notify-status','ve-notify-events']){const el=document.getElementById(id);if(el){if(id==='ve-beta-email')el.value='';else el.textContent='';}}
     }
@@ -4316,6 +4317,17 @@ function veAnswersAgree(question,a,b) {
         unavailableSections.push('Requested page');
       }
       if(unavailableSections.length)showToast('Some sections could not load: '+unavailableSections.join(', ')+'. Refresh to retry.');
+      // The tour is a nonessential, account-scoped preference, never a role or access claim.
+      veRunPortalSection('Welcome tour',()=>globalThis.veIntro?.bind({
+        getUser:()=>currentAuthUser,
+        canAuto:()=>veRouteTab()==='home' && !exerciseDeckOpened,
+        save:async uid=>{
+          if(currentAuthUser?.id!==uid)return false;
+          const {data,error}=await supabaseClient.auth.updateUser({data:{ve_intro_v1:'done'}});
+          if(error||currentAuthUser?.id!==uid||data?.user?.id!==uid)return false;
+          currentAuthUser=data.user;return true;
+        }
+      }));
     }
 
     function requestLogout() {
@@ -4327,6 +4339,7 @@ function veAnswersAgree(question,a,b) {
     }
 
     async function confirmLogout() {
+      globalThis.veIntro?.reset();
       veReleaseScanPreview();
       document.getElementById('ocr-preview-img')?.classList.add('hidden');
       veResetRole();

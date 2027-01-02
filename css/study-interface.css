@@ -209,3 +209,64 @@ body { background: var(--ve-study-bg); }
 @media (prefers-reduced-motion: reduce) {
   #main-app-shell .animate-view { animation: none; }
 }
+
+/* Account settings: organized groups with compact, readable actions. */
+#main-app-shell #ve-account-settings { background:var(--ve-study-panel);border:1px solid var(--ve-study-line);border-radius:10px;padding:16px;display:grid;gap:10px;margin-top:12px; }
+#ve-account-settings > * { margin-block:0!important;min-width:0; }
+#ve-account-settings #profile-name { font-size:15px;line-height:1.4; }
+#ve-account-settings #profile-email { font:inherit;font-size:13px;color:var(--ve-study-muted);overflow-wrap:anywhere;white-space:normal; }
+#ve-account-settings .ve-account-role { font-size:12px;line-height:1.5;color:var(--ve-study-muted); }
+#ve-account-settings .ve-settings-fold { border:1px solid var(--ve-study-line);border-radius:8px;background:#0e1b2c;padding:0 12px;min-width:0; }
+#ve-account-settings .ve-settings-fold > summary { cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;line-height:1.35;color:var(--ve-study-text); }
+#ve-account-settings .ve-settings-fold > summary::-webkit-details-marker { display:none; }
+#ve-account-settings .ve-settings-fold > summary::after { content:'›';margin-left:auto;color:var(--ve-study-muted);font-size:20px;line-height:1; }
+#ve-account-settings .ve-settings-fold[open] > summary::after { transform:rotate(90deg); }
+#ve-account-settings .ve-settings-fold[open] > summary { border-bottom:1px solid var(--ve-study-line); }
+#ve-account-settings .ve-settings-action { display:flex;align-items:center;justify-content:space-between;min-height:44px;width:100%;padding:8px 12px;background:#0e1b2c;border:1px solid var(--ve-study-line);border-radius:8px;color:#b9d9ec;font-size:14px;font-weight:600;text-align:left; }
+#ve-account-settings .ve-settings-logout { justify-content:center;color:#fda4af;background:transparent; }
+#ve-account-settings .ve-owner-settings > summary { color:var(--ve-study-accent); }
+#ve-account-settings .ve-privacy-links { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;padding:8px 0 12px; }
+#ve-account-settings .ve-privacy-links > :is(a,button) { display:flex;align-items:center;min-height:44px;padding:6px 4px;border:0;text-align:left;font-size:13px;line-height:1.4;overflow-wrap:anywhere; }
+#ve-account-settings .ve-privacy-note { grid-column:1/-1;border-top:1px solid var(--ve-study-line);padding-top:8px;font-size:12px;line-height:1.55;margin:0; }
+#ve-account-settings .ve-owner-sections { display:grid;gap:8px;padding:10px 0 12px; }
+#ve-account-settings .ve-owner-content { display:grid;gap:10px;padding:10px 0; }
+#ve-account-settings .ve-owner-content :is(button,input[type=email]) { min-height:40px; }
+#ve-account-settings #ve-users-form { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px; }
+#ve-account-settings #ve-users-form :is(input,select,button) { min-height:40px; }
+#ve-account-settings #ve-users-form button { grid-column:1/-1;justify-self:start; }
+#ve-account-settings #ve-user-directory[open] { padding-bottom:12px; }
+#ve-account-settings #ve-users-list { display:grid;gap:6px;max-height:360px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+#ve-account-settings .ve-directory-user { border:1px solid var(--ve-study-line);border-radius:7px;padding:0 8px;min-width:0; }
+#ve-account-settings .ve-directory-heading { display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:start;list-style:none;cursor:pointer;padding:10px 0; }
+#ve-account-settings .ve-directory-heading::-webkit-details-marker { display:none; }
+#ve-account-settings .ve-directory-heading::after { content:'›';grid-column:2;grid-row:1/3;align-self:center;color:var(--ve-study-muted);font-size:18px; }
+#ve-account-settings .ve-directory-user[open] > summary::after { transform:rotate(90deg); }
+#ve-account-settings .ve-directory-name { font-size:13px;font-weight:650;overflow-wrap:anywhere; }
+#ve-account-settings .ve-directory-email { grid-column:1;font-size:12px;color:var(--ve-study-muted);overflow-wrap:anywhere; }
+#ve-account-settings .ve-directory-role { grid-column:1;font-size:12px;color:#fcd34d;overflow-wrap:anywhere; }
+#ve-account-settings .ve-directory-body { border-top:1px solid var(--ve-study-line);padding:8px 0;display:grid;gap:4px; }
+#ve-account-settings #ve-notify-events { max-height:200px;overflow:auto;overscroll-behavior:contain;line-height:1.65; }
+#ve-account-settings :is(button,a,summary):focus-visible, #ve-intro-dialog button:focus-visible { outline:2px solid var(--ve-study-accent);outline-offset:2px; }
+@media(max-width:380px){#ve-account-settings .ve-privacy-links{grid-template-columns:minmax(0,1fr);}#main-app-shell #ve-account-settings{padding:12px;}}
+
+/* Native modal keeps keyboard focus inside and preserves the real current page. */
+#ve-intro-dialog { color-scheme:dark;position:fixed;inset:0;margin:auto;width:min(92vw,520px);max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--ve-study-line);border-radius:16px;padding:20px;background:var(--ve-study-panel);color:var(--ve-study-text);box-shadow:0 20px 65px #0008;font-family:Inter,system-ui,sans-serif; }
+#ve-intro-dialog::backdrop { background:#050c17c9; }
+#ve-intro-dialog .ve-intro-header { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+#ve-intro-heading { font-size:20px;line-height:1.3;font-weight:700;margin:0; }
+#ve-intro-dialog button { cursor:pointer;font:inherit; }
+#ve-intro-dialog [data-intro-skip] { color:var(--ve-study-muted);font-size:13px;white-space:nowrap;min-height:44px;padding:4px; }
+#ve-intro-dialog .ve-intro-subtitle { color:var(--ve-study-muted);font-size:14px;margin:0 0 16px; }
+#ve-intro-dialog .ve-intro-tabs { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px; }
+#ve-intro-dialog .ve-intro-tabs button { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:60px;background:#0e1b2c;color:var(--ve-study-muted);border:1px solid var(--ve-study-line);border-radius:8px;font-size:11px;padding:5px 1px; }
+#ve-intro-dialog .ve-intro-tabs svg { width:20px;height:20px; }
+#ve-intro-dialog .ve-intro-tabs button[aria-current=step] { border-color:var(--ve-study-accent);color:var(--ve-study-accent);background:#382c18; }
+#ve-intro-dialog .ve-intro-detail { padding:18px 0;min-height:155px; }
+#ve-intro-dialog [data-intro-count] { color:var(--ve-study-muted);font-size:12px; }
+#ve-intro-dialog [data-intro-title] { font-size:21px;font-weight:700;line-height:1.4;margin:5px 0; }
+#ve-intro-dialog [data-intro-description] { font-size:15px;line-height:1.55;color:var(--ve-study-muted);margin:0; }
+#ve-intro-dialog .ve-intro-actions { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
+#ve-intro-dialog .ve-intro-actions button { min-height:44px;padding:10px;border:1px solid var(--ve-study-line);border-radius:8px;font-size:14px;font-weight:650; }
+#ve-intro-dialog [data-intro-next] { background:var(--ve-study-accent);color:#111827;border-color:var(--ve-study-accent); }
+#ve-intro-dialog button:disabled { opacity:.4;cursor:default; }
+@media(max-width:380px){#ve-intro-dialog{padding:12px;}#ve-intro-heading{font-size:17px;}#ve-intro-dialog .ve-intro-tabs button{font-size:10px;}}

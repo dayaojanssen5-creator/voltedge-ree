@@ -27,7 +27,7 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=stats-coalesce-20261230');
-    await loadScript('/js/app.js?v=volt-train-20270102');
+    await loadScript('/js/app.js?v=onboarding-20270102');
     // Load training only when opened.
     const train=document.getElementById('tab-train');
     if(train){
@@ -58,7 +58,7 @@
 
     // Optional modules cannot prevent sign-in or Home from rendering.
     for(const [src,ready] of [
-      ['/js/owner-users.js',()=>{}],
+      ['/js/owner-users.js?v=compact-20270102',()=>{}],
       ['/js/board-pilot.js?v=mock-status-coalesce-1',()=>globalThis.veShowBoardPilot?.()],
       ['/js/mock-monitor.js?v=owner-mock-1',()=>globalThis.veRefreshMockMonitor?.()]
     ])loadScript(src).then(ready).catch(error=>console.warn('Optional section unavailable:',error.message));
