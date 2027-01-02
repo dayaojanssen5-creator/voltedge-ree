@@ -91,7 +91,7 @@
 #tab-home #ve-home-streak-card .ve-home-streak-date{display:block;font-size:11.5px;font-weight:400;line-height:1.2;letter-spacing:0;color:#a5b4c7;white-space:nowrap;text-transform:none}
 </style>
 <link rel="stylesheet" href="/css/public-layout.css?v=20261230-1">
-<link rel="stylesheet" href="/css/study-interface.css?v=20270101-1">
+<link rel="stylesheet" href="/css/study-interface.css?v=20270102-nav-1">
 <link rel="stylesheet" href="/css/volt-train.css?v=20270102-2">
 </head>
 <body>
@@ -255,31 +255,26 @@
       </header>
 
       <!-- Sticky Top Navigation Bar -->
-      <nav class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
-        <div class="max-w-3xl mx-auto flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
-          <button onclick="switchTab('home')" data-tab="home" aria-current="page" class="nav-btn active flex-1 min-w-[72px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <nav aria-label="Study navigation" class="sticky top-0 z-40 bg-[#081224]/95 backdrop-blur-md border-b border-[#1E3A5F] px-2.5 sm:px-4 py-2 shadow-md">
+        <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1">
+          <button onclick="switchTab('home')" data-tab="home" aria-current="page" class="nav-btn active">
+            <svg aria-hidden="true" focusable="false" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
             <span>Home</span>
           </button>
-
-
-
-          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button onclick="switchTab('vault')" data-tab="vault" class="nav-btn">
+            <svg aria-hidden="true" focusable="false" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
             </svg>
             <span>Vault</span>
           </button>
-
-          <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn flex-1 min-w-[64px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><span>Quiz</span>
+          <button onclick="switchTab('train')" data-tab="train" class="nav-btn"><svg aria-hidden="true" focusable="false" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>Train</span></button>
+          <button onclick="switchTab('quiz')" data-tab="quiz" class="nav-btn">
+            <svg aria-hidden="true" focusable="false" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><span>Quiz</span>
           </button>
-
-          <button onclick="switchTab('train')" data-tab="train" class="nav-btn flex-1 min-w-[64px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>Train</span></button>
-          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn">
+            <svg aria-hidden="true" focusable="false" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
             </svg>
             <span>Analytics</span>

@@ -14,7 +14,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);
   assert.match(html,/id="ve-eng-tile" disabled/);
   const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','quiz','train','analytics']);
+  assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','train','quiz','analytics']);
 });
 test('Home reflows using the same nodes and restores mobile reading order',()=>{
   const order=['review','goal','countdown','recommended','ready','weekly'];
@@ -41,3 +41,5 @@ test('selected subject and current page expose accessible state',()=>{
   const css=src('css/study-interface.css');
   assert.match(css,/gate-subj-card\[aria-pressed="true"\]/);
 });
+
+test('navigation is balanced and follows the study workflow',()=>{const nav=src('index.html').match(/<nav\b[\s\S]*?<\/nav>/)[0];const buttons=[...nav.matchAll(/<button\b[\s\S]*?<\/button>/g)].map(x=>x[0]);assert.equal(buttons.length,5);for(const button of buttons){assert.doesNotMatch(button,/min-w-\[/);assert.match(button,/<svg aria-hidden="true" focusable="false"/);}const css=src('css/study-interface.css');assert.match(css,/grid-template-columns:\s*repeat\(5,minmax\(0,1fr\)\)/);assert.match(css,/flex-direction:\s*column/);});

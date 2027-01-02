@@ -30,14 +30,35 @@ body { background: var(--ve-study-bg); }
   backdrop-filter: none;
 }
 #main-app-shell > nav > div {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  align-items: stretch;
   gap: 4px;
+  overflow: visible;
 }
 #main-app-shell > nav > div > .nav-btn {
-  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 6px 2px;
   border: 0;
   border-radius: 6px;
   color: var(--ve-study-muted);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 650;
+  white-space: nowrap;
+}
+#main-app-shell > nav > div > .nav-btn svg { width: 20px; height: 20px; flex: none; }
+#main-app-shell > nav > div > .nav-btn:focus-visible { outline: 2px solid var(--ve-study-accent); outline-offset: -2px; }
+@media(max-width:767px) {
+  #main-app-shell > nav > div > .nav-btn { font-size: 10px; min-height: 48px; gap: 3px; }
+  #main-app-shell > nav > div > .nav-btn svg { width: 18px; height: 18px; }
 }
 #main-app-shell > nav > div > .nav-btn.active {
   background: #fbbf2414;
