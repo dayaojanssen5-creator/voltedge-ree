@@ -25,9 +25,30 @@ function rollup(rows){
  for(const row of rows){correct+=number(row.correct);answered+=number(row.answered);blank+=number(row.blank);}
  return {correct,answered,blank};
 }
+const headingIcons={
+ 'Projected REE Rating':['gold','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z'],
+ 'Mock Exam Rating':['violet','M9 2h6M12 2v4M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM12 10v5l3 2'],
+ 'Overall Strengths':['mint','M4 18l6-7 4 4 6-9m-5 0h5v5'],
+ 'Subject Performance':['blue','M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z'],
+ 'Score Trend':['cyan','M4 19V5m0 14h16M8 15l4-5 4 2 4-7'],
+ 'Topic Strengths':['mint','M12 3l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'],
+ 'Review Priorities':['rose','M12 3l10 18H2zM12 9v5m0 3h.01'],
+ 'Regular Quiz History':['blue','M3 12a9 9 0 1 0 3-7m-3-2v5h5m4-1v6l4 2'],
+ 'Mock Exam History':['violet','M3 12a9 9 0 1 0 3-7m-3-2v5h5m4-1v6l4 2']
+};
+function titleNode(tag,title){
+ const heading=node(tag,'vea-title'),item=headingIcons[title];
+ if(item){
+   const mark=node('span','ve-feature-icon');mark.dataset.veAccent=item[0];mark.setAttribute('aria-hidden','true');
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('focusable','false');
+   const path=document.createElementNS(svg.namespaceURI,'path');for(const [k,v] of Object.entries({d:item[1],fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round'}))path.setAttribute(k,v);
+   svg.append(path);mark.append(svg);heading.append(mark);
+ }
+ heading.append(document.createTextNode(title));return heading;
+}
 function card(title,cls){
  const box=node('section','vea-box'+(cls?' '+cls:''));
- if(title)box.append(node('h3','vea-title',title));
+ if(title)box.append(titleNode('h3',title));
  return box;
 }
 function dial(values,mainValue,extra){
@@ -59,7 +80,7 @@ function scoreCard(data){
  const value=mode==='quiz'?(typeof data.estimatedPercent==='number'?data.estimatedPercent:null):latestScore;
  const top=node('div','vea-hero'),labels=node('div');
  const title=mode==='quiz'?'Projected REE Rating':'Mock Exam Rating';
- labels.append(node('h3','vea-title',title),node('p','vea-rating-text',value==null&&latest&&mode==='quiz'?'Complete all three subjects':rating(value)));
+ labels.append(titleNode('h3',title),node('p','vea-rating-text',value==null&&latest&&mode==='quiz'?'Complete all three subjects':rating(value)));
  const note=mode==='quiz'?'Unofficial · Based on completed Regular Quiz results':latest?(latest.correct+' of '+latest.total+' correct'+(stamp(latest.date,'medium')?' · '+stamp(latest.date,'medium'):'')):names[mode]+' results appear after a completed attempt.';
  labels.append(node('p','vea-sub',note));
  if(mode==='mock'&&elapsed(latest?.durationSeconds))labels.append(node('p','vea-sub',elapsed(latest.durationSeconds)));
@@ -162,7 +183,7 @@ function priorities(rows){
 }
 function historyCard(data){
  const pref=prefs[mode],d=node('details','vea-box vea-history');d.open=pref.history;d.addEventListener('toggle',()=>{if(d.isConnected)pref.history=d.open;});
- d.append(node('summary','vea-title',names[mode]+' History'));
+ d.append(titleNode('summary',names[mode]+' History'));
  if(!data.attempts.length){d.append(node('p','vea-sub','No completed attempts yet.'));return d;}
  const filter=node('select');filter.setAttribute('aria-label','Filter history by date');
  for(const [key,label] of [['all','All dates'],['7','Last 7 days'],['30','Last 30 days']]){const opt=node('option','',label);opt.value=key;filter.append(opt);}
@@ -252,3 +273,4 @@ getAuth()?.onAuthStateChange?.((event,session)=>{
 });
 render();checkVisible();shell.classList.add('vea-enhanced');
 })();
+

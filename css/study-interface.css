@@ -304,3 +304,97 @@ body { background: var(--ve-study-bg); }
 #ve-intro-dialog .ve-intro-actions button { min-height:44px;padding:10px;border:1px solid var(--ve-study-line);border-radius:8px;font-size:14px;font-weight:650; }
 #ve-intro-dialog [data-intro-next] { background:var(--ve-study-accent);color:#111827;border-color:var(--ve-study-accent); }
 #ve-intro-dialog button:disabled { opacity:.4;cursor:default; }
+
+/* Site-wide feature palette. Accents identify a feature, while type stays neutral.
+   Existing correct/wrong, role locks, selection states and data series retain meaning. */
+:root {
+  --ve-feature-gold:#ffbd19;
+  --ve-feature-blue:#79b5ff;
+  --ve-feature-mint:#45dfba;
+  --ve-feature-cyan:#58d5e5;
+  --ve-feature-rose:#fb8c9e;
+  --ve-feature-violet:#c4b5fd;
+}
+[data-ve-accent="gold"]{--ve-feature:var(--ve-feature-gold)}
+[data-ve-accent="blue"]{--ve-feature:var(--ve-feature-blue)}
+[data-ve-accent="mint"]{--ve-feature:var(--ve-feature-mint)}
+[data-ve-accent="cyan"]{--ve-feature:var(--ve-feature-cyan)}
+[data-ve-accent="rose"]{--ve-feature:var(--ve-feature-rose)}
+[data-ve-accent="violet"]{--ve-feature:var(--ve-feature-violet)}
+.ve-feature-icon {
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  width:28px;height:28px;flex:0 0 28px;min-width:0;border-radius:7px;
+  color:var(--ve-feature,var(--ve-study-accent));background:#203347;
+  background:color-mix(in srgb,var(--ve-feature,var(--ve-study-accent)) 13%,var(--ve-study-panel));
+}
+.ve-feature-icon svg { width:18px;height:18px;flex:none; }
+.ve-feature-heading { display:flex;align-items:center;gap:8px;min-width:0; }
+#main-app-shell > nav .nav-btn[data-tab="home"]:not(.active):not([data-ve-intro-highlight]) svg {color:var(--ve-feature-blue)}
+#main-app-shell > nav .nav-btn[data-tab="vault"]:not(.active):not([data-ve-intro-highlight]) svg {color:var(--ve-feature-cyan)}
+#main-app-shell > nav .nav-btn[data-tab="train"]:not(.active):not([data-ve-intro-highlight]) svg {color:var(--ve-feature-mint)}
+#main-app-shell > nav .nav-btn[data-tab="quiz"]:not(.active):not([data-ve-intro-highlight]) svg {color:var(--ve-feature-violet)}
+#main-app-shell > nav .nav-btn[data-tab="analytics"]:not(.active):not([data-ve-intro-highlight]) svg {color:var(--ve-feature-rose)}
+#main-app-shell > nav .nav-btn.active svg,#main-app-shell > nav .nav-btn[data-ve-intro-highlight] svg {color:var(--ve-study-accent)}
+#main-app-shell > nav .nav-btn:not(.active):hover {background:#192a3d}
+#auth-screen .ve-auth-card {background:var(--ve-study-panel);border-color:var(--ve-study-line)}
+#auth-screen :is(input,select):focus-visible {outline:2px solid var(--ve-study-accent);outline-offset:1px}
+#auth-screen .ve-brand-auth-title {color:var(--ve-study-text)}
+/* Dashboard */
+#main-app-shell #tab-home .ve-review-content h2 .ve-feature-icon {width:32px;height:32px;flex-basis:32px;}
+#main-app-shell #tab-home .ve-recommended .ve-home-action {display:flex;align-items:center;gap:9px}
+#main-app-shell #tab-home .ve-recommended .ve-home-action:hover {background:#1b3044}
+#tab-home #ve-home-goal-count {color:var(--ve-feature-mint)!important}
+#tab-home .ve-goal #ve-home-goal-bar {background:var(--ve-feature-mint)!important}
+#tab-home .ve-exam-meta-row svg {color:var(--ve-feature-blue)}
+/* Vault: existing feature icons get a subtle tint, never the whole title. */
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button .ve-hub-top {
+  width:28px;height:28px;border-radius:7px;justify-content:center;
+  background:#203347;background:color-mix(in srgb,var(--hub-accent) 13%,var(--ve-study-panel));
+}
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button .ve-hub-top svg {color:var(--hub-accent);width:19px;height:19px;flex:none}
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-arrow {color:var(--ve-study-muted)}
+#main-app-shell #tab-vault #ve-vault-menu .ve-hub-grid > button:not([hidden]):not(:disabled):hover {border-color:var(--hub-accent);background:#192b3e}
+#main-app-shell #tab-vault #ve-hub-caltech > summary .ve-feature-icon {margin-inline:3px 6px}
+/* Train: existing module icons and actual performance values. */
+#main-app-shell #tab-train .vet-tile[data-module="adaptive"]{--ve-feature:var(--ve-feature-rose)}
+#main-app-shell #tab-train .vet-tile[data-module="recall"]{--ve-feature:var(--ve-feature-blue)}
+#main-app-shell #tab-train .vet-tile[data-module="setup"]{--ve-feature:var(--ve-feature-cyan)}
+#main-app-shell #tab-train .vet-tile[data-module="retention"]{--ve-feature:var(--ve-feature-mint)}
+#main-app-shell #tab-train .vet-tile[data-module="speed"]{--ve-feature:var(--ve-feature-violet)}
+#main-app-shell #tab-train :is(.vet-tile,.vet-overview,.vet-card,.vet-breakdown,.vet-missed-toggle){background:var(--ve-study-panel);border-color:var(--ve-study-line);box-shadow:none}
+#main-app-shell #tab-train .vet-tile[data-module="adaptive"]{border-color:#695264}
+#main-app-shell #tab-train .vet-tile .vet-icon {
+  color:var(--ve-feature);background:#203347;background:color-mix(in srgb,var(--ve-feature) 15%,var(--ve-study-panel));
+}
+#main-app-shell #tab-train .vet-tile:hover {border-color:var(--ve-feature);background:#192b3e}
+#main-app-shell #tab-train .vet-copy strong {color:var(--ve-study-text)}
+#main-app-shell #tab-train .vet-overview .vet-stat:nth-child(1) strong{color:var(--ve-feature-mint)}
+#main-app-shell #tab-train .vet-overview .vet-stat:nth-child(2) strong{color:var(--ve-feature-blue)}
+#main-app-shell #tab-train .vet-overview .vet-stat:nth-child(3) strong{color:var(--ve-feature-gold)}
+#main-app-shell #tab-train .vet-primary:not(:disabled){background:var(--ve-study-accent);border-color:var(--ve-study-accent)}
+/* Quiz & Mock: accent icons distinguish categories; selected and graded answers remain explicit. */
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch .ve-feature-heading {justify-content:center}
+#main-app-shell :is(#tab-quiz,#tab-mock) .ve-quiz-switch.is-active .ve-feature-icon {color:var(--ve-study-accent)}
+#main-app-shell #tab-quiz #exercise-level-gate .gate-subj-card .ve-feature-heading {gap:6px}
+#main-app-shell #tab-quiz #exercise-level-gate .gate-subj-card[aria-pressed="true"] .ve-feature-heading {color:var(--ve-study-text)}
+#main-app-shell #tab-quiz .ve-regular-modes strong.ve-feature-heading {justify-content:center;gap:4px}
+#main-app-shell #tab-quiz .ve-regular-modes .ve-feature-icon {width:24px;height:24px;flex-basis:24px}
+#main-app-shell #tab-quiz .ve-regular-modes .ve-feature-icon svg {width:16px;height:16px}
+#main-app-shell #tab-mock #ve-board-pilot {background:var(--ve-study-panel);border-color:var(--ve-study-line)}
+#main-app-shell #tab-mock #ve-board-pilot > summary {color:var(--ve-study-text)}
+#main-app-shell #tab-mock #ve-board-start:not(:disabled){background:var(--ve-study-accent)}
+/* Analytics uses color for data and light icon tints for card purpose. */
+#ve-analytics-panel {--vea-dark:#0e1b2c;--vea-gold:var(--ve-study-accent);--vea-mint:var(--ve-feature-mint);--vea-blue:var(--ve-feature-blue);color:var(--ve-study-text)}
+#ve-analytics-panel .vea-title {color:var(--ve-study-text)}
+#ve-analytics-panel h3.vea-title {display:flex;align-items:center;gap:7px}
+#ve-analytics-panel .vea-title .ve-feature-icon {width:26px;height:26px;flex-basis:26px}
+#ve-analytics-panel summary.vea-title .ve-feature-icon {margin-inline:4px 7px}
+#ve-analytics-panel .vea-priority-grid section {background:#0e1b2c}
+#ve-account-settings .ve-settings-fold > summary > .ve-feature-icon {margin-right:1px}
+#ve-account-settings .ve-settings-action:not(.ve-settings-logout):hover {border-color:var(--ve-feature-blue);background:#192b3e}
+#main-app-shell :is(.ve-hub-tile,.vet-tile,.ve-settings-action,.ve-home-action,.ve-quiz-switch):focus-visible {outline:2px solid var(--ve-study-accent);outline-offset:2px}
+@media(max-width:380px){
+  #main-app-shell :is(#tab-home,#tab-quiz,#tab-mock) .ve-feature-heading {gap:5px;}
+  #main-app-shell #tab-quiz .ve-regular-modes strong.ve-feature-heading {flex-wrap:wrap;justify-content:center}
+}
+#main-app-shell #tab-vault #ve-vault-exam-topics > .ve-feature-icon {color:var(--ve-feature-gold)}

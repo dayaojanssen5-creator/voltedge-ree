@@ -49,3 +49,16 @@ test('every desktop card explicitly maps to the wrapper grid template, avoiding 
 test('Vault header and cards use compact menu-only spacing without changing access controls',()=>{const html=src('index.html'),css=src('css/study-interface.css');assert.match(html,/ve-vault-page-heading[\s\S]*?id="ve-vault-hub-heading"[\s\S]*?PRC EE Code of Ethics[\s\S]*?<\/details><\/div><\/div>/);assert.match(css,/ve-vault-page-heading \{ display:flex!important;align-items:center/);assert.match(css,/#tab-vault:has\(#ve-vault-back:not\(\.hidden\)\) > \.ve-vault-page-heading \{ display:none!important/);assert.match(css,/ve-hub-grid > button:not\(\[hidden\]\) \{ min-height:54px!important/);assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);assert.match(html,/id="ve-eng-tile" disabled/);});
 
 test('Vault topic and calculator guide entries use the same neutral surface and labels',()=>{const css=src('css/study-interface.css');assert.match(css,/#ve-vault-exam-topics strong,\s*#main-app-shell #tab-vault #ve-hub-caltech > summary \{ color:var\(--ve-study-text\)/);assert.match(css,/#ve-hub-caltech \{ border-color:var\(--ve-study-line\);background:var\(--ve-study-panel\)/);assert.match(css,/#ve-eng-tile:not\(:disabled\) #ve-eng-access \{ color:var\(--ve-study-muted\)/);});
+test('site-wide palette covers navigation, home, Vault, Train, Quiz, Analytics and account controls',()=>{
+ const css=src('css/study-interface.css'),html=src('index.html'),analytics=src('js/analytics-panel.js');
+ for(const name of ['gold','blue','mint','cyan','rose','violet'])assert.match(css,new RegExp('--ve-feature-'+name+':'));
+ for(const tab of ['home','vault','train','quiz','analytics'])assert.match(css,new RegExp('data-tab="'+tab+'"'));
+ for(const mode of ['adaptive','recall','setup','retention','speed'])assert.match(css,new RegExp('data-module="'+mode+'"'));
+ assert.match(html,/ve-review-content"><h2 class="ve-feature-heading"><span class="ve-feature-icon"/);
+ assert.match(html,/id="gate-subj-ESAS"[\s\S]*?data-ve-accent="blue"/);
+ assert.match(html,/id="ve-vault-exam-topics"[\s\S]*?data-ve-accent="gold"/);
+ assert.match(html,/id="ve-analytics-account-title"><span class="ve-feature-icon"/);
+ assert.match(analytics,/titleNode\('summary',names\[mode\]\+' History'\)/);
+ assert.match(css,/nav \.nav-btn\.active svg,[^\n]*data-ve-intro-highlight[^\n]*color:var\(--ve-study-accent\)/);
+ assert.match(css,/--vea-mint:var\(--ve-feature-mint\);--vea-blue:var\(--ve-feature-blue\)/);
+});
