@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const src=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+test('student dashboard retains navigation and all state-bound Home controls',()=>{
+  const html=src('index.html'),home=html.slice(html.indexOf('id="tab-home"'),html.indexOf('id="tab-guide"'));
+  for(const id of ['home-exercise-cta','ve-home-review-bar','ve-home-review-pct','ve-home-goal-count','ve-home-goal-bar','exam-schedule-select','cd-days','cd-hours','cd-mins','cd-secs','batch-badge','filing-info','ve-home-streak','ve-home-ring-value']){
+    assert.equal((home.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+  }
+  assert.ok(home.indexOf('ve-home-card ve-review')<home.indexOf('ve-home-card ve-countdown'));
+  assert.match(html,/href="\/css\/study-interface.css\?v=/);
+  assert.match(html,/id="ve-owner-mock-switch" hidden/);
+  assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);
+  assert.match(html,/id="ve-eng-tile" disabled/);
+  const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','quiz','analytics']);
+});
+test('Home reflows using the same nodes and restores mobile reading order',()=>{
+  const order=['review','goal','countdown','recommended','ready','weekly'];
+  const makeNode=name=>({name,children:[],isConnected:true,append(...nodes){for(const n of nodes){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);n.parent=this;this.children.push(n);}},prepend(n){this.append(n);this.children.unshift(this.children.pop());},remove(){this.parent.children.splice(this.parent.children.indexOf(this),1);},contains(n){return this===n||this.children.some(c=>c.contains(n));}});
+  const home=makeNode('home'),cards=Object.fromEntries(order.map(key=>[key,makeNode(key)]));home.append(...Object.values(cards));
+  home.querySelector=s=>cards[s.replace(':scope > .ve-','')];
+  home.classList={add(){},remove(){}};
+  const media={matches:false,addEventListener(_,fn){this.listener=fn;}};
+  const document={getElementById:()=>home,createElement:()=>makeNode('layout'),activeElement:null};
+  vm.runInNewContext(src('js/public-layout.js'),{document,window:{matchMedia:()=>media}});
+  media.matches=true;media.listener();
+  const [left,right]=home.children[0].children;
+  assert.deepEqual(left.children.map(x=>x.name),['review','goal','recommended','weekly']);
+  assert.deepEqual(right.children.map(x=>x.name),['countdown','ready']);
+  media.matches=false;media.listener();
+  assert.deepEqual(home.children.map(x=>x.name),order);
+  for(let i=0;i<order.length;i++)assert.equal(home.children[i],cards[order[i]]);
+});
+test('selected subject and current page expose accessible state',()=>{
+  const app=src('js/app.js');
+  assert.match(app,/card\.setAttribute\('aria-pressed', String\(s === selectedGateSubject\)\)/);
+  assert.match(app,/if \(current\) btn\.setAttribute\('aria-current', 'page'\)/);
+  assert.match(app,/else btn\.removeAttribute\('aria-current'\)/);
+  const css=src('css/study-interface.css');
+  assert.match(css,/gate-subj-card\[aria-pressed="true"\]/);
+});
