@@ -8,7 +8,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   for(const id of ['home-exercise-cta','ve-home-review-bar','ve-home-review-pct','ve-home-goal-count','ve-home-goal-bar','exam-schedule-select','cd-days','cd-hours','cd-mins','cd-secs','batch-badge','filing-info','ve-home-streak','ve-home-ring-value']){
     assert.equal((home.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
   }
-  assert.ok(home.indexOf('ve-home-card ve-review')<home.indexOf('ve-home-card ve-countdown'));
+  assert.ok(home.indexOf('ve-home-card ve-countdown')<home.indexOf('ve-home-card ve-review'));
   assert.match(html,/href="\/css\/study-interface.css\?v=/);
   assert.match(html,/id="ve-owner-mock-switch" hidden/);
   assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);
@@ -17,7 +17,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','train','quiz','analytics']);
 });
 test('Home reflows using the same nodes and restores mobile reading order',()=>{
-  const order=['review','goal','countdown','recommended','ready','weekly'];
+  const order=['countdown','review','goal','recommended','ready','weekly'];
   const makeNode=name=>({name,children:[],isConnected:true,append(...nodes){for(const n of nodes){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);n.parent=this;this.children.push(n);}},prepend(n){this.append(n);this.children.unshift(this.children.pop());},remove(){this.parent.children.splice(this.parent.children.indexOf(this),1);},contains(n){return this===n||this.children.some(c=>c.contains(n));}});
   const home=makeNode('home'),cards=Object.fromEntries(order.map(key=>[key,makeNode(key)]));home.append(...Object.values(cards));
   home.querySelector=s=>cards[s.replace(':scope > .ve-','')];
@@ -62,3 +62,5 @@ test('site-wide palette covers navigation, home, Vault, Train, Quiz, Analytics a
  assert.match(css,/nav \.nav-btn\.active svg,[^\n]*data-ve-intro-highlight[^\n]*color:var\(--ve-study-accent\)/);
  assert.match(css,/--vea-mint:var\(--ve-feature-mint\);--vea-blue:var\(--ve-feature-blue\)/);
 });
+
+test('mobile exam countdown is the first card in the markup and grid',()=>{assert.match(src('css/study-interface.css'),/grid-template-areas: "count" "review" "goal"/);const html=src('index.html');assert.ok(html.indexOf('<div class="ve-home-card ve-countdown">')<html.indexOf('<div class="ve-home-card ve-review">'));});

@@ -1,11 +1,11 @@
 /* Reuse the existing Home cards without cloning or discarding their state.
- * The DOM order on phones prioritizes studying; desktops use three aligned rows.
+ * The DOM order on phones prioritizes the exam countdown; desktops use three aligned rows.
  */
 (() => {
   'use strict';
   const home = document.getElementById('tab-home');
   if (!home || !window.matchMedia) return;
-  const order = ['review', 'goal', 'countdown', 'recommended', 'ready', 'weekly'];
+  const order = ['countdown', 'review', 'goal', 'recommended', 'ready', 'weekly'];
   const cards = new Map(order.map(key => [key, home.querySelector(':scope > .ve-' + key)]));
   if ([...cards.values()].some(card => !card)) return;
   const mq = window.matchMedia('(min-width: 900px)');
