@@ -91,7 +91,7 @@
 #tab-home #ve-home-streak-card .ve-home-streak-date{display:block;font-size:11.5px;font-weight:400;line-height:1.2;letter-spacing:0;color:#a5b4c7;white-space:nowrap;text-transform:none}
 </style>
 <link rel="stylesheet" href="/css/public-layout.css?v=20261230-1">
-<link rel="stylesheet" href="/css/study-interface.css?v=20270102-neutral-selection">
+<link rel="stylesheet" href="/css/study-interface.css?v=20270102-streak-logout">
 <link rel="stylesheet" href="/css/volt-train.css?v=20270102-2">
 </head>
 <body>
@@ -245,7 +245,7 @@
               <svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-1" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-1)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg>
               <span id="header-streak" class="text-xs font-bold">0d</span>
             </div>
-            <button onclick="requestLogout()" title="Log out" aria-label="Log out" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
+            <button id="ve-header-logout" type="button" onclick="requestLogout()" title="Log out" aria-label="Log out" aria-haspopup="dialog" aria-controls="logout-modal" class="p-1.5 rounded-full bg-[#112240] border border-[#1E3A5F] text-slate-400 hover:text-rose-400 hover:border-rose-500/40 transition">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
               </svg>
@@ -283,6 +283,8 @@
       </nav>
 
 
+      <div id="ve-streak-notice" hidden><p role="status">Your streak was broken. Return after 24 hours to start Day 1 again.</p><button type="button" onclick="veDismissStreakNotice()" aria-label="Dismiss streak notice">Dismiss</button></div>
+
       <!-- Main Content -->
       <main id="screen-container" class="flex-1 px-3 sm:px-5 py-4 pb-8">
         <div class="max-w-3xl mx-auto space-y-4">
@@ -295,7 +297,7 @@
                   <option value="2027-09-03T08:00:00+08:00">Sep 3, 2027</option>
                 </select></div>
 <div class="ve-home-clock"><div><div id="cd-days" class="ve-home-number">--</div><span class="ve-home-muted">Days</span></div><div><div id="cd-hours" class="ve-home-number">--</div><span class="ve-home-muted">Hours</span></div><div><div id="cd-mins" class="ve-home-number">--</div><span class="ve-home-muted">Mins</span></div><div><div id="cd-secs" class="ve-home-number">--</div><span class="ve-home-muted">Secs</span></div></div>
-<div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-2" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-2)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg><span class="ve-home-streak-info"><span>Login streak</span><span id="ve-home-date" class="ve-home-streak-date"></span></span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat ve-home-legacy-progress" hidden inert>✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
+<div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-2" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-2)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg><span class="ve-home-streak-info"><span>Login streak</span><span id="ve-home-date" class="ve-home-streak-date"></span><span id="ve-home-streak-status" hidden></span></span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat ve-home-legacy-progress" hidden inert>✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
               <div class="ve-home-muted ve-exam-meta" style="margin-top:6px"><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="ve-exam-meta-label">Board examination</span><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span></div></div><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><div><span class="ve-exam-meta-label">Filing period &amp; start time</span><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div></div></div>
             </div>
 <div class="ve-home-card ve-review"><div class="ve-review-content"><h2 class="ve-feature-heading"><span class="ve-feature-icon" data-ve-accent="blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 4h14v16H5zM9 4V2h6v2M9 9h6m-6 4h6m-6 4h4"/></svg></span>Practice quiz</h2><p class="ve-home-muted" id="ve-review-subject">Choose your subject and question type</p><div class="ve-home-track" style="margin:12px 0 5px"><div id="ve-home-review-bar" style="width:0%;background:#ffbd19"></div></div><div class="ve-home-top ve-home-muted"><span>Quiz progress</span><span id="ve-home-review-pct">0%</span></div><button type="button" id="home-exercise-cta" class="ve-resume" onclick="switchTab('quiz')">Start Quiz →</button><span id="home-guide-status" class="sr-only"></span></div></div>
@@ -814,7 +816,7 @@
                 <button type="button" onclick="veShowOwnerStats()" class="text-xs text-sky-300 underline">Refresh historical usage</button>
                 <p id="ve-owner-stats" class="text-xs text-slate-300 whitespace-pre-wrap"></p></div></details><details id="ve-owner-notifications" class="ve-settings-fold ve-owner-subsection"><summary><span class="ve-feature-icon" data-ve-accent="gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 17h14l-2-3V8a5 5 0 0 0-10 0v6zM10 21h4"/></svg></span>Notifications &amp; alerts</summary><div class="ve-owner-content"><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="usage" disabled class="accent-amber-400">AI usage warnings (80% and 100%)</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="provider" disabled class="accent-amber-400">Repeated AI provider failures</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="security" disabled class="accent-amber-400">Critical security alerts</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="website" disabled class="accent-amber-400">Serious website errors</label><label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" data-ve-notify="summary" disabled class="accent-amber-400">Daily performance summary</label><button type="button" onclick="veSaveNotifications()" class="w-full rounded-lg bg-amber-400 p-2 text-xs font-bold text-slate-950">Save notification settings</button><button type="button" onclick="veLoadNotifications()" class="text-xs text-sky-300 underline">Refresh alerts</button><p id="ve-notify-status" role="status" class="text-xs text-slate-400">Email delivery requires server configuration.</p><div id="ve-notify-events" class="text-xs text-slate-300 whitespace-pre-wrap"></div></div></details></div>
               </details>
-              <button onclick="requestLogout()" class="ve-settings-action ve-settings-logout">
+              <button type="button" onclick="requestLogout()" aria-haspopup="dialog" aria-controls="logout-modal" class="ve-settings-action ve-settings-logout">
                 <span>Log Out / Switch Account</span>
               </button>
             </div>
@@ -1055,24 +1057,15 @@
     </div>
 
     <!-- LOG OUT CONFIRMATION MODAL -->
-    <div id="logout-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-5 z-50">
-      <div class="w-full max-w-sm bg-[#112240] border border-[#1E3A5F] rounded-2xl p-5 shadow-2xl space-y-4 animate-view">
-        <div class="space-y-1">
-          <h3 class="font-heading font-extrabold text-base text-white">Do you want to log out?</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Your saved Worked Guides and Exercise Quiz progress are synced to your account.</p>
-        </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="closeLogoutModal()"
-            class="py-2.5 px-3 rounded-xl bg-[#0A192F] hover:bg-[#162C52] border border-[#1E3A5F] text-slate-300 font-bold text-xs transition">
-            Cancel
-          </button>
-          <button type="button" onclick="confirmLogout()"
-            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-xs transition">
-            Yes, Log Out
-          </button>
-        </div>
+    <dialog id="logout-modal" aria-labelledby="logout-title" aria-describedby="logout-description">
+      <h3 id="logout-title">Do you want to log out?</h3>
+      <p id="logout-description">Your saved Worked Guides and Exercise Quiz progress are synced to your account.</p>
+      <p id="logout-feedback" role="alert"></p>
+      <div class="ve-logout-actions">
+        <button id="logout-cancel" type="button" onclick="closeLogoutModal()" autofocus>Cancel</button>
+        <button id="logout-confirm" type="button" onclick="confirmLogout()">Yes, Log Out</button>
       </div>
-    </div>
+    </dialog>
 
     <div id="toast" class="hidden fixed top-5 left-1/2 transform -translate-x-1/2 bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-full shadow-xl z-50 whitespace-nowrap"></div>
   </div>
@@ -1089,9 +1082,9 @@
       </div>
     </div>
   </dialog>
-  <script src="/js/public-layout.js?v=20270102-neutral-selection"></script>
+  <script src="/js/public-layout.js?v=20270102-streak-logout"></script>
   <script src="/js/onboarding.js?v=3"></script>
-  <script src="/js/portal-loader.js?v=neutral-selection-20270102"></script>
+  <script src="/js/portal-loader.js?v=streak-logout-20270102"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

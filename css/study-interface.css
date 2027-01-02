@@ -421,3 +421,22 @@ body { background: var(--ve-study-bg); }
   #main-app-shell #tab-train .vet-stat-action .vet-stat-indicator {display:none}
 }
 
+
+/* Logout uses the browser top layer, outside ordinary stacking conflicts. */
+#ve-header-logout {position:relative;z-index:2;pointer-events:auto;touch-action:manipulation;app-region:no-drag;-webkit-app-region:no-drag;flex:none}
+#logout-modal { margin:auto;width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:1px solid var(--ve-study-line);border-radius:12px;background:var(--ve-study-panel);color:var(--ve-study-text); }
+#logout-modal:not([open]) {display:none}
+#logout-modal::backdrop {background:#080f1bd9}
+#logout-title {font-size:17px;font-weight:700;margin:0 0 8px}
+#logout-description,#logout-feedback {font-size:14px;line-height:1.5;color:var(--ve-study-muted);margin:0}
+#logout-feedback:not(:empty) {color:#fda4af;margin-top:8px}
+.ve-logout-actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.ve-logout-actions button {min-height:44px;border:1px solid var(--ve-study-line);border-radius:8px;background:#0e1b2c;font-weight:650;font-size:14px;padding:8px}
+#logout-confirm {background:#be3148;color:white;border-color:#be3148}
+.ve-logout-actions button:disabled {opacity:.65}
+.ve-logout-actions button:focus-visible {outline:2px solid var(--ve-study-accent);outline-offset:2px}
+#ve-streak-notice[hidden],#ve-home-streak-status[hidden] {display:none!important}
+#ve-streak-notice {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px auto 0;width:calc(100% - 24px);max-width:1036px;padding:8px 12px;border:1px solid #695264;border-radius:8px;background:var(--ve-study-panel);color:var(--ve-study-text);font-size:13px;line-height:1.4}
+#ve-streak-notice button {min-height:44px;color:var(--ve-study-muted);font-weight:650;flex:none}
+#ve-home-streak-status {font-size:12px;line-height:1.35;color:var(--ve-study-muted);white-space:normal;font-weight:400}
+#ve-home-streak {white-space:nowrap;flex:none}

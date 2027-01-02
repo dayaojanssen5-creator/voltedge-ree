@@ -1217,7 +1217,7 @@ function calculatorSymbols(value = '') {
         name: row?.name || authUser.user_metadata?.name || 'Student',
         school: row?.school || authUser.user_metadata?.school || '',
         batch: row?.batch || authUser.user_metadata?.batch || 'April 2027 REE',
-        streak: Number(row?.streak ?? 1),
+        streak: Number(row?.streak ?? 0),
         lastActiveDate: row?.last_active_date || '',
         lastStreakAwardDate: row?.last_streak_award_date || '',
         mathPct: computeSubjectRating(subjectStats.MATH),
@@ -1430,9 +1430,9 @@ function calculatorSymbols(value = '') {
         name: fallbackMeta.name || authUser.user_metadata?.name || 'Student',
         school: fallbackMeta.school || authUser.user_metadata?.school || '',
         batch: fallbackMeta.batch || authUser.user_metadata?.batch || 'April 2027 REE',
-        streak: 1,
+        streak: 0,
         lastActiveDate: getLocalDateKey(),
-        lastStreakAwardDate: getLocalDateKey(),
+        lastStreakAwardDate: '',
         mathPct: 0,
         esasPct: 0,
         eePct: 0,
@@ -1464,29 +1464,62 @@ function calculatorSymbols(value = '') {
       if(l>c)return {streak:veStreakDays(local.streak),lastStreakAwardDate:l};
       return {streak:Math.max(veStreakDays(cloud.streak),veStreakDays(local.streak)),lastStreakAwardDate:l||c};
     }
-    function veNextLoginStreak(user,today){
-      const previous=user.lastStreakAwardDate||user.lastActiveDate||'';
-      const count=veStreakDays(user.streak),gap=previous?getDayDifference(previous,today):Infinity;
-      if(gap<0)return {streak:count,lastStreakAwardDate:user.lastStreakAwardDate||previous};
-      if(gap===0)return {streak:Math.max(1,count),lastStreakAwardDate:today};
-      return {streak:gap===1?count+1:1,lastStreakAwardDate:today};
-    }
+    // Cloud metadata stores exact timestamps separately from legacy date-only
+    // fields, so the preview does not require a shared database schema change.
+    let veStreakSession=null,veStreakFlight=null,veStreakDismissed=false;
     function veRenderStreak(user){
-      const days=veStreakDays(user?.streak),tier=veStreakTier(days),label=days+' consecutive login '+(days===1?'day':'days');
+      const state=veStreakSession?.id===user?.id?veStreakSession?.state:null;
+      const days=state?.count,tier=veStreakTier(days),pending=days===0;
+      const label=days==null?'Streak unavailable. Reopen to retry.':state.broken?'Streak broken. Return after 24 hours to start Day 1.':pending?'Return after 24 hours to earn Day 1.':days+' consecutive login '+(days===1?'day':'days');
       const header=document.getElementById('header-streak'),home=document.getElementById('ve-home-streak');
-      if(header)header.textContent=days+'d';if(home)home.textContent=days+(days===1?' day':' days');
-      for(const id of ['ve-header-streak-badge','ve-home-streak-card']){const el=document.getElementById(id);if(el){el.dataset.streakTier=String(tier);el.title=label;}}
-    }
-    async function syncUserStreakOnLogin(user) {
-      if(!user)return user;
-      const today=getLocalDateKey(),next=veNextLoginStreak(user,today);
-      if(user.streak!==next.streak||user.lastStreakAwardDate!==next.lastStreakAwardDate||user.lastActiveDate!==today){
-        Object.assign(user,next,{lastActiveDate:today});
-        await persistUserProfile(user);
-        return getActiveUser()||user;
+      if(header)header.textContent=days==null?'—':days+'d';
+      if(home)home.textContent=days==null?'—':days+(days===1?' day':' days');
+      const status=document.getElementById('ve-home-streak-status');
+      if(status){status.textContent=(pending||days==null)?label:'';status.hidden=!status.textContent;}
+      for(const id of ['ve-header-streak-badge','ve-home-streak-card']){
+        const el=document.getElementById(id);if(el){el.dataset.streakTier=String(tier);el.title=label;el.setAttribute('aria-label',label);}
       }
-      return user;
+      const notice=document.getElementById('ve-streak-notice');
+      if(notice)notice.hidden=!state?.broken||veStreakDismissed;
     }
+    function veDismissStreakNotice(){veStreakDismissed=true;document.getElementById('ve-streak-notice').hidden=true;}
+    async function syncUserStreakOnLogin(user) {
+      if(!user||!globalThis.veLoginStreak||currentAuthUser?.id!==user.id||veLogoutBusy)return user;
+      const id=user.id,engine=globalThis.veLoginStreak;
+      if(veStreakFlight?.id===id)return veStreakFlight.task;
+      const task=(async()=>{
+        try{
+          const {data,error}=await supabaseClient.auth.getUser();
+          if(error||data?.user?.id!==id)throw error||Error('Streak account unavailable');
+          if(currentAuthUser?.id!==id||veLogoutBusy)return user;
+          const now=Date.now(),auth=data.user,prior=engine.read(auth.user_metadata?.[engine.KEY]);
+          const next=prior?engine.next(prior,now):engine.migrate(user,auth,now,getLocalDateKey(),getDayDifference);
+          if(!engine.equal(prior,next)){
+            const saved=await supabaseClient.auth.updateUser({data:{[engine.KEY]:next}});
+            if(saved.error||saved.data?.user?.id!==id)throw saved.error||Error('Streak save unavailable');
+            if(currentAuthUser?.id!==id||veLogoutBusy)return user;
+            currentAuthUser=saved.data.user;
+          }else currentAuthUser=auth;
+          if(next.broken&&!prior?.broken)veStreakDismissed=false;
+          veStreakSession={id,state:next};
+        }catch(error){
+          console.warn('Login streak sync failed:',error?.message||'Unavailable');
+          if(currentAuthUser?.id===id&&!veLogoutBusy)veStreakSession={id,state:null};
+        }
+        return user;
+      })();
+      veStreakFlight={id,task};
+      try{return await task;}finally{if(veStreakFlight?.task===task)veStreakFlight=null;}
+    }
+    async function veStreakOnReturn(){
+      const user=getActiveUser();if(!user||document.hidden||veLogoutBusy||document.getElementById('main-app-shell')?.classList.contains('hidden'))return;
+      const state=veStreakSession?.id===user.id?veStreakSession.state:null;
+      if(state&&Date.now()-state.anchor<globalThis.veLoginStreak.DAY)return;
+      await syncUserStreakOnLogin(user);
+      if(getActiveUser()?.id===user.id&&!veLogoutBusy)veRenderStreak(user);
+    }
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)veStreakOnReturn();});
+    window.addEventListener('pageshow',event=>{if(event.persisted)veStreakOnReturn();});
 
     async function touchActiveDay(user) {
       if (!user) return user;
@@ -4262,6 +4295,8 @@ function veAnswersAgree(question,a,b) {
       await veLoadRole();
       if(veExpireDeck(user))await persistUserProfile(user);
       user = await syncUserStreakOnLogin(user);
+      user = await touchActiveDay(user);
+      if(getActiveUser()?.id===user.id)user=getActiveUser();
       const localState = readLocalExerciseQuizState(user);
       const existingDeck =
         (Array.isArray(localState?.dailyItems) && localState.dailyItems.length > 0) ||
@@ -4333,38 +4368,54 @@ function veAnswersAgree(question,a,b) {
       }));
     }
 
+    let veLogoutBusy=false;
     function requestLogout() {
-      document.getElementById('logout-modal').classList.remove('hidden');
+      const modal=document.getElementById('logout-modal');
+      if(!modal||modal.open||veLogoutBusy)return;
+      document.getElementById('logout-feedback').textContent='';
+      modal.showModal();
     }
 
     function closeLogoutModal() {
-      document.getElementById('logout-modal').classList.add('hidden');
+      if(!veLogoutBusy)document.getElementById('logout-modal')?.close();
     }
+    document.getElementById('logout-modal')?.addEventListener('cancel',event=>{
+      if(veLogoutBusy)event.preventDefault();
+    });
 
     async function confirmLogout() {
-      globalThis.veIntro?.reset();
-      veReleaseScanPreview();
-      document.getElementById('ocr-preview-img')?.classList.add('hidden');
-      veResetRole();
-      veClearRetry(); retryScanWork=null; veQuickContext.clear(); veResults=[];
-      closeLogoutModal();
-      if (supabaseClient) {
-        await supabaseClient.auth.signOut();
+      if(veLogoutBusy)return;
+      const modal=document.getElementById('logout-modal'),confirm=document.getElementById('logout-confirm'),cancel=document.getElementById('logout-cancel'),feedback=document.getElementById('logout-feedback');
+      veLogoutBusy=true;confirm.disabled=true;cancel.disabled=true;confirm.textContent='Logging out…';feedback.textContent='';
+      try{
+        if(supabaseClient){
+          const {error}=await supabaseClient.auth.signOut();
+          if(error)throw error;
+        }
+      }catch(error){
+        feedback.textContent='Could not log out. Check your connection and try again.';
+        return;
+      }finally{
+        veLogoutBusy=false;confirm.disabled=false;cancel.disabled=false;confirm.textContent='Yes, Log Out';
       }
-      currentAuthUser = null;
-      currentUserProfile = null;
-      lastSolvedDrafts=[]; currentBatchSavedIds.clear();
-      document.getElementById('worked-solutions-list')?.replaceChildren();
-      resetScanWorkspace();
-      pendingRegSignup = null;
-      exerciseDeckOpened = false;
-      activeExerciseSubject = null;
-      selectedGateSubject = null;
-      selectedQuizMode = 'MIXED';
-      setRegStep(false);
-      restoreLastLoginEmail();
+      // Once authentication succeeds, nonessential cleanup must not trap
+      // the user inside the portal or leave private content on screen.
+      currentAuthUser=null;currentUserProfile=null;
+      veStreakSession=null;veStreakFlight=null;veStreakDismissed=false;
+      document.getElementById('ve-streak-notice').hidden=true;
+      modal.close();
       document.getElementById('main-app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
+      lastSolvedDrafts=[];currentBatchSavedIds.clear();
+      pendingRegSignup=null;exerciseDeckOpened=false;activeExerciseSubject=null;selectedGateSubject=null;selectedQuizMode='MIXED';
+      for(const [label,cleanup] of [
+        ['Tour',()=>globalThis.veIntro?.reset()],
+        ['Role',()=>veResetRole()],
+        ['Scan',()=>{veReleaseScanPreview();document.getElementById('ocr-preview-img')?.classList.add('hidden');veClearRetry();retryScanWork=null;veQuickContext.clear();veResults=[];resetScanWorkspace();}],
+        ['Worked guides',()=>document.getElementById('worked-solutions-list')?.replaceChildren()],
+        ['Auth form',()=>{switchAuthMode('login');restoreLastLoginEmail();}]
+      ])veRunPortalSection(label,cleanup);
+      document.getElementById('login-email')?.focus({preventScroll:true});
     }
 
     function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':location.hash==='#train'?'train':'home';}
