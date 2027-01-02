@@ -4321,6 +4321,9 @@ function veAnswersAgree(question,a,b) {
       veRunPortalSection('Welcome tour',()=>globalThis.veIntro?.bind({
         getUser:()=>currentAuthUser,
         canAuto:()=>veRouteTab()==='home' && !exerciseDeckOpened,
+        getTab:()=>['home','vault','train','quiz','analytics','mock','guide'].find(tab=>!document.getElementById('tab-'+tab)?.classList.contains('hidden')),
+        // Use the ordinary navigation handler without adding tour steps to browser history.
+        navigate:tab=>veRunPortalSection('Tour navigation',()=>switchTab(tab,false)),
         save:async uid=>{
           if(currentAuthUser?.id!==uid)return false;
           const {data,error}=await supabaseClient.auth.updateUser({data:{ve_intro_v1:'done'}});

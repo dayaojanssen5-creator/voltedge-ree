@@ -91,7 +91,7 @@
 #tab-home #ve-home-streak-card .ve-home-streak-date{display:block;font-size:11.5px;font-weight:400;line-height:1.2;letter-spacing:0;color:#a5b4c7;white-space:nowrap;text-transform:none}
 </style>
 <link rel="stylesheet" href="/css/public-layout.css?v=20261230-1">
-<link rel="stylesheet" href="/css/study-interface.css?v=20270102-balanced-3">
+<link rel="stylesheet" href="/css/study-interface.css?v=20270102-vault-spacing-1">
 <link rel="stylesheet" href="/css/volt-train.css?v=20270102-2">
 </head>
 <body>
@@ -535,8 +535,8 @@
 
           <!-- TAB 3: FORMULA & THEORY VAULT -->
           <section id="tab-vault" class="hidden space-y-3.5 animate-view">
-            <div class="ve-page-heading"><h2 class="font-heading font-extrabold text-white">Vault</h2><p id="ve-vault-role" class="text-sm text-slate-400">Regular access</p></div>
-<div id="ve-vault-hub-heading" class="ve-inline-heading"><details id="ve-vault-review-notice" class="ve-inline-info"><summary>About the Vault</summary><p>Independent study reference · Content under review.<br><a class="text-sky-300 underline" href="https://prc.gov.ph/sites/default/files/2024-65%20published%20EE.pdf" target="_blank" rel="noopener noreferrer">PRC EE Code of Ethics (2024 PDF)</a></p></details></div>
+            <div class="ve-page-heading ve-vault-page-heading"><div class="ve-vault-title"><h2 class="font-heading font-extrabold text-white">Vault</h2><p id="ve-vault-role" class="text-sm text-slate-400">Regular access</p></div>
+<div id="ve-vault-hub-heading" class="ve-inline-heading"><details id="ve-vault-review-notice" class="ve-inline-info"><summary>About the Vault</summary><p>Independent study reference · Content under review.<br><a class="text-sky-300 underline" href="https://prc.gov.ph/sites/default/files/2024-65%20published%20EE.pdf" target="_blank" rel="noopener noreferrer">PRC EE Code of Ethics (2024 PDF)</a></p></details></div></div>
             
             <button id="ve-vault-exam-topics" type="button" onclick="document.getElementById('ve-exam-topics-dialog').showModal()" class="w-full text-left p-3 rounded-xl bg-[#112240] border border-amber-400/50 flex items-center gap-3"><span class="text-amber-400 text-xl" aria-hidden="true">◎</span><span class="flex-1"><strong class="text-amber-400 text-sm">Suggested REE exam topics</strong><span class="block text-xs text-slate-300">Not an official exam forecast.</span></span><span class="text-amber-400" aria-hidden="true">›</span></button>
 <div id="ve-vault-menu" class="ve-grouped-hub" aria-label="Smart Vault sections">
@@ -1090,8 +1090,8 @@
     </div>
   </dialog>
   <script src="/js/public-layout.js?v=20270102-balanced-2"></script>
-  <script src="/js/onboarding.js?v=2"></script>
-  <script src="/js/portal-loader.js?v=onboarding-20270102"></script>
+  <script src="/js/onboarding.js?v=3"></script>
+  <script src="/js/portal-loader.js?v=onboarding-live-pages-20270102"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

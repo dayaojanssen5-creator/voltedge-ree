@@ -27,7 +27,7 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=stats-coalesce-20261230');
-    await loadScript('/js/app.js?v=onboarding-20270102');
+    await loadScript('/js/app.js?v=onboarding-live-pages-20270102');
     // Load training only when opened.
     const train=document.getElementById('tab-train');
     if(train){
