@@ -14,7 +14,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);
   assert.match(html,/id="ve-eng-tile" disabled/);
   const nav=html.match(/<nav\b[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','quiz','analytics']);
+  assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','quiz','train','analytics']);
 });
 test('Home reflows using the same nodes and restores mobile reading order',()=>{
   const order=['review','goal','countdown','recommended','ready','weekly'];

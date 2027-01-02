@@ -4351,13 +4351,13 @@ function veAnswersAgree(question,a,b) {
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
-    function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':'home';}
+    function veRouteTab(){return location.pathname==='/quiz.html'?'quiz':location.pathname==='/mock-exam.html'?'mock':location.hash==='#train'?'train':'home';}
     window.addEventListener('popstate',()=>{if(getActiveUser())switchTab(veRouteTab(),false);});
     function switchTab(tabName, updateRoute=true) {
       if(tabName==='scan')tabName='guide';
       if(tabName==='guide'&&!veCanScan()){showToast('Scan is no longer available. Use Vault or Quiz.');return;}
-      if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':'/';if(location.pathname!==path)history.pushState(null,'',path);}
-      ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics'].forEach(t => {
+      if(updateRoute){const path=tabName==='quiz'?'/quiz.html':tabName==='mock'?'/mock-exam.html':tabName==='train'?'/#train':'/';if(location.pathname+location.hash!==path)history.pushState(null,'',path);}
+      ['home', 'guide', 'quiz', 'mock', 'vault', 'analytics', 'train'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.add('hidden');
       });
       const activeSection = document.getElementById(`tab-${tabName}`);
@@ -4389,7 +4389,7 @@ function veAnswersAgree(question,a,b) {
         const coachUser=getActiveUser();if(coachUser?.id)veSyncVaultHistory('coach').then(()=>{if(getActiveUser()?.id===coachUser.id&&!document.getElementById('tab-analytics').classList.contains('hidden'))veCoachRender(getActiveUser());}).catch(()=>{});
       }
       window.scrollTo({ top: 0, behavior: tabName==='vault'?'auto':'smooth' });
-      if(tabName!=='vault')typesetMath(activeSection);
+      if(tabName!=='vault'&&tabName!=='train')typesetMath(activeSection);
     }
 
     function showToast(msg) {

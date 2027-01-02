@@ -92,6 +92,7 @@
 </style>
 <link rel="stylesheet" href="/css/public-layout.css?v=20261230-1">
 <link rel="stylesheet" href="/css/study-interface.css?v=20270101-1">
+<link rel="stylesheet" href="/css/volt-train.css?v=20270102-1">
 </head>
 <body>
 
@@ -276,6 +277,7 @@
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6m-6 4h6m-6 4h4"/></svg><span>Quiz</span>
           </button>
 
+          <button onclick="switchTab('train')" data-tab="train" class="nav-btn flex-1 min-w-[64px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m13 2-9 12h7l-1 8 10-12h-7l1-8Z"/></svg><span>Train</span></button>
           <button onclick="switchTab('analytics')" data-tab="analytics" class="nav-btn flex-1 min-w-[82px] whitespace-nowrap flex items-center justify-center gap-1 py-2 px-2 rounded-xl border text-[11px] sm:text-xs font-bold transition">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -303,7 +305,7 @@
 <div class="ve-dashboard-stats"><div id="ve-home-streak-card" class="ve-dashboard-stat ve-streak-meter" data-streak-tier="0"><div class="ve-streak-label"><svg class="ve-streak-bolt" aria-hidden="true" viewBox="0 0 150 160"><defs><linearGradient id="ve-inferno-2" x1="0%" y1="0%" x2="65%" y2="100%"><stop offset="0%" class="ve-bolt-top"/><stop offset="46%" class="ve-bolt-mid"/><stop offset="100%" class="ve-bolt-bottom"/></linearGradient></defs><g class="ve-bolt-flames"><path d="M53 136 Q17 115 35 86 Q45 70 40 49 Q64 60 58 88 Q80 72 80 42 Q98 56 96 83 Q120 69 114 45 Q143 92 116 125 Q91 149 53 136Z" fill="#ed443c" opacity=".45"/><path d="M57 137 Q37 111 52 88 Q59 108 72 106 Q100 82 98 66 Q126 112 91 140Z" fill="#ff8c00" opacity=".9"/></g><path class="ve-bolt-outline" d="M84 9 L35 86 L67 86 L54 148 L119 59 L82 59 L94 9Z" fill="url(#ve-inferno-2)" stroke-width="3.5" stroke-linejoin="round"/><path class="ve-bolt-shine" d="M84 18 L46 79 H75 L65 120 L104 67 H73Z" fill="#fff176"/><g class="ve-bolt-sparks"><path d="M24 42 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M120 28 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/><path d="M128 100 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#ff9500"/><path d="M28 109 l3 5 6 2 -6 2 -3 5 -2 -5 -6 -2 6 -2Z" fill="#fff176"/></g></svg><span class="ve-home-streak-info"><span>Login streak</span><span id="ve-home-date" class="ve-home-streak-date"></span></span></div><strong id="ve-home-streak">0 days</strong></div><div class="ve-home-card ve-dashboard-stat ve-home-legacy-progress" hidden inert>✓ Quiz progress<strong id="home-exercise-progress">0 / 50</strong></div></div>
               <div class="ve-home-muted ve-exam-meta" style="margin-top:6px"><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><div><span class="ve-exam-meta-label">Board examination</span><span id="batch-badge">PRC APRIL 26–27, 2027 REE EXAM</span></div></div><div class="ve-exam-meta-row"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><div><span class="ve-exam-meta-label">Filing period &amp; start time</span><span id="filing-info">LERIS Filing: Jan 26 – Mar 29, 2027 • Day 1 Starts 8:00 AM PHT</span></div></div></div>
             </div>
-<div class="ve-home-card ve-recommended"><h3>Review resources</h3><button type="button" class="ve-home-action" onclick="switchTab('analytics')">Review weak topics →</button><button type="button" class="ve-home-action" onclick="switchTab('vault')">Browse formulas &amp; theory →</button></div>
+<div class="ve-home-card ve-recommended"><h3>Review resources</h3><button type="button" class="ve-home-action" onclick="switchTab('train')">Open VoltTrain →</button><button type="button" class="ve-home-action" onclick="switchTab('analytics')">Review weak topics →</button><button type="button" class="ve-home-action" onclick="switchTab('vault')">Browse formulas &amp; theory →</button></div>
 <div class="ve-home-card ve-ready">
               <div class="ve-home-top"><h3>Exam readiness</h3><span id="home-avg-badge" class="ve-home-kicker">Answer 10+ questions</span></div>
               <p class="ve-home-muted" style="margin-top:4px">Quiz-based estimate</p><div class="ve-readiness-ring" id="ve-home-ring"><div><strong id="ve-home-ring-value">—</strong></div></div>
@@ -654,7 +656,9 @@
           </section>
 
           <!-- TAB 4: ANALYTICS -->
+          <section id="tab-train" class="hidden" aria-labelledby="ve-train-title"><header class="vet-heading"><h2 id="ve-train-title">VoltTrain</h2><p>Develop your engineering problem-solving skills.</p></header><div id="ve-train-root" aria-live="polite"><p>Loading training…</p></div></section>
           <section id="tab-analytics" class="hidden space-y-4 animate-view" aria-labelledby="ve-analytics-title">
+<button type="button" class="vet-btn w-full mb-2" onclick="switchTab('train'); globalThis.vePendingTrainTarget={uid:getActiveUser()?.id,mode:'adaptive',subject:'EE'};globalThis.veTrainApplyTarget?.()">Train weak topics with VoltTrain →</button>
             <header class="ve-analytics-heading">
               
               <h2 class="font-heading" id="ve-analytics-title">Analytics</h2>
@@ -1088,7 +1092,7 @@
     </div>
   </dialog>
   <script src="/js/public-layout.js?v=20270101-1"></script>
-  <script src="/js/portal-loader.js?v=study-interface-20270101"></script>
+  <script src="/js/portal-loader.js?v=volt-train-20270102"></script>
 <dialog id="ve-exam-topics-dialog" aria-labelledby="ve-exam-topics-title" style="background:#112240;color:white;border:1px solid #d5aa42;border-radius:16px;padding:20px;width:min(92vw,640px);max-height:85vh;overflow:auto;margin:auto"><form method="dialog"><button class="text-sky-300 text-sm">← Back</button></form><h2 id="ve-exam-topics-title" class="text-amber-400 font-bold text-lg text-center my-3">Possible PRC Exam Topics</h2><p class="text-xs text-slate-300 mb-4">Study topic overview — historical frequency rankings are not yet verified.</p><h3 class="text-amber-300 font-semibold mt-4">Professional EE</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Electrical fundamentals</li><li>DC circuits</li><li>AC circuits</li><li>Three-phase circuits</li><li>Transformers</li><li>Electrical machines</li><li>Power systems</li><li>Protection</li></ul><h3 class="text-amber-300 font-semibold mt-4">Mathematics</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Algebra</li><li>Trigonometry</li><li>Geometry</li><li>Complex numbers</li><li>Matrices</li><li>Calculus</li><li>Differential equations</li><li>Probability and statistics</li></ul><h3 class="text-amber-300 font-semibold mt-4">ESAS</h3><ul class="list-disc pl-5 text-sm space-y-1"><li>Physics</li><li>Chemistry</li><li>Engineering materials</li><li>Mechanics</li><li>Fluid mechanics</li><li>Thermodynamics</li><li>Electronics</li><li>Engineering economics</li><li>Electrical code and ethics</li></ul><details class="mt-4"><summary class="text-sky-300 cursor-pointer text-sm">PRC reference</summary><a href="https://www.prc.gov.ph/" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline text-xs">Official PRC website</a><p class="text-xs text-slate-400">Exact REE coverage reference pending verification.</p></details></dialog>
 </body>
 </html>

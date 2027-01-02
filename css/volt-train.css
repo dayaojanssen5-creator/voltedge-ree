@@ -1,0 +1,33 @@
+#tab-train{color:#e7eff8;max-width:100%;margin:0}
+.vet-heading{margin:0 0 14px}.vet-heading h2{color:#fff;font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.03em}.vet-heading p,.vet-note{color:#a9bccf;font-size:13px;line-height:1.5;margin:4px 0}
+#ve-train-root{display:grid;gap:12px;min-width:0}
+.vet-overview{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:19px;border:1px solid #496256;border-radius:14px;background:linear-gradient(125deg,#203b45,#10243b)}
+.vet-overview h3{font-size:21px;color:white;font-weight:800}.vet-overview p{font-size:14px;color:#b2c7d7;margin-top:4px}
+.vet-stat{display:grid;gap:2px}.vet-stat strong,.vet-score{font-size:32px;color:#ffd054;font-weight:800}.vet-stat small{font-size:12px;color:#b2c7d7}
+.vet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vet-tile{display:grid;grid-template-columns:42px minmax(0,1fr) 12px;align-items:center;gap:10px;text-align:left;background:#12263b;border:1px solid #314b64;border-radius:12px;padding:14px;min-height:90px;color:#e8eff7}
+.vet-tile:first-child{border-color:#887139;background:linear-gradient(130deg,#302d25,#15263a)}
+.vet-icon{display:grid;place-items:center;width:40px;height:40px;background:#22394b;color:#f6c756;border-radius:10px;font-size:25px}
+.vet-copy{display:grid;gap:4px;min-width:0}.vet-copy strong{font-size:15px}.vet-copy small{font-size:13px;color:#acbfd1;line-height:1.4}.vet-arrow{color:#a7b8cb;font-size:22px}
+.vet-card{max-width:800px;width:100%;margin:0 auto;display:grid;gap:12px;padding:18px;border:1px solid #324d65;background:#12263a;border-radius:14px;min-width:0}
+.vet-card h3{font-size:21px;color:#fff;font-weight:800}.vet-card h4{font-size:16px;font-weight:700}
+.vet-back{color:#ffce56;font-size:14px;justify-self:start;min-height:44px}
+.vet-segment{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.vet-btn,.vet-primary{border:1px solid #37546d;border-radius:9px;min-height:44px;padding:9px 12px;background:#0e2034;color:#e8eff7;font-size:14px;overflow-wrap:anywhere}
+.vet-btn[aria-pressed=true]{border-color:#dfb84d;color:#ffcf52;background:#352e20}
+.vet-primary{background:#ffc332;color:#162335;border-color:#ffc332;font-weight:800}
+.vet-primary:disabled{opacity:.4;cursor:not-allowed}
+.vet-topics{display:flex;gap:6px;flex-wrap:wrap}.vet-topics span{padding:5px 8px;background:#1b3748;border-radius:6px;color:#b4d8e4;font-size:12px}
+.vet-progress{width:100%;height:7px;accent-color:#ffbd19}.vet-choices{display:grid;gap:7px}.vet-choices button{text-align:left;min-height:48px}
+.vet-choices .vet-correct{color:#9bf0ca;border-color:#53b78c;background:#163b35}.vet-choices .vet-wrong{color:#ffc0b8;border-color:#b35f5d;background:#3c252d}
+.vet-feedback{padding:12px;border-radius:9px;background:#1a3443;color:#d9e9ee}.vet-feedback p{margin-top:5px;overflow-wrap:anywhere}
+#tab-train button:focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+
+@media(max-width:767px){.vet-grid{grid-template-columns:1fr;gap:7px}.vet-tile{min-height:70px;padding:10px}.vet-card,.vet-overview{padding:13px}.vet-heading{margin-bottom:9px}#main-app-shell>nav .nav-btn{min-width:0;padding-inline:3px;font-size:10px;gap:3px}}
+#tab-train .vet-select{width:100%;min-width:0;min-height:44px;background:#0e2034;color:#e8eff7;border:1px solid #37546d;border-radius:9px;padding:8px 10px;font-size:14px}
+#tab-train .vet-result-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #314b64}
+#tab-train .vet-result-row span{min-width:0;overflow-wrap:anywhere;font-size:13px}
+#tab-train .vet-timer{color:#ffd054;font-variant-numeric:tabular-nums;font-weight:700;text-align:right;font-size:16px}
+#tab-train .vet-card :is(button,select):focus-visible{outline:2px solid #ffd054;outline-offset:2px}
+
+#tab-train.hidden{display:none!important}.vet-icon svg{width:23px;height:23px}.vet-overview{background:#142236}.vet-tile:first-child{grid-column:1/-1}.vet-card,.vet-tile{background:#142236}

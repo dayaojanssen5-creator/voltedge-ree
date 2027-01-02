@@ -4,7 +4,7 @@
  globalThis.veResetVaultPractice=()=>{generation++;document.querySelectorAll('[data-ve-practice-panel]').forEach(p=>{p.hidden=true;p.replaceChildren();});};
  globalThis.veVaultPracticeHtml=item=>{
  if(!veCanUsePractice()||item.type!=='FORMULA'||!['EE','ESAS','MATH'].includes(item.cat)||!item.topic)return '';
- return '<div data-ve-practice-root data-subject="'+esc(item.cat)+'" data-topic="'+esc(item.topic)+'" data-title="'+esc(item.title)+'" class="mt-3 space-y-2"><div class="flex flex-wrap gap-2"><button type="button" data-ve-practice-action="start" class="rounded-lg bg-sky-700 px-3 py-2 text-sm font-bold text-white">Practice Sample</button><button type="button" data-ve-practice-action="sample" class="rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-200">Worked example</button></div><div data-ve-practice-panel hidden class="rounded-xl border border-slate-700 p-3 space-y-3"></div></div>';
+ return '<div data-ve-practice-root data-subject="'+esc(item.cat)+'" data-topic="'+esc(item.topic)+'" data-title="'+esc(item.title)+'" class="mt-3 space-y-2"><div class="flex flex-wrap gap-2"><button type="button" data-ve-practice-action="start" class="rounded-lg bg-sky-700 px-3 py-2 text-sm font-bold text-white">Train this formula</button><button type="button" data-ve-practice-action="sample" class="rounded-lg border border-slate-600 px-3 py-2 text-sm text-slate-200">Worked example</button></div><div data-ve-practice-panel hidden class="rounded-xl border border-slate-700 p-3 space-y-3"></div></div>';
  };
  async function request(body,expectedUid){
  const {data}=await supabaseClient.auth.getSession();

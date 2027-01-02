@@ -17,7 +17,7 @@
     vaultPromise=Promise.all([
       loadScript('/data/vault.js?v=public-vault-20261230'),
       ...['ee','esas','math'].map(cat=>loadScript('/data/formula-guides/'+cat+'.js?v=persistent-timer-1')),
-      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/vault-practice.js?v=study-format-1')
+      loadScript('/js/formula-guide-renderer.js?v=persistent-timer-1'),loadScript('/js/vault-practice.js?v=volt-train-20270102')
     ]).then(()=>{globalThis.veVaultReady=true;}).catch(error=>{vaultPromise=null;throw error;});
     return vaultPromise;
   };
@@ -27,7 +27,18 @@
       loadScript('/js/study-solution.js?v=study-format-1').catch(()=>{})
     ]);
     await loadScript('/js/secure-quiz.js?v=stats-coalesce-20261230');
-    await loadScript('/js/app.js?v=study-interface-20270101');
+    await loadScript('/js/app.js?v=volt-train-20270102');
+    // Load training only when opened.
+    const train=document.getElementById('tab-train');
+    if(train){
+      let busy=false,loaded=false;
+      const ensure=async()=>{if(busy||loaded||train.classList.contains('hidden'))return;busy=true;
+        try{await loadScript('/js/volt-train-bank.js?v=3');await loadScript('/js/volt-train.js?v=3');loaded=true;observer.disconnect();}
+        catch{const panel=document.getElementById('ve-train-root');panel.textContent='Training could not load. Leave and reopen Train to retry.';}
+        finally{busy=false;}
+      };
+      const observer=new MutationObserver(ensure);observer.observe(train,{attributes:true,attributeFilter:['class']});ensure();
+    }
     // Analytics assets are needed only after the Analytics tab is opened.
     const analytics=document.getElementById('tab-analytics');
     if(analytics){
