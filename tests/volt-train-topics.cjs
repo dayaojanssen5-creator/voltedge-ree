@@ -21,7 +21,10 @@ const wait=()=>new Promise(r=>setImmediate(r));
 (async()=>{
 assert.match(root.textContent,/47 New formulas/);assert.match(root.textContent,/1 Due for review/);
 click('Due for review');assert.match(root.textContent,/Electric Circuits 1 · 1 formula/);click('Electric Circuits 1 · 1 formula');assert.match(root.textContent,/Memory Retention/);assert.match(root.textContent,/1 available · 1 in this session/);click('All training');
-click('Missed topics');await wait();assert.match(root.textContent,/Circuits/);assert.match(root.textContent,/Unknown Topic/);assert.match(root.textContent,/Browse Vault/);
+const missedToggle=()=>root.all().find(e=>e.className==='vet-missed-toggle');
+assert.equal(missedToggle().textContent,'Missed topics');assert.equal(missedToggle()['aria-expanded'],'false');
+click('Missed topics');await wait();assert.equal(missedToggle()['aria-expanded'],'true');
+click('Missed topics');assert.equal(missedToggle()['aria-expanded'],'false');click('Missed topics');await wait();assert.match(root.textContent,/Circuits/);assert.match(root.textContent,/Unknown Topic/);assert.match(root.textContent,/Browse Vault/);
 click('Review ›');assert.match(root.textContent,/Reviewing: Circuits · Theory/);click('Start drill');assert.match(root.textContent,/At an ideal circuit node/);click('All training');await wait();
 const train=root.all().find(e=>e.tag==='button'&&e.textContent==='Train');assert(train);train.onclick();await wait();assert.match(root.textContent,/Electric Circuits 1/);click('Review ›');assert.match(root.textContent,/1 available · 1 in this session/);click('Start drill');assert.match(root.textContent,/resistor/);
 account='other';authCallback();assert.match(root.textContent,/49 New formulas/);assert.match(root.textContent,/0 Due for review/);assert.doesNotMatch(root.textContent,/Reviewing:/);

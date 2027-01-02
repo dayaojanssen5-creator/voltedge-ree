@@ -53,7 +53,7 @@ test('site-wide palette covers navigation, home, Vault, Train, Quiz, Analytics a
  const css=src('css/study-interface.css'),html=src('index.html'),analytics=src('js/analytics-panel.js');
  for(const name of ['gold','blue','mint','cyan','rose','violet'])assert.match(css,new RegExp('--ve-feature-'+name+':'));
  for(const tab of ['home','vault','train','quiz','analytics'])assert.match(css,new RegExp('data-tab="'+tab+'"'));
- for(const mode of ['adaptive','recall','setup','retention','speed'])assert.match(css,new RegExp('data-module="'+mode+'"'));
+ assert.match(css,/\.vet-tile \.vet-icon \{\s*color:var\(--ve-study-muted\)/);
  assert.match(html,/ve-review-content"><h2 class="ve-feature-heading"><span class="ve-feature-icon"/);
  assert.match(html,/id="gate-subj-ESAS"[\s\S]*?data-ve-accent="blue"/);
  assert.match(html,/id="ve-vault-exam-topics"[\s\S]*?data-ve-accent="gold"/);
@@ -64,3 +64,18 @@ test('site-wide palette covers navigation, home, Vault, Train, Quiz, Analytics a
 });
 
 test('mobile exam countdown is the first card in the markup and grid',()=>{assert.match(src('css/study-interface.css'),/grid-template-areas: "count" "review" "goal"/);const html=src('index.html');assert.ok(html.indexOf('<div class="ve-home-card ve-countdown">')<html.indexOf('<div class="ve-home-card ve-review">'));});
+
+test('plain subject and question type cards use the same amber selected state',()=>{
+ const css=src('css/study-interface.css');
+ assert.match(css,/gate-subj-card\[aria-pressed="true"\] \{\s*border-color: var\(--ve-study-accent\) !important;\s*background: #35301f/);
+ assert.match(css,/ve-regular-modes > button \{\s*background:#0e1b2c;border-color:var\(--ve-study-line\);color:var\(--ve-study-text\)/);
+ assert.match(css,/ve-regular-modes > button\[aria-pressed="true"\] \{\s*background:#35301f;border-color:var\(--ve-study-accent\);color:var\(--ve-study-accent\)/);
+ assert.match(css,/\[aria-pressed="true"\] \.ve-feature-icon,[\s\S]*?color:var\(--ve-study-accent\);background:#51401e/);
+});
+test('Train totals use white text and chevrons follow expanded state',()=>{
+ const css=src('css/study-interface.css');
+ assert.match(css,/vet-overview \.vet-stat strong\{color:var\(--ve-study-text\)\}/);
+ assert.doesNotMatch(css,/vet-stat:nth-child/);
+ assert.match(css,/vet-missed-toggle::after,[\s\S]*?transform:rotate\(45deg\)/);
+ assert.match(css,/vet-missed-toggle\[aria-expanded="true"\]::after,[\s\S]*?transform:rotate\(225deg\)/);
+});

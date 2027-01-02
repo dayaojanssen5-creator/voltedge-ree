@@ -69,8 +69,8 @@ function render(){
  const top=add(root,'div','vet-overview');const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Manila'}).format(Date.now()),data=read();
  const cards=data.cards||{};
  for(const [value,label,k] of [[data.completed||0,'Sessions completed',null],[bank.methods.filter(m=>status(m,cards)==='new').length,'New formulas','new'],[bank.methods.filter(m=>status(m,cards)==='due').length,'Due for review','due']]){
- const stat=k?button(top,'',()=>togglePanel(k),'vet-stat vet-stat-action'):add(top,'div','vet-stat');add(stat,'strong','',String(value));add(stat,'small','',label);if(k){stat.setAttribute('aria-expanded',String(panel===k));add(stat,'span','vet-stat-indicator',panel===k?'⌃':'⌄');}}
- const missedBtn=button(root,'Missed topics '+(panel==='missed'?'⌃':'⌄'),()=>togglePanel('missed'),'vet-missed-toggle');missedBtn.setAttribute('aria-expanded',String(panel==='missed'));
+ const stat=k?button(top,'',()=>togglePanel(k),'vet-stat vet-stat-action'):add(top,'div','vet-stat');add(stat,'strong','',String(value));add(stat,'small','',label);if(k){stat.setAttribute('aria-expanded',String(panel===k));add(stat,'span','vet-stat-indicator').setAttribute('aria-hidden','true');}}
+ const missedBtn=button(root,'Missed topics',()=>togglePanel('missed'),'vet-missed-toggle');missedBtn.setAttribute('aria-expanded',String(panel==='missed'));
  if(panel){const section=add(root,'section','vet-breakdown');add(section,'h3','',panel==='due'?'Due for review':panel==='new'?'New formulas':'Missed topics');
  if(panel==='due'||panel==='new'){
  const selected=bank.methods.filter(m=>status(m,cards)===panel);
