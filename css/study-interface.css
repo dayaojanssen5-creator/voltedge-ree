@@ -73,7 +73,7 @@ body { background: var(--ve-study-bg); }
 
 /* Home: prioritize the next quiz, not the countdown. */
 #main-app-shell #tab-home:not(.hidden) {
-  grid-template-areas: "review" "goal" "count" "recommended" "ready" "weekly" "announcements" !important;
+  grid-template-areas: "count" "review" "goal" "recommended" "ready" "weekly" "announcements" !important;
   gap: 12px;
 }
 #main-app-shell #tab-home > .ve-home-card,

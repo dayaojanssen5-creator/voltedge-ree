@@ -8,7 +8,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   for(const id of ['home-exercise-cta','ve-home-review-bar','ve-home-review-pct','ve-home-goal-count','ve-home-goal-bar','exam-schedule-select','cd-days','cd-hours','cd-mins','cd-secs','batch-badge','filing-info','ve-home-streak','ve-home-ring-value']){
     assert.equal((home.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
   }
-  assert.ok(home.indexOf('ve-home-card ve-review')<home.indexOf('ve-home-card ve-countdown'));
+  assert.ok(home.indexOf('ve-home-card ve-countdown')<home.indexOf('ve-home-card ve-review'));
   assert.match(html,/href="\/css\/study-interface.css\?v=/);
   assert.match(html,/id="ve-owner-mock-switch" hidden/);
   assert.match(html,/id="ve-labs-formula-tile" hidden disabled/);
@@ -17,7 +17,7 @@ test('student dashboard retains navigation and all state-bound Home controls',()
   assert.deepEqual([...nav.matchAll(/data-tab="([^"]+)"/g)].map(m=>m[1]),['home','vault','train','quiz','analytics']);
 });
 test('Home reflows using the same nodes and restores mobile reading order',()=>{
-  const order=['review','goal','countdown','recommended','ready','weekly'];
+  const order=['countdown','review','goal','recommended','ready','weekly'];
   const makeNode=name=>({name,children:[],isConnected:true,append(...nodes){for(const n of nodes){if(n.parent)n.parent.children.splice(n.parent.children.indexOf(n),1);n.parent=this;this.children.push(n);}},prepend(n){this.append(n);this.children.unshift(this.children.pop());},remove(){this.parent.children.splice(this.parent.children.indexOf(this),1);},contains(n){return this===n||this.children.some(c=>c.contains(n));}});
   const home=makeNode('home'),cards=Object.fromEntries(order.map(key=>[key,makeNode(key)]));home.append(...Object.values(cards));
   home.querySelector=s=>cards[s.replace(':scope > .ve-','')];
@@ -43,3 +43,5 @@ test('selected subject and current page expose accessible state',()=>{
 });
 
 test('navigation is balanced and follows the study workflow',()=>{const nav=src('index.html').match(/<nav\b[\s\S]*?<\/nav>/)[0];const buttons=[...nav.matchAll(/<button\b[\s\S]*?<\/button>/g)].map(x=>x[0]);assert.equal(buttons.length,5);for(const button of buttons){assert.doesNotMatch(button,/min-w-\[/);assert.match(button,/<svg aria-hidden="true" focusable="false"/);}const css=src('css/study-interface.css');assert.match(css,/grid-template-columns:\s*repeat\(5,minmax\(0,1fr\)\)/);assert.match(css,/flex-direction:\s*column/);});
+
+test('mobile exam countdown is the first card in the markup and grid',()=>{assert.match(src('css/study-interface.css'),/grid-template-areas: "count" "review" "goal"/);const html=src('index.html');assert.ok(html.indexOf('<div class="ve-home-card ve-countdown">')<html.indexOf('<div class="ve-home-card ve-review">'));});
