@@ -136,8 +136,15 @@ body { background: var(--ve-study-bg); }
 @media (min-width:900px) {
   #main-app-shell #tab-home:not(.hidden) { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "review count" "goal ready" "recommended weekly" !important; }
   #main-app-shell #tab-home.ve-compact-columns:not(.hidden) { display: block; }
-  #main-app-shell #tab-home .ve-home-columns { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch; }
+  #main-app-shell #tab-home .ve-home-columns { display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"review count" "goal ready" "recommended weekly";gap:12px;align-items:stretch; }
   #main-app-shell #tab-home .ve-home-columns > .ve-home-card { min-width:0;margin:0;padding:16px;box-sizing:border-box; }
+  /* These are explicit grid items: legacy named/implicit tracks cannot create columns. */
+  #main-app-shell #tab-home .ve-home-columns > .ve-review { grid-area:review!important; }
+  #main-app-shell #tab-home .ve-home-columns > .ve-countdown { grid-area:count!important; }
+  #main-app-shell #tab-home .ve-home-columns > .ve-goal { grid-area:goal!important; }
+  #main-app-shell #tab-home .ve-home-columns > .ve-ready { grid-area:ready!important; }
+  #main-app-shell #tab-home .ve-home-columns > .ve-recommended { grid-area:recommended!important; }
+  #main-app-shell #tab-home .ve-home-columns > .ve-weekly { grid-area:weekly!important; }
   #tab-home .ve-home-columns > :is(.ve-review,.ve-goal,.ve-recommended,.ve-weekly) { display:flex;flex-direction:column;justify-content:center;gap:6px; }
   #tab-home .ve-home-columns > .ve-review .ve-review-content { width:100%; }
   #tab-home .ve-home-columns .ve-review .ve-resume { align-self:stretch; }
